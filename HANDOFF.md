@@ -33,7 +33,7 @@ To hand the club the Sheet and the form endpoint, share the Sheet and the Apps S
 | `/departments/beauty` | `departments/beauty.html` (+ `legacy/`) | Final Hi Fi (from the club repo) |
 | `/sustainability` | `sustainability.html` | Final Hi Fi |
 | `/runway` | `runway.html` | Final Hi Fi |
-| Other departments, `/departments`, `/archive`, `/join`, `/contact`, `/work-with-fast` | | Placeholder wireframes until their Hi Fi designs are done |
+| Other departments, `/archive`, `/join`, `/contact`, `/work-with-fast` | | Placeholder wireframes until their Hi Fi designs are done |
 | anything else | `404.html` | Custom 404 |
 
 `/runway` works because hosts serve `runway.html` for `/runway` (Vercel uses `cleanUrls` in `vercel.json`; GitHub Pages does this by default).
