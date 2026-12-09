@@ -17,6 +17,9 @@
 <link rel="stylesheet" href="/shared/transition.css" />
 <script>try{var t=JSON.parse(sessionStorage.getItem("fast-transition")||"null");if(t&&t.path===location.pathname.replace(/\.html$/,"")&&Date.now()-t.at<6000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fast-arrive")}catch(e){}</script>
 <script defer src="/shared/transition.js"></script>
+<link rel="stylesheet" href="/shared/nav.css" />
+<link rel="stylesheet" href="/shared/type.css" />
+<script defer src="/shared/nav.js"></script>
 <link rel="stylesheet" href="/assets/editorial.css" />
 <script defer src="/assets/config.js"></script>
 <script defer src="/assets/site.js"></script>
@@ -28,7 +31,7 @@
   <div class="header-inner">
     <a class="logo-link" href="/" aria-label="FAST home"><img class="logo-image logo-white" src="/fast-logo.svg" alt="" /><img class="logo-image logo-ink" src="/fast-logo.svg" alt="" /></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">Menu <span class="menu-plus" aria-hidden="true">+</span></button>
-    <nav class="site-nav" id="siteNav" aria-label="Main"><a href="/#departments">Departments</a><a href="/runway">Runway</a><a href="/archive">Archive</a><a href="/join" aria-current="page">Join Us</a></nav>
+    <nav class="site-nav" id="siteNav" aria-label="Main"><div class="nav-dept"><a class="nav-dept-link" href="/#departments">Departments</a><button class="nav-dept-toggle" type="button" aria-expanded="false" aria-controls="navDeptMenu" aria-label="Show departments"><span aria-hidden="true">+</span></button><div class="nav-dept-menu" id="navDeptMenu"><ul><li><a href="/departments/design"><span class="num">01</span>Design</a></li><li><a href="/departments/styling"><span class="num">02</span>Styling</a></li><li><a href="/departments/beauty"><span class="num">03</span>Beauty</a></li><li><a href="/departments/modeling"><span class="num">04</span>Modeling</a></li><li><a href="/departments/photo"><span class="num">05</span>Photo</a></li><li><a href="/departments/video"><span class="num">06</span>Video</a></li><li><a href="/departments/graphic-design"><span class="num">07</span>Graphic Design</a></li><li><a href="/departments/show-production"><span class="num">08</span>Show Production</a></li><li><a href="/departments/marketing"><span class="num">09</span>Marketing</a></li><li><a href="/departments/finance"><span class="num">10</span>Finance</a></li><li><a href="/departments/professional-development"><span class="num">11</span>Professional Development</a></li><li><a href="/sustainability"><span class="num">12</span>Sustainability</a></li></ul><a class="nav-dept-all" href="/departments">All departments &rarr;</a></div></div><a href="/runway">Runway</a><a href="/archive">Archive</a><a href="/join" aria-current="page">Join Us</a></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
