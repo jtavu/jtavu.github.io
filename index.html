@@ -581,6 +581,8 @@
     <link rel="icon" href="/favicon.png" />
     <link rel="stylesheet" href="/shared/menu.css" />
     <script defer src="/shared/chrome.js"></script>
+    <link rel="stylesheet" href="/shared/transition.css" />
+    <script defer src="/shared/transition.js"></script>
   </head>
   <body>
     
@@ -1344,7 +1346,7 @@
     <script>
       /* ---------- Department rows, swipe cards and archive cards open their pages ---------- */
       (() => {
-        const go = (el) => { if (el && el.dataset.href) location.href = el.dataset.href; };
+        const go = (el) => { if (el && el.dataset.href) (window.fastGo || ((u) => (location.href = u)))(el.dataset.href, el); };
         const hrefs = [...document.querySelectorAll(".dept-row")].map((r) => r.dataset.href);
         document.addEventListener("click", (e) => {
           const link = e.target.closest(".dept-row[data-href], .archive-card[data-href]");
@@ -1352,7 +1354,7 @@
           const card = e.target.closest(".dept-swipe .swipe-card");
           if (card) {
             const i = [...card.parentNode.children].indexOf(card);
-            if (hrefs[i]) location.href = hrefs[i];
+            if (hrefs[i]) (window.fastGo || ((u) => (location.href = u)))(hrefs[i], card);
           }
         });
         document.addEventListener("keydown", (e) => {
