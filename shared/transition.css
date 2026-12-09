@@ -1,0 +1,27 @@
+/* Page transition into department pages: the department photo grows to full screen, then lifts off the new page like a curtain. */
+html.fast-arrive::after { content:""; position:fixed; inset:0; z-index:9998; background:#000; }
+.fx-curtain { position:fixed; inset:0; z-index:9999; overflow:hidden; background:#000; color:#fff; pointer-events:none; }
+.fx-curtain img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.62); }
+.fx-curtain .fx-name { position:absolute; left:0; right:0; bottom:clamp(32px,8vh,96px); padding:0 var(--gutter,5vw); margin:0;
+  font:400 clamp(44px,9vw,148px)/.92 var(--font-display,"Bootzy TM",Helvetica,Arial,sans-serif); letter-spacing:-.03em; overflow:hidden; }
+.fx-curtain .fx-name span { display:block; }
+.fx-curtain .fx-kicker { position:absolute; left:var(--gutter,5vw); top:calc(var(--header,72px) + 24px); margin:0; font:400 13px/1.3 var(--font-sans,Helvetica,Arial,sans-serif); letter-spacing:.16em; text-transform:uppercase; color:#e3261c; }
+/* leaving: grow from the clicked photo or row */
+.fx-curtain.is-leaving { clip-path:inset(var(--t) var(--r) var(--b) var(--l)); transition:clip-path 720ms cubic-bezier(.76,0,.24,1); }
+.fx-curtain.is-leaving.go { clip-path:inset(0 0 0 0); }
+.fx-curtain.is-leaving img { transform:scale(1.12); transition:transform 900ms cubic-bezier(.16,1,.3,1), filter 720ms ease; }
+.fx-curtain.is-leaving.go img { transform:scale(1); }
+.fx-curtain.is-leaving .fx-name span, .fx-curtain.is-leaving .fx-kicker { transform:translateY(110%); opacity:0; transition:transform 700ms cubic-bezier(.16,1,.3,1) 260ms, opacity 400ms ease 260ms; }
+.fx-curtain.is-leaving.go .fx-name span, .fx-curtain.is-leaving.go .fx-kicker { transform:none; opacity:1; }
+/* arriving: the curtain lifts off the top */
+.fx-curtain.is-arriving { clip-path:inset(0 0 0 0); transition:clip-path 820ms cubic-bezier(.76,0,.24,1) 120ms; }
+.fx-curtain.is-arriving.go { clip-path:inset(0 0 100% 0); }
+.fx-curtain.is-arriving .fx-name span { transition:transform 700ms cubic-bezier(.76,0,.24,1) 60ms; }
+.fx-curtain.is-arriving.go .fx-name span { transform:translateY(-110%); }
+/* the new page's first section settles in under the curtain */
+.fx-settle > main > :first-child { animation:fx-settle 1100ms cubic-bezier(.16,1,.3,1) both; }
+@keyframes fx-settle { from { transform:scale(1.04); filter:brightness(.7); } to { transform:none; filter:none; } }
+@media (prefers-reduced-motion: reduce) { html.fast-arrive::after { display:none; } .fx-curtain { display:none; } .fx-settle > main > :first-child { animation:none; } }
+/* safety: never leave the arrival cover up if the script fails */
+html.fast-arrive::after { animation:fx-safety 0s linear 2.5s forwards; }
+@keyframes fx-safety { to { visibility:hidden; } }
