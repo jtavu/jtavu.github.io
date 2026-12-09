@@ -23,8 +23,10 @@ const FAST_FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzukTkpvziV
   // Menu: overlay with staggered links, scroll lock, Esc / link / outside tap to close.
   if (menu && nav) {
     const links = [...nav.querySelectorAll("a")];
-    links.forEach((a, i) => a.style.setProperty("--i", i));
-    nav.style.setProperty("--n", links.length);
+    // Stagger the top-level items; the departments dropdown inherits its parent's slot.
+    const top = [...nav.children];
+    top.forEach((el, i) => el.style.setProperty("--i", i));
+    nav.style.setProperty("--n", top.length);
     if (!menu.querySelector(".menu-plus")) menu.innerHTML = 'Menu <span class="menu-plus" aria-hidden="true">+</span>';
     const phone = matchMedia("(max-width: 700px)");
     const setMenu = (open, restoreFocus) => {
@@ -38,6 +40,8 @@ const FAST_FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzukTkpvziV
     };
     menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    // first focusable item for the open menu
+    links.sort((a, b) => (a.compareDocumentPosition(b) & 2 ? 1 : -1));
     nav.addEventListener("click", (e) => { if (e.target === nav) setMenu(false); });
     document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !e.target.closest(".site-header")) setMenu(false); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false, true); });

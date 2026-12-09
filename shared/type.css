@@ -1,0 +1,5 @@
+/* Bootzy TM is set at 3% letter spacing everywhere (John, Dec 9). Other typefaces keep their own spacing.
+   :is(..., #fx-type) raises specificity so this beats the per-component spacing rules on every page. */
+body, body :is(*, #fx-type) { letter-spacing:.03em !important; }
+body :is(.rw-title, #fx-type), body :is(.rw-title *, #fx-type) { letter-spacing:.02em !important; }          /* Prata */
+body :is(.rw-glance-link, .rw-table, .rw-table *, #fx-type) { letter-spacing:0 !important; }                 /* IM Fell, Archivo */
