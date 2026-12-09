@@ -1,0 +1,32 @@
+/* ---------- Menu: editorial overlay (clip-path reveal, staggered links, + turns into x) ---------- */
+:root { --menu-ease:cubic-bezier(0.22,1,0.36,1); --menu-dur:560ms; }
+.menu-plus { display:inline-block; margin-left:2px; transition:transform var(--menu-dur) var(--menu-ease); }
+.menu[aria-expanded="true"] .menu-plus { transform:rotate(45deg); }
+html.menu-locked, html.menu-locked body { overflow:hidden; }
+@media (max-width:700px) {
+  :root { --gutter:24px; --header:68px; }
+  .logo-image { width:80px; height:48px; }
+  .menu { display:block; }
+  .site-nav { position:fixed; top:var(--header); left:0; right:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+    height:calc(100vh - var(--header)); height:calc(100dvh - var(--header)); padding:clamp(28px,7vh,56px) var(--gutter) 40px;
+    background:var(--white); border-top:1px solid var(--gray); overflow-y:auto; overscroll-behavior:contain;
+    visibility:hidden; opacity:0; clip-path:inset(0 0 100% 0); transform:translateY(-12px);
+    transition:clip-path var(--menu-dur) var(--menu-ease), transform var(--menu-dur) var(--menu-ease), opacity calc(var(--menu-dur)*.6) var(--menu-ease), visibility 0s linear var(--menu-dur); }
+  .site-nav.open { visibility:visible; opacity:1; clip-path:inset(0 0 0 0); transform:none;
+    transition:clip-path var(--menu-dur) var(--menu-ease), transform var(--menu-dur) var(--menu-ease), opacity calc(var(--menu-dur)*.6) var(--menu-ease), visibility 0s; }
+  .site-header .site-nav a { color:var(--black); font:400 clamp(34px,10vw,46px)/1.15 var(--font-display); letter-spacing:0; padding:8px 0;
+    opacity:0; transform:translateY(20px);
+    transition:opacity 380ms var(--menu-ease), transform 520ms var(--menu-ease), background-size 300ms var(--ease);
+    transition-delay:calc((var(--n,4) - var(--i,0)) * 40ms); }
+  .site-header .site-nav.open a { opacity:1; transform:none; transition-delay:calc(140ms + var(--i,0) * 60ms), calc(140ms + var(--i,0) * 60ms), 0ms; }
+  .site-header.menu-open { color:var(--black); }
+  .site-header.menu-open::after { opacity:1; background:var(--white); }
+  .site-header.menu-open .logo-white { opacity:0; }
+  .site-header.menu-open .logo-ink { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-nav { clip-path:none !important; transform:none !important; transition:opacity 200ms linear, visibility 0s linear 200ms !important; }
+  .site-nav.open { transition:opacity 200ms linear, visibility 0s !important; }
+  .site-nav a { transform:none !important; opacity:1 !important; transition:none !important; }
+  .menu-plus { transition:none; }
+}
