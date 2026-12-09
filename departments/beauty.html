@@ -192,7 +192,10 @@
       }
       h1,h2,h3,.read,.lb-title,.next strong,.marquee span,.marquee b,.big-word { letter-spacing:-.01em !important; }
     </style>
-  </head>
+  <link rel="stylesheet" href="/shared/transition.css" />
+<script>try{var t=JSON.parse(sessionStorage.getItem("fast-transition")||"null");if(t&&t.path===location.pathname.replace(/\.html$/,"")&&Date.now()-t.at<6000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fast-arrive")}catch(e){}</script>
+<script defer src="/shared/transition.js"></script>
+</head>
   <body>
     <div class="curtain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"></div>
