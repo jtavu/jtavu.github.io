@@ -2,6 +2,14 @@
 
 Website for FAST (Fashion and Student Trends) at UC Berkeley. Plain HTML, CSS and JavaScript. No build step, no framework, no server code. Any static host works (Vercel, GitHub Pages, Netlify).
 
+## Live site
+
+- Vercel (main): https://fast-berkeley.vercel.app (project "fast-berkeley" in John Vu's projects, auto-deploys on every push to `main`)
+- GitHub Pages (backup): https://jtavu.github.io
+- Repo: https://github.com/jtavu/jtavu.github.io
+
+To add a custom domain, open the Vercel project → Settings → Domains.
+
 ## Where everything lives
 
 | Thing | Where | Owner |
@@ -57,7 +65,7 @@ Spam protection is a hidden honeypot field. The script validates required fields
 
 To change the script: open the Apps Script project, edit `Code.gs`, then Deploy → Manage deployments → edit (pencil) → Version: New version → Deploy. Editing that existing deployment keeps the same URL. Creating a new deployment gives a new URL, and then both files above need updating.
 
-Tested Dec 8, 2026: all four forms wrote correctly to their tabs. Test rows were removed.
+Tested Dec 8, 2026: all four forms wrote correctly to their tabs, including from the live Vercel and GitHub Pages sites. Test rows were removed.
 
 ## Updating content
 
