@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap");
+/* Videography. Signature: the projector, now with real footage.
+   - Past Works: two film strips run sideways with the scroll (opposite directions). Whichever frame crosses the centre "gate"
+     strikes on with a lamp flicker and plays; the rest sit dim and paused. Drag (touch) or hover-move (mouse) across any clip
+     scrubs through it, with a timecode and playhead.
+   - Semesterly Film: the screen sits behind closed letterbox bars with a blinking REC and running timecode; when it comes up the
+     bars open, the lamp strikes, REC flips to PLAY and the film runs. The playhead is draggable.
+   - A fixed Pause/Play footage button controls every clip on the page. Reduced motion: posters only, nothing plays. */
+body:has(.vd-hero) { background:var(--black); }
+.vd-title { line-height:1; white-space:nowrap; }
+/* never clip glyphs: the shared reveal leaves clip-path:inset(0) on revealed elements, which shaved the V's overhang */
+.mo .vd-hero > [data-mo].is-in, .mo .vd-h2.is-in, .mo .vd-film-head [data-mo].is-in, .mo .vd-tl.is-in { clip-path:none; }
+@media (min-width:701px) { .vd-title { padding-inline:.1em; margin-left:-.1em; } }
+.vd-copy { line-height:1.15; }
+.vd-rose { filter:invert(1) brightness(9) !important; mix-blend-mode:screen; }
+.vd-h2, .vd-film-head { text-align:center; }
+.vd-h2 { line-height:1; }
+.vd-film-head h2 { margin:0; line-height:1; }
+.vd-fell { margin:.28em 0 0 !important; font-family:"IM Fell English", Georgia, serif; font-style:italic; line-height:1; }
+
+.vd-reel { overflow:hidden; background:#050505; }
+.vd-reel > video, .vd-frame > video, .vd-frame > img, .vd-screen > video { display:block; width:100%; height:100%; object-fit:cover; background:#050505; }
+
+/* film strips: sprocket holes along both edges, frames inside */
+.vd-strip { overflow:visible; --dxp:calc(var(--dx, 0) * 100cqw / 1440); }
+.vd-strip::before, .vd-strip::after {
+  content:""; position:absolute; left:-40%; right:-40%; height:calc(22 / var(--h) * 100%);
+  background:radial-gradient(closest-side, rgba(255,255,255,.16) 0 70%, transparent 74%) 0 0 / calc(100cqw * 34 / 1440) 100% repeat-x;
+  background-position-x:var(--dxp);
+}
+.vd-strip::before { top:calc(8 / var(--h) * 100%); }
+.vd-strip::after { bottom:calc(8 / var(--h) * 100%); }
+.vd-frame { position:absolute; margin:0; left:calc(var(--fx) / 1440 * 100%); width:calc(var(--fw) / 1440 * 100%); top:calc(40 / var(--h) * 100%); bottom:calc(40 / var(--h) * 100%); overflow:hidden; background:#050505; }
+.vd-tag, .vd-bar { position:absolute; z-index:2; pointer-events:none; opacity:0; transition:opacity .3s ease; }
+.vd-tag { left:6%; bottom:7%; display:flex; align-items:center; gap:.5em; font:600 clamp(9px, calc(13 * 100cqw / 1440), 13px)/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.08em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+.vd-tag > b { width:0; height:0; border-style:solid; border-width:.45em 0 .45em .75em; border-color:transparent transparent transparent #fff; }
+.vd-bar { left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.22); }
+.vd-bar > i, .vd-scrub > i { position:absolute; inset:0; background:var(--white); transform-origin:left; transform:scaleX(var(--p, 0)); }
+
+/* JS on: the gate */
+.vd-fx .vd-frame { translate:var(--dxp) 0; touch-action:pan-y; cursor:ew-resize; transition:filter .5s ease, box-shadow .5s ease, scale .5s cubic-bezier(.16,1,.3,1); }
+.vd-ghost { display:none; }   /* wrap-around copies so the strip never runs out while it slides; only with JS */
+.vd-fx .vd-ghost { display:block; cursor:default; }
+.vd-fx .vd-ghost > img { filter:brightness(.32) saturate(.35); }
+.vd-fx .vd-frame > video { transition:filter .9s ease; }
+.vd-fx .vd-frame:not(.is-on):not(.is-scrub) > video { filter:brightness(.32) saturate(.35); }
+.vd-fx .vd-frame.is-on { z-index:1; scale:1.035; box-shadow:0 0 0 1px rgba(255,232,196,.32), 0 0 calc(60 * 100cqw / 1440) rgba(255,206,140,.1); }
+.vd-fx .vd-frame.is-on > video { animation:vd-strike 1.6s cubic-bezier(.3,0,.2,1) both; }
+.vd-fx .vd-frame.is-on .vd-tag, .vd-fx .vd-frame.is-scrub .vd-tag, .vd-fx .vd-frame.is-on .vd-bar, .vd-fx .vd-frame.is-scrub .vd-bar { opacity:1; }
+.vd-fx .vd-frame.is-scrub .vd-tag > b { border-width:0; width:.8em; height:.8em; background:linear-gradient(90deg, #fff 0 35%, transparent 35% 65%, #fff 65%); }
+.vd-fx .vd-frame.is-scrub .vd-bar { height:5px; }
+@keyframes vd-strike {   /* a slow, warm lamp coming up: one smooth ramp, never above normal exposure, no flicker */
+  0% { filter:brightness(.32) saturate(.35) sepia(.18); } 55% { filter:brightness(.74) saturate(.75) sepia(.1); } 100% { filter:brightness(1) saturate(1) sepia(0); }
+}
+
+/* the screen */
+.vd-screen { overflow:hidden; background:#050505; }
+.vd-screen::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.45)); }
+.vd-lb { position:absolute; left:0; right:0; height:50%; z-index:3; background:#000; transform:scaleY(0); pointer-events:none; transition:transform 1.3s cubic-bezier(.76,0,.24,1); }
+.vd-lb-t { top:0; transform-origin:top; }
+.vd-lb-b { bottom:0; transform-origin:bottom; }
+.vd-hud { position:absolute; z-index:4; left:3%; right:3%; top:4.5%; display:flex; justify-content:space-between; align-items:center; pointer-events:none; opacity:0; transition:opacity .4s ease;
+  font:600 clamp(10px, calc(20 * 100cqw / 1440), 20px)/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.12em; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.6); font-variant-numeric:tabular-nums; }
+.vd-rec { display:flex; align-items:center; gap:.55em; }
+.vd-rec > b { width:.7em; height:.7em; border-radius:50%; background:#ff2a1f; box-shadow:0 0 .6em #ff2a1f; }
+.vd-scrub { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.18); z-index:5; }
+.vd-scrub > i::after { content:""; position:absolute; right:-6px; top:50%; width:12px; height:12px; margin-top:-6px; border-radius:50%; background:var(--white); transform:scaleX(calc(1 / max(var(--p, 0), .02))); }
+.vd-fx .vd-screen { touch-action:pan-y; cursor:ew-resize; }
+.vd-fx .vd-screen .vd-hud { opacity:1; }
+.vd-fx .vd-screen.is-armed .vd-lb { transform:scaleY(1); }
+.vd-fx .vd-screen.is-armed .vd-rec > b { animation:vd-blink 1s steps(1) infinite; }
+.vd-fx .vd-screen.is-play .vd-rec > b { border-radius:0; width:0; height:0; background:none; box-shadow:none; border-style:solid; border-width:.4em 0 .4em .7em; border-color:transparent transparent transparent #fff; animation:none; }
+.vd-fx .vd-screen.is-lit > video { animation:vd-strike 2.4s cubic-bezier(.3,0,.2,1) both; }
+.vd-fx .vd-screen.is-scrub .vd-scrub { height:8px; }
+@keyframes vd-blink { 50% { opacity:0; } }
+
+/* footage control */
+.vd-pp { position:fixed; z-index:25; right:max(16px, env(safe-area-inset-right)); bottom:max(16px, env(safe-area-inset-bottom)); display:flex; align-items:center; gap:10px; min-height:44px; padding:0 18px 0 14px;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(10,10,10,.72); color:#fff; font:600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.1em; text-transform:uppercase;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); cursor:pointer; opacity:0; translate:0 12px; pointer-events:none; transition:opacity .3s ease, translate .3s ease; }
+.vd-pp.is-on { opacity:1; translate:0 0; pointer-events:auto; }
+.vd-pp:focus-visible { outline:2px solid #fff; outline-offset:3px; opacity:1; translate:0 0; pointer-events:auto; }
+.vd-pp-i { width:12px; height:14px; background:linear-gradient(90deg, #fff 0 35%, transparent 35% 65%, #fff 65%); }
+.vd-pp.is-paused .vd-pp-i { width:0; height:0; background:none; border-style:solid; border-width:7px 0 7px 12px; border-color:transparent transparent transparent #fff; }
+
+@media (max-width:700px) {
+  .stage.vd-hero:has(> .copy) > .art { aspect-ratio:390 / 470; }
+  .vd-hero .vd-hero-still { left:28%; width:72%; top:0; height:100%; }
+  .vd-hero .vd-rose { left:3%; top:24%; width:42%; height:auto; aspect-ratio:316 / 368; }
+  .vd-hero > .vd-title { position:relative; left:auto; top:auto; padding-top:46px; }
+  .vd-hero > .vd-copy { font-size:18px; line-height:1.25; padding-top:4px; padding-bottom:40px; }
+  .vd-works > .vd-h2, .vd-film > .vd-film-head { order:-1; padding-top:32px; padding-bottom:12px; }
+  .vd-film-head h2 { font-size:clamp(40px, 11vw, 56px); }
+  .vd-film-head .vd-fell { font-size:26px; }
+  /* drop the empty band where the desktop title sat: shorter art, pieces shifted up */
+  .vd-works > .art { --H:1411; }
+  .vd-works > .art > .abs { margin-top:calc(-290 * 100cqw / 1440); }
+  .vd-film > .art { --H:730; }
+  .vd-film > .art > .abs { margin-top:calc(-302 * 100cqw / 1440); }
+  .vd-tag { left:5%; bottom:5%; font-size:8px; letter-spacing:.04em; }
+  .vd-pp { padding:0 14px 0 12px; font-size:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vd-frame, .vd-frame > video, .vd-screen > video { filter:none !important; animation:none !important; translate:none !important; scale:none !important; }
+  .vd-lb, .vd-pp { display:none !important; }
+  .vd-clap > i { animation:none !important; }
+}
+
+/* hero: a contact strip of the club's clips drifting through the empty corner */
+.vd-mini { overflow:hidden; opacity:.62; -webkit-mask:linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask:linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.vd-mini-run { position:absolute; top:0; bottom:0; left:0; display:flex; align-items:center; gap:calc(12 * 100cqw / 1440); padding:0 calc(6 * 100cqw / 1440); width:max-content;
+  background:radial-gradient(closest-side, rgba(255,255,255,.2) 0 70%, transparent 74%) 0 6% / calc(100cqw * 23 / 1440) 12% repeat-x,
+             radial-gradient(closest-side, rgba(255,255,255,.2) 0 70%, transparent 74%) 0 94% / calc(100cqw * 23 / 1440) 12% repeat-x, #070707; }
+.vd-mini-run > img { flex:none; width:calc(80 * 100cqw / 1440); height:64%; object-fit:cover; filter:saturate(.5) brightness(.8); }
+.vd-fx .vd-mini-run { animation:vd-mini 42s linear infinite; animation-play-state:paused; }
+.vd-fx .vd-hero.is-vis .vd-mini-run { animation-play-state:running; }
+.vd-fx.vd-paused .vd-mini-run { animation-play-state:paused; }
+@keyframes vd-mini { to { transform:translateX(-33.3333%); } }
+
+/* the edit: a timeline under the film strips, scrubbed by the scroll */
+.vd-edit { background:var(--black); padding:calc(10 * 100vw / 1440) calc(126 * 100vw / 1440) calc(70 * 100vw / 1440); }
+.vd-tl { --lab:clamp(30px, 3.4vw, 50px); position:relative; overflow:hidden; padding-bottom:10px; border:1px solid #232323; border-radius:6px; background:#0b0b0b;
+  font:600 clamp(9px, .85vw, 12px)/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.08em; color:#8a8a8a; }
+.vd-tl-ruler { position:relative; height:clamp(22px, 2.2vw, 32px); margin-left:var(--lab); border-bottom:1px solid #232323;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 1px, transparent 1px 10%) 0 100% / 100% 45% no-repeat,
+             repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 2%) 0 100% / 100% 22% no-repeat; }
+.vd-tl-tc { position:absolute; z-index:2; left:0; top:0; padding:5px 8px 4px; border-radius:0 0 4px 0; background:#0b0b0b; color:#d9b27a; font-variant-numeric:tabular-nums; }
+.vd-tl-row { display:flex; height:clamp(30px, 4.4vw, 64px); margin-top:6px; }
+.vd-tl-row > b { flex:none; width:var(--lab); display:grid; place-items:center; font-weight:600; }
+.vd-tl-track { position:relative; flex:1; background:#121212; }
+.vd-clip, .vd-aud { position:absolute; top:0; bottom:0; left:calc(var(--l) * 1%); width:calc(var(--w) * 1% - 2px); border-radius:3px; overflow:hidden; }
+.vd-clip { border-top:4px solid var(--c); background:var(--img) 0 50% / auto 100% repeat-x; filter:brightness(.5) saturate(.55); transition:filter .35s ease, box-shadow .35s ease; }
+.vd-clip::after { content:""; position:absolute; inset:0; background:var(--c); opacity:.22; }
+.vd-clip.is-hot { filter:none; box-shadow:inset 0 0 0 1px rgba(255,236,205,.55); }
+.vd-aud { background:#13261f; border-top:4px solid #3f8f74; }
+.vd-aud svg { position:absolute; inset:8% 0; width:100%; height:84%; }
+.vd-aud path { fill:none; stroke:#5fb393; stroke-width:2; vector-effect:non-scaling-stroke; opacity:.75; }
+.vd-ph { position:absolute; top:0; bottom:0; left:var(--lab); right:0; pointer-events:none; transform:translateX(calc(var(--t, .02) * 100%)); }
+.vd-ph::before { content:""; position:absolute; left:-1px; top:0; bottom:0; width:2px; background:#e3ac63; box-shadow:0 0 8px rgba(227,172,99,.45); }
+.vd-ph::after { content:""; position:absolute; left:-7px; top:0; border:7px solid transparent; border-top:9px solid #e3ac63; border-bottom:0; }
+
+/* the slate: a clapper stick over the title that claps shut once each time the hero comes into view */
+.vd-clap { position:absolute; left:.1em; bottom:calc(100% + .04em); width:2.7em; height:.14em; opacity:.78; pointer-events:none;
+  --stripe:repeating-linear-gradient(115deg, #cfc8ba 0 .17em, #0c0c0c .17em .34em); background:var(--stripe); border-radius:.02em; box-shadow:0 0 0 1px rgba(255,255,255,.16); }
+.vd-clap > i { position:absolute; left:0; right:0; bottom:calc(100% + .035em); height:.14em; background:var(--stripe); border-radius:.02em; box-shadow:0 0 0 1px rgba(255,255,255,.16); transform-origin:.07em 100%; }
+.vd-clap::before { content:""; position:absolute; left:-.03em; bottom:-.02em; width:.2em; height:.36em; border-radius:.03em; background:#1a1a1a; box-shadow:0 0 0 1px rgba(255,255,255,.2); z-index:1; }
+.vd-fx .vd-hero.is-vis .vd-clap > i { animation:vd-clap 2s 0s both; }
+.vd-fx.vd-paused .vd-clap > i { animation:none; }
+@keyframes vd-clap { 0%, 62% { transform:rotate(-21deg); animation-timing-function:cubic-bezier(.6,0,.9,.4); } 74% { transform:rotate(0); } 81% { transform:rotate(-3.5deg); } 90%, 100% { transform:rotate(0); } }
+
+@media (max-width:700px) {
+  .vd-mini { display:none; }
+  .vd-clap { left:var(--gutter); bottom:auto; top:14px; }
+  .vd-edit { padding:8px 16px 48px; }
+  .vd-tl-row { height:34px; margin-top:5px; }
+  .vd-clip, .vd-aud { border-top-width:3px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vd-mini-run { animation:none !important; }
+}

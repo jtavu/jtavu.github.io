@@ -1,0 +1,165 @@
+/* Photography. Signature: a camera iris opens over the cover (tap the cover to fire it again), an exposure bracket steps -2..+2 stops on scroll,
+   then every Past Works print comes up out of the darkroom: it surfaces out of blank paper under a red safelight as it scrolls in. */
+.ph-title { line-height:1; color:var(--white); white-space:nowrap; }
+.ph-copy { line-height:1.12; color:var(--white); }
+.ph-past { line-height:1; color:var(--black); z-index:1; }
+.ph-cut { mix-blend-mode:multiply; }
+.ph-iris { pointer-events:none; z-index:1; }
+.ph-hero > .copy { z-index:2; }
+
+/* darkroom: --neg goes 1 (blank paper in the developer tray) -> 0 (finished print). The image surfaces out of the white
+   with a warm safelight cast, the way a print comes up in the tray. Default 0, so without JS nothing changes. */
+.ph-dark .ph-dev {
+  filter: sepia(calc(var(--neg, 0) * .85)) hue-rotate(calc(var(--neg, 0) * -25deg)) saturate(calc(1 + var(--neg, 0) * 1.5)) contrast(calc(1 - var(--neg, 0) * .75)) brightness(calc(1 + var(--neg, 0) * 1.35));
+}
+.ph-dark .ph-works::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3; mix-blend-mode:multiply;
+  background:radial-gradient(ellipse 55% 30% at 50% var(--glow-y, 50%), rgba(220, 40, 25, calc(var(--glow, 0) * .22)), transparent 70%);
+}
+
+
+/* ---------- contact sheet: three strips of film from the shoots, frame numbers on the rebate,
+   red grease-pencil selects drawn on the keepers. The strips drift sideways with scroll (JS); static without it. ---------- */
+.ph-sheet { position:relative; overflow:hidden; background:var(--paper); padding:clamp(48px,6vw,96px) 0; display:flex; flex-direction:column; gap:clamp(18px,2.4vw,36px); }
+.ph-sheet::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 70% 60% at 50% 50%, transparent 55%, rgba(60,40,20,.08)); }
+.ph-strip { --fw:clamp(150px,17.7vw,255px); position:relative; transform:rotate(calc((var(--i) - 1) * -.8deg)); margin:0 -4vw; }
+.ph-strip:nth-child(2) { transform:rotate(.7deg); }
+.ph-track { display:flex; width:max-content; background:#141210; padding:calc(var(--fw) * .14) calc(var(--fw) * .04); gap:calc(var(--fw) * .05); position:relative; will-change:transform;
+  margin-left:calc(var(--i) * -40px); }
+/* sprocket holes along both edges of the film */
+.ph-track::before, .ph-track::after { content:""; position:absolute; left:0; right:0; height:calc(var(--fw) * .045);
+  background:repeating-linear-gradient(90deg, transparent 0 calc(var(--fw) * .035), #f1ece2 calc(var(--fw) * .035) calc(var(--fw) * .075), transparent calc(var(--fw) * .075) calc(var(--fw) * .1)); border-radius:2px; opacity:.92; }
+.ph-track::before { top:calc(var(--fw) * .035); }
+.ph-track::after { bottom:calc(var(--fw) * .035); }
+.ph-fr { position:relative; margin:0; width:var(--fw); aspect-ratio:3 / 2; flex:none; }
+.ph-fr img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block; background:#2a2622; }
+.ph-num { position:absolute; left:8%; bottom:calc(var(--fw) * -.122); font:600 clamp(8px,.8vw,12px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:.08em; color:#e4a63b; }
+.ph-num-a { left:auto; right:-8%; }
+.ph-num::before { content:"\25B8\00a0"; }
+.ph-num-a::before { content:none; }
+.ph-grease { position:absolute; inset:-14% -10%; width:120%; height:128%; overflow:visible; pointer-events:none; z-index:2; }
+.ph-grease path { fill:none; stroke:#d8261b; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.92;
+  stroke-dasharray:1; stroke-dashoffset:0; filter:drop-shadow(0 0 .5px rgba(120,0,0,.6)); }
+.ph-g-tick { inset:auto -6% -22% auto; width:34%; height:52%; }
+.ph-g-tick path { stroke-width:5; }
+.ph-g-box { inset:-8% -6%; width:112%; height:116%; }
+.ph-sheet-live .ph-grease path { stroke-dasharray:1 1.3; stroke-dashoffset:1.15; transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1); }
+.ph-sheet-live .ph-fr.is-sel .ph-grease path { stroke-dashoffset:0; }
+
+.ph-works > .art { position:absolute; }
+/* the rose export carries a grey smudge from the photo it overlapped in Figma: push it to white */
+.ph-works img.ph-rose.ph-cut.abs { filter:brightness(1.09) !important; }
+
+/* ---------- exposure bracket: one dusk frame steps through -2 / -1 / 0 / +1 / +2 stops as the section scrolls past,
+   a light-meter needle follows, a dark shutter blink on every stop, then it settles on 0 and the keeper gets circled.
+   Without JS (or with reduced motion) it is a static bracket: the frame at 0 and three thumbnails at -2, 0, +2. ---------- */
+.ph-brk { background:#0d0c0b; color:#f1ece2; padding:clamp(56px,7vw,120px) var(--gutter) clamp(16px,2vw,32px); overflow:hidden; }
+.ph-brk-in { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,1fr); gap:clamp(18px,2.6vw,40px) clamp(24px,3.4vw,56px); max-width:1260px; margin:0 auto; align-items:start; }
+.ph-brk-main { position:relative; margin:0; aspect-ratio:3 / 2; overflow:hidden; background:#000; grid-row:1; grid-column:1; }
+.ph-brk-main img { width:100%; height:100%; object-fit:cover; display:block; --b:1; --c:1;
+  filter:brightness(var(--b)) contrast(var(--c)) saturate(calc(.6 + var(--c) * .4)); transition:filter .45s cubic-bezier(.3,.7,.2,1); }
+.ph-brk-sh { position:absolute; inset:0; pointer-events:none; }
+.ph-brk-sh::before, .ph-brk-sh::after { content:""; position:absolute; left:0; right:0; height:50.5%; background:rgba(6,6,6,.7); transform:scaleY(0); }
+.ph-brk-sh::before { top:0; transform-origin:top; }
+.ph-brk-sh::after { bottom:0; transform-origin:bottom; }
+.ph-brk-main.is-snap .ph-brk-sh::before, .ph-brk-main.is-snap .ph-brk-sh::after { animation:ph-curtain .24s cubic-bezier(.5,0,.5,1); }
+@keyframes ph-curtain { 0%,100% { transform:scaleY(0); } 50% { transform:scaleY(1); } }
+.ph-brk-ev { position:absolute; right:clamp(10px,1.4vw,20px); bottom:clamp(10px,1.4vw,20px); font:600 clamp(11px,.95vw,14px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:.1em;
+  padding:.45em .7em; border:1px solid rgba(241,236,226,.55); border-radius:3px; color:#f1ece2; background:rgba(0,0,0,.35); font-variant-numeric:tabular-nums; }
+.ph-brk-ev::before { content:"EV\00a0"; opacity:.6; }
+.ph-meter { --ev:0; position:relative; grid-row:2; grid-column:1; height:clamp(44px,4.4vw,62px); }
+.ph-scale { display:flex; justify-content:space-between; align-items:flex-start; height:40%; padding:0 1px; }
+.ph-scale i { width:1px; height:55%; background:rgba(241,236,226,.45); }
+.ph-scale i:nth-child(3n+1) { height:100%; background:rgba(241,236,226,.85); }
+.ph-nums { display:flex; justify-content:space-between; margin:6px -.6em 0; font:600 clamp(10px,.85vw,13px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:.06em; color:rgba(241,236,226,.7); }
+.ph-nums span { width:2.4em; text-align:center; }
+.ph-needle { position:absolute; top:-7px; left:calc(50% + var(--ev) * 25%); width:2px; height:calc(40% + 10px); margin-left:-1px; background:#e3261c; box-shadow:0 0 6px rgba(227,38,28,.6);
+  transition:left .45s cubic-bezier(.3,.7,.2,1); }
+.ph-needle::before { content:""; position:absolute; left:50%; top:-1px; border:5px solid transparent; border-top-color:#e3261c; transform:translateX(-50%); }
+.ph-brk-thumbs { grid-row:1 / span 2; grid-column:2; display:flex; flex-direction:column; gap:clamp(14px,1.8vw,26px); }
+.ph-bt { position:relative; margin:0; aspect-ratio:3 / 2; background:#000; outline:1px solid rgba(241,236,226,.14); outline-offset:4px; transition:outline-color .3s; }
+.ph-bt img { width:100%; height:100%; object-fit:cover; display:block; }
+.ph-bt[data-ev="-2"] img { filter:brightness(.36) contrast(1.15) saturate(.8); }
+.ph-bt[data-ev="2"] img { filter:brightness(1.9) contrast(.72) saturate(.7); }
+.ph-bt span { position:absolute; left:6px; bottom:6px; font:600 clamp(10px,.8vw,12px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:.06em; color:#e4a63b; }
+.ph-bt.is-on { outline-color:#e4a63b; }
+.ph-bt .ph-grease { inset:-12% -8%; width:116%; height:124%; }
+.ph-brk-live .ph-bt.is-keep .ph-grease path { stroke-dasharray:1 1.3; stroke-dashoffset:1.15; transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1); }
+.ph-brk-live .ph-bt.is-keep.is-kept .ph-grease path { stroke-dashoffset:0; }
+@media (max-width:700px) {
+  .ph-brk-in { grid-template-columns:minmax(0,1fr); }
+  .ph-brk-thumbs { grid-row:3; grid-column:1; flex-direction:row; gap:12px; margin-top:6px; }
+  .ph-bt { flex:1; outline-offset:3px; }
+}
+
+/* ---------- focus pull: two behind-the-scenes close-ups. Each one racks from soft to sharp when it scrolls in and the
+   autofocus brackets close on the eye and confirm. Without JS: sharp photos with the brackets resting on the eye. ---------- */
+.ph-focus { background:#0d0c0b; padding:clamp(28px,4vw,64px) var(--gutter) 0; overflow:hidden; }
+.ph-focus-in { display:flex; gap:clamp(12px,2vw,28px); max-width:1260px; margin:0 auto; }
+.ph-fc { position:relative; margin:0; flex:var(--g) 1 0; min-width:0; aspect-ratio:var(--ar); overflow:hidden; background:#000; }
+.ph-fc img { width:100%; height:100%; object-fit:cover; display:block; }
+.ph-af { position:absolute; left:var(--fx); top:var(--fy); width:19%; aspect-ratio:1; transform:translate(-50%,-50%); color:rgba(241,236,226,.85); pointer-events:none; }
+.ph-af i { position:absolute; width:22%; height:22%; border:0 solid currentColor; }
+.ph-af i:nth-child(1) { left:0; top:0; border-width:2px 0 0 2px; }
+.ph-af i:nth-child(2) { right:0; top:0; border-width:2px 2px 0 0; }
+.ph-af i:nth-child(3) { left:0; bottom:0; border-width:0 0 2px 2px; }
+.ph-af i:nth-child(4) { right:0; bottom:0; border-width:0 2px 2px 0; }
+.ph-focus-live .ph-fc img { filter:blur(14px); transform:scale(1.06); }
+.ph-focus-live .ph-af { opacity:.5; transform:translate(-50%,-50%) scale(1.7); }
+.ph-focus-live .ph-fc.is-lock img { filter:none; transform:none; animation:ph-pull 1.25s cubic-bezier(.3,.6,.2,1) var(--fd,0ms) backwards; }
+.ph-focus-live .ph-fc.is-lock .ph-af { opacity:1; color:#7fe39a; transform:translate(-50%,-50%); animation:ph-lock 1.25s cubic-bezier(.3,.6,.2,1) var(--fd,0ms) backwards; }
+@keyframes ph-pull { 0% { filter:blur(14px); transform:scale(1.06); } 48% { filter:blur(0); transform:scale(1.015); } 64% { filter:blur(3.5px); transform:scale(1.02); } 100% { filter:blur(0); transform:scale(1); } }
+@keyframes ph-lock { 0% { opacity:.5; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.7); } 48% { opacity:1; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(.94); } 64% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.12); } 86% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1); } 100% { opacity:1; color:#7fe39a; transform:translate(-50%,-50%) scale(1); } }
+@media (max-width:700px) {
+  .ph-focus-in { flex-direction:column; }
+  .ph-fc { flex:none; width:100%; }
+}
+
+/* ---------- light table: slides and a strip of negatives on a lit table
+   ---------- */
+.ph-table { background:#0d0c0b; padding:clamp(40px,6vw,96px) var(--gutter); }
+.ph-lt { position:relative; aspect-ratio:16 / 8.4; border-radius:clamp(8px,1vw,16px); overflow:hidden;
+  background:
+    linear-gradient(rgba(255,255,255,.0) 0 0),
+    repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), rgba(120,110,90,.08) calc(10% - 1px) 10%),
+    repeating-linear-gradient(90deg, transparent 0 calc(5.26% - 1px), rgba(120,110,90,.08) calc(5.26% - 1px) 5.26%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, #faf7f0, #ebe5d8 80%, #d8d0bf);
+  box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 0 60px rgba(255,236,200,.12), inset 0 0 40px rgba(90,70,40,.18); }
+.ph-layer { position:absolute; inset:0; }
+.ph-slide { position:absolute; left:calc(var(--l) * 1%); top:calc(var(--t) * 1%); width:13%; padding:1.6%; background:#f6f3ec; border-radius:6%; transform:rotate(var(--r));
+  box-shadow:0 2px 3px rgba(60,40,20,.25), 0 10px 24px rgba(60,40,20,.12); }
+.ph-slide img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:2px; }
+.ph-neg { position:absolute; left:calc(var(--l) * 1%); top:calc(var(--t) * 1%); width:46%; display:flex; gap:1.2%; padding:2.4% 1.4%; background:rgba(120,60,20,.55); transform:rotate(var(--r));
+  box-shadow:0 2px 6px rgba(60,40,20,.2); }
+.ph-neg::before, .ph-neg::after { content:""; position:absolute; left:0; right:0; height:5%; background:repeating-linear-gradient(90deg, transparent 0 1%, rgba(250,246,238,.9) 1% 2.2%, transparent 2.2% 3%); }
+.ph-neg::before { top:2.5%; }
+.ph-neg::after { bottom:2.5%; }
+.ph-nf { flex:1; aspect-ratio:3 / 2; overflow:hidden; }
+.ph-nf img { width:100%; height:100%; object-fit:cover; display:block; filter:invert(1) sepia(.5) saturate(1.6) hue-rotate(-12deg) contrast(.9); opacity:.88; }
+@media (max-width:700px) {
+  .ph-strip { --fw:150px; }
+  .ph-lt { aspect-ratio:3 / 5.2; }
+  .ph-slide { left:calc(var(--pl) * 1%); top:calc(var(--pt) * 1%); width:27%; }
+  .ph-neg { left:calc(var(--pl) * 1%); top:calc(var(--pt) * 1%); width:92%; }
+  .ph-works > .art { position:relative; }
+}
+
+@media (max-width:700px) {
+  .ph-hero > .ph-title { padding-top:28px; }
+  .ph-hero > .ph-copy { font-size:18px; line-height:1.25; padding-top:4px; padding-bottom:44px; }
+  .ph-works > .ph-past { order:-1; padding-top:40px; padding-bottom:8px; position:relative; z-index:2; }
+  /* phone: the prints stack in one column, alternating sides, so each photo is big enough to see */
+  .ph-works > .art { aspect-ratio:auto; display:flex; flex-direction:column; gap:22px; padding:0 var(--gutter) 48px; }
+  .ph-works > .art > img.abs { position:relative; left:auto; top:auto; height:auto; width:86%; aspect-ratio:calc(var(--w) / var(--h)); }
+  .ph-works > .art > img.abs:nth-child(odd) { align-self:flex-end; }
+  .ph-works > .art > img.ph-cut { width:100%; }
+  .ph-works > .art > img.ph-rose { position:absolute; top:-6px; right:var(--gutter); width:36%; z-index:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ph-iris, .ph-works::after { display:none !important; }
+  .ph-dev { filter:none !important; }
+  .ph-grease path { stroke-dashoffset:0 !important; }
+  .ph-brk-sh, .ph-needle { transition:none !important; animation:none !important; }
+  .ph-brk-main img { filter:none !important; transition:none !important; }
+  .ph-fc img, .ph-af { filter:none !important; animation:none !important; }
+}

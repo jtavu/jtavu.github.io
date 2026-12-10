@@ -1,0 +1,4 @@
+/* Professional Development add-on: lace pixel field in the empty black of the hero (drawn by the .extra.js canvas). */
+.pd-hero .pd-pixels { pointer-events:none; display:block; }
+.pd-hero > .pd-title { position:absolute; z-index:2; }
+@media (max-width:700px) { .pd-hero > .pd-title { position:static; } }

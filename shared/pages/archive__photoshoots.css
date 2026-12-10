@@ -1,0 +1,59 @@
+/* Past Photoshoots. Signature: instant film developing. Each print starts as a pale, milky instant photo and
+   develops to full colour when it scrolls into view; tap or click a print to watch it develop again
+   (archive__photoshoots.js). Without JS or with reduced motion the photos are simply shown. */
+.ar-ps { background:var(--white); }
+.ar-deco { object-fit:contain !important; mix-blend-mode:multiply; pointer-events:none; }
+.ar-ps-hero { overflow:hidden; container-type:inline-size; }
+.ar-ps-hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ar-ps-title { position:absolute; inset:0; margin:0; color:var(--white); font-weight:400; pointer-events:none; text-shadow:0 0 40px rgba(0,0,0,.18); }
+.ar-ps-title span { position:absolute; line-height:1; white-space:nowrap; }
+.ar-ps-past { left:3.6%; top:6.5%; font-size:calc(370 * 100cqw / 834); line-height:.85 !important; }
+.ar-ps-shoots { left:4.4%; top:60%; font-size:calc(120 * 100cqw / 834); }
+
+/* developing prints (classes added by JS) */
+.ar-dev .ar-ph { filter:sepia(.5) saturate(.3) brightness(1.3) contrast(.55) blur(1px); cursor:pointer;
+  transition:filter 3.6s cubic-bezier(.3,.1,.3,1); transition-delay:var(--dd, 0ms); }
+.ar-dev .ar-ph.is-dev { filter:none; }
+.ar-dev .ar-ph.is-redo { transition:none; filter:sepia(.5) saturate(.3) brightness(1.3) contrast(.55) blur(1px); }
+
+@media (max-width:700px) {
+  .stage.ar-ps { aspect-ratio:auto; padding:12px var(--gutter) 48px; }
+  .ar-ps > .art { position:relative; inset:auto; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+  .ar-ps .art > .abs { position:relative; left:auto; top:auto; width:100%; min-width:0; height:auto !important; aspect-ratio:var(--w) / var(--h); }
+  .ar-ps .ar-deco { display:none; }
+  .ar-o1 { order:1; grid-column:1 / -1; }
+  .ar-o2 { order:2; grid-column:1 / -1; }
+  .ar-o3 { order:3; } .ar-o4 { order:4; }
+  .ar-o5 { order:5; grid-column:1 / -1; }
+  .ar-o6 { order:6; } .ar-o7 { order:7; }
+}
+@media (prefers-reduced-motion:reduce) { .ar-dev .ar-ph { filter:none !important; transition:none !important; } }
+
+/* back link + Runways / Photoshoots switch, and the pager */
+.ar-sub { display:flex; flex-wrap:wrap; align-items:center; gap:10px; position:relative; z-index:3; background:var(--white); padding:calc(var(--header) + 14px) clamp(20px, 5.4vw, 78px) 0; }
+.ar-sub a { display:inline-flex; align-items:center; gap:.5em; min-height:44px; padding:0 18px; border:1px solid #0003; border-radius:999px;
+  color:var(--black); font-size:16px; line-height:1.2; white-space:nowrap; text-decoration:none; transition:background .3s, color .3s, border-color .3s; }
+.ar-sub .ar-back { background:var(--black); color:var(--white); border-color:var(--black); }
+.ar-sub .ar-back:hover { background:var(--red); border-color:var(--red); }
+.ar-sub .ar-tab:hover { border-color:var(--black); }
+.ar-sub .ar-tab.on { background:#0000000f; border-color:var(--black); box-shadow:inset 0 0 0 1px var(--black); }
+.ar-sub a:focus-visible, .ar-pg:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.ar-back span { transition:transform .4s var(--ease); }
+.ar-back:hover span, .ar-back:focus-visible span { transform:translateX(-4px); }
+.ar-pager { display:grid; grid-template-columns:1fr 2fr; gap:clamp(10px, 1.4vw, 20px); padding:0 clamp(20px, 5.4vw, 78px) clamp(56px, 7vw, 110px); background:var(--white); }
+.ar-pg { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:10px; min-height:clamp(180px, 22vw, 320px);
+  padding:clamp(18px, 2.2vw, 32px); border:1px solid var(--black); color:var(--black); transition:background .4s, color .4s; }
+.ar-pg-k { font:500 12px/1 ui-monospace, "IBM Plex Mono", monospace; letter-spacing:.12em; text-transform:uppercase; position:relative; z-index:1; }
+.ar-pg-t { font-size:clamp(34px, 5vw, 76px); line-height:1; position:relative; z-index:1; }
+.ar-pg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); }
+.ar-pg:has(img) { color:var(--white); border-color:transparent; }
+.ar-pg:has(img)::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, #000a, transparent 60%); }
+.ar-pg:hover img { transform:scale(1.05); }
+.ar-pg-back:hover { background:var(--black); color:var(--white); }
+@media (max-width:700px) {
+  .ar-sub { gap:8px; padding:calc(var(--header) + 12px) var(--gutter) 0; }
+  .ar-sub a { padding:0 14px; font-size:15px; }
+  .ar-pager { grid-template-columns:1fr; padding:0 var(--gutter) 56px; }
+  .ar-pg { min-height:150px; } .ar-pg-next { min-height:220px; }
+}
+@media (prefers-reduced-motion:reduce) { .ar-pg img, .ar-back span { transition:none !important; } .ar-pg:hover img { transform:none; } }

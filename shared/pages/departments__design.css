@@ -1,0 +1,162 @@
+/* Design department. Positions from figma-export/design (1440 frame). */
+.ds-hero { background:var(--white); }
+.ds-rose { mix-blend-mode:multiply; }
+.ds-title { line-height:1; letter-spacing:.03em; }
+.ds-lede { line-height:1.2; }
+@media (min-width:701px) {
+  /* nav sits on the dark photo, logo on the white column */
+  .page-light .site-header:not(.is-solid) .site-nav { color:var(--white); }
+}
+
+/* Revealed text keeps its full glyphs: motion.css ends every reveal on clip-path:inset(0), which slices tall display
+   letters (line-height under 1) at the line box. Only the clip/wipe reveals need a clip-path on this page. */
+.mo main [data-mo]:not([data-mo^="clip"]):not([data-mo="wipe"]).is-in { clip-path:none; }
+
+/* Tailor's tape between the hero and Look 01 (static without JS, drifts sideways while in view) */
+.ds-band { position:relative; overflow:hidden; height:calc(247 / 1440 * 100vw); display:flex; align-items:center; background:var(--white); }
+.ds-band-tape { width:104%; margin-left:-2%; transform:rotate(-1.6deg); background:var(--black); color:var(--white); overflow:hidden; box-shadow:0 10px 30px #0002; }
+.ds-band-track { display:flex; align-items:center; width:max-content; padding:calc(16 * 100vw / 1440) 0;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 12px) 0 0 / 100% 7px repeat-x,
+    repeating-linear-gradient(90deg, #fff 0 1.5px, transparent 1.5px 60px) 0 0 / 100% 13px repeat-x,
+    repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 12px) 0 100% / 100% 7px repeat-x,
+    repeating-linear-gradient(90deg, #fff 0 1.5px, transparent 1.5px 60px) 0 100% / 100% 13px repeat-x; }
+.ds-band-track span { font:400 max(22px, calc(44 * 100vw / 1440))/1.25 var(--font-display); letter-spacing:.04em; padding:0 calc(46 * 100vw / 1440); white-space:nowrap; }
+.ds-band-track i { width:.55em; height:.55em; font-size:max(22px, calc(44 * 100vw / 1440)); border:1.5px solid var(--red); border-radius:50%; flex:none; background:radial-gradient(circle, var(--red) 0 28%, transparent 30%); }
+
+/* 01 / From sketch to silhouette */
+.ds-look { background:var(--black); }
+.ds-sketch { overflow:hidden; }
+.ds-photo { position:absolute; inset:0 auto 0 0; width:101%; height:100%; object-fit:cover; max-width:none; }
+.ds-num { font:700 calc(153.6 * 100cqw / 1440)/1 "DM Sans",var(--font-sans); letter-spacing:-.06em; padding-right:.1em; color:var(--white); z-index:2; margin-top:-.1em; }
+.ds-cap { white-space:nowrap; font:700 max(9px, calc(7.68 * 100cqw / 1440))/1.5 "DM Sans",var(--font-sans); letter-spacing:.1em; text-transform:uppercase; color:var(--white); z-index:2; }
+.ds-copy { color:var(--white); }
+.ds-h2 { margin:0; font-size:calc(128 * 100cqw / 1440); line-height:.72; letter-spacing:.023em; padding:.14em 0 .1em; }
+.ds-body { margin:0 !important; padding-top:calc(60 * 100cqw / 1440); font-size:calc(13.82 * 100cqw / 1440); line-height:1.4; letter-spacing:.07em; max-width:calc(492 * 100cqw / 1440); }
+.ds-tiles { list-style:none; margin:calc(92 * 100cqw / 1440) 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; border:1px solid #ffffff2e; }
+.ds-tiles li { display:flex; flex-direction:column; gap:calc(9 * 100cqw / 1440); padding:calc(22 * 100cqw / 1440) calc(21 * 100cqw / 1440); min-height:calc(125 * 100cqw / 1440); box-sizing:border-box; border:1px solid #ffffff2e; margin:-1px 0 0 -1px; transition:background-color .8s ease, opacity .8s ease; }
+.ds-tiles strong { font-weight:400; font-size:calc(48 * 100cqw / 1440); line-height:1; letter-spacing:.06em; }
+.ds-t-n, .ds-t-s { font-size:max(9px, calc(10 * 100cqw / 1440)); line-height:1.15; letter-spacing:.1em; text-transform:uppercase; color:#ffffffa6; }
+
+/* The Collection */
+.ds-rule { background:#00000033; }
+.ds-credit { font-size:max(10px, calc(7.86 * 100cqw / 1440)); line-height:1.5; letter-spacing:.13em; text-transform:uppercase; }
+.ds-coll-h { margin:0; line-height:.9; padding:.05em 0; letter-spacing:.022em; white-space:nowrap; }
+.ds-coll-p { line-height:1.4; letter-spacing:.08em; }
+.ds-gallery img.abs { transition:transform .9s cubic-bezier(.16,1,.3,1), clip-path 1.2s cubic-bezier(.76,0,.24,1); }
+
+@media (max-width:1100px) and (min-width:701px) {
+  .ds-coll-p { font-size:max(11px, calc(12.84 * 100cqw / 1440)); }
+  .ds-body { font-size:max(11px, calc(13.82 * 100cqw / 1440)); }
+}
+
+@media (max-width:700px) {
+  .ds-hero { padding-top:var(--header); }
+  .ds-hero > .ds-title { padding-bottom:0; }
+  .ds-hero > .ds-lede { font-size:18px; line-height:1.3; padding-top:12px; }
+  .ds-band { height:96px; }
+  .ds-band-track { padding:12px 0; }
+  .ds-look > .art { aspect-ratio:749 / 1123 !important; }
+  .ds-look .ds-sketch { left:0; top:0; width:100%; height:100%; }
+  .ds-look .ds-num { left:16px; top:calc(var(--header) + 8px); width:auto; font-size:72px; }
+  .ds-look .ds-cap { left:16px; top:auto; bottom:14px; width:auto; }
+  .ds-look > .ds-copy { padding:40px var(--gutter) 56px; }
+  .ds-h2 { font-size:clamp(52px,15vw,64px); line-height:.86; }
+  .ds-body { font-size:16px; padding-top:24px; max-width:none; letter-spacing:.03em; }
+  .ds-tiles { margin-top:32px; }
+  .ds-tiles li { gap:8px; padding:16px; min-height:0; }
+  .ds-tiles strong { font-size:32px; }
+  .ds-t-n, .ds-t-s { font-size:10px; }
+  .ds-coll { padding-top:24px; }
+  .ds-coll > .ds-credit { font-size:10px; padding:24px var(--gutter) 0; }
+  .ds-coll > .ds-coll-h { font-size:clamp(44px,13vw,60px); padding:12px var(--gutter) 4px; white-space:normal; line-height:1; }
+  .ds-coll > .ds-coll-p { font-size:16px; padding:16px var(--gutter) 32px; }
+  .ds-gallery { aspect-ratio:auto; }
+  .ds-gallery > .art { position:static; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .ds-gallery img.abs { position:static; width:100%; height:auto !important; aspect-ratio:2 / 3; }
+  .ds-gallery img.g-wide { grid-column:span 2; aspect-ratio:3 / 2; }
+  .ds-gallery img.g-tall { grid-column:span 2; aspect-ratio:625 / 722; }
+}
+
+/* ---------- Hero: the photo unfolds like pleated fabric, the title is stitched ---------- */
+.ds-js .ds-hero.is-pleating .ds-face { opacity:0; }
+.ds-pleats { perspective:1800px; pointer-events:none; overflow:hidden; }
+.ds-pleat { position:absolute; top:0; height:100%; background-repeat:no-repeat; transform-origin:0 50%; backface-visibility:hidden;
+  animation:ds-pleat 1.5s cubic-bezier(.2,.75,.2,1) both; animation-delay:var(--pd,0ms); }
+.ds-pleat::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #0000 0%, #0000 40%, #0008 100%); animation:ds-pleat-shade 1.5s ease both; animation-delay:var(--pd,0ms); }
+@keyframes ds-pleat { from { transform:rotateY(-86deg) translateZ(0); filter:brightness(.55) saturate(1.4); } to { transform:none; filter:none; } }
+@keyframes ds-pleat-shade { from { opacity:1; } to { opacity:0; } }
+.ds-sheen { overflow:hidden; pointer-events:none; }
+.ds-sheen::before { content:""; position:absolute; top:-10%; bottom:-10%; left:-60%; width:45%; transform:skewX(-16deg);
+  background:linear-gradient(90deg, #fff0, #e9dcff33 45%, #fff5 50%, #e9dcff33 55%, #fff0); animation:ds-sheen 1.9s cubic-bezier(.45,0,.2,1) both; animation-delay:var(--sd,0ms); }
+@keyframes ds-sheen { from { transform:translateX(0) skewX(-16deg); } to { transform:translateX(420%) skewX(-16deg); } }
+
+.ds-js .ds-title { width:max-content; }
+.ds-title .ds-l { display:inline-block; animation:ds-letter 1.1s cubic-bezier(.2,.9,.25,1.15) both; animation-delay:calc(var(--ld,0ms) + var(--k) * 70ms); }
+@keyframes ds-letter { from { opacity:0; transform:translateY(.45em) rotate(8deg); } to { opacity:1; transform:none; } }
+.ds-stitch { display:block; height:3px; margin-top:.08em; transform-origin:0 50%;
+  background:repeating-linear-gradient(90deg, var(--red) 0 11px, transparent 11px 18px); animation:ds-stitch 1.4s cubic-bezier(.65,0,.35,1) both; animation-delay:var(--sd,0ms); }
+@keyframes ds-stitch { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.ds-js .ds-rose { animation:ds-rose-in 1.8s cubic-bezier(.16,1,.3,1) both .3s, ds-float 11s ease-in-out 2.1s infinite alternate; animation-play-state:paused; }
+.ds-js .ds-hero.is-live .ds-rose { animation-play-state:running; }
+@keyframes ds-rose-in { from { opacity:0; transform:scale(.86) rotate(-8deg); } to { opacity:1; transform:none; } }
+@keyframes ds-float { from { transform:none; } to { transform:translate(-2%, 2.5%) rotate(-4deg); } }
+.ds-js .ds-band.is-live .ds-band-track { animation:ds-band 46s linear infinite; }
+@keyframes ds-band { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+/* ---------- Signature: Look 01 is made in front of you, slowly: Sketch -> Drape -> Fit -> Finish ---------- */
+.ds-make { position:absolute; inset:0; pointer-events:none; opacity:0; }
+.ds-make.is-on { opacity:calc(1 - var(--nv,0)); }
+.ds-make .ds-layer { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; }
+.ds-make .ds-layer img { position:absolute; inset:0 auto 0 0; width:101%; height:100%; object-fit:cover; max-width:none; }
+/* tailor's board: black, faint chalk grid */
+.ds-board { background:
+  linear-gradient(#ffffff10 1px, transparent 1px) 0 0 / 100% 4.1667%,
+  linear-gradient(90deg, #ffffff10 1px, transparent 1px) 0 0 / 6.25% 100%,
+  radial-gradient(120% 90% at 55% 40%, #17171a, #0a0a0b); }
+/* chalk sketch made from the photo itself (grey copy minus its own blur leaves only the edges), revealed top to bottom */
+.ds-chalk { background:#000; isolation:isolate; filter:brightness(3.4) contrast(1.15); mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg, #000 calc(var(--rv,0) * 135% - 35%), #0000 calc(var(--rv,0) * 135%));
+          mask-image:linear-gradient(180deg, #000 calc(var(--rv,0) * 135% - 35%), #0000 calc(var(--rv,0) * 135%)); }
+.ds-chalk img { filter:grayscale(1); }
+.ds-chalk img + img { filter:grayscale(1) blur(3px); mix-blend-mode:difference; }
+/* the toile: the look in plain muslin tones, falling in on the diagonal */
+.ds-toile {
+  -webkit-mask-image:linear-gradient(168deg, #000 calc(var(--dv,0) * 160% - 60%), #0000 calc(var(--dv,0) * 160%));
+          mask-image:linear-gradient(168deg, #000 calc(var(--dv,0) * 160% - 60%), #0000 calc(var(--dv,0) * 160%)); }
+.ds-toile img { filter:grayscale(1) sepia(.4) brightness(1.12) contrast(.94); }
+/* fitting marks */
+.ds-fit .ds-ln { fill:none; stroke:var(--red); stroke-width:3; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:calc(1 - var(--fv,0)); }
+.ds-fit .ds-grain { fill:none; stroke:#fff; stroke-width:2; stroke-dasharray:9 9; opacity:calc(var(--fv,0) * .8); }
+.ds-fit .ds-tick { stroke:var(--red); stroke-width:3; stroke-linecap:round; opacity:var(--pv,0); }
+.ds-fit .ds-pin { opacity:var(--pv,0); }
+.ds-fit .ds-pin line { stroke:#d9d6d0; stroke-width:3; stroke-linecap:round; }
+.ds-fit .ds-pin circle { fill:var(--red); stroke:#0006; stroke-width:1.5; }
+/* little tape-measure progress strip that stays in view on the photo */
+.ds-tl { position:absolute; left:4%; right:4%; top:0; z-index:3; padding:10px 14px 12px; border-radius:10px; background:#000000b8; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; pointer-events:none; opacity:0; transition:opacity 1s ease; }
+.ds-tl.is-on { opacity:1; }
+.ds-tl-tape { position:relative; height:14px; border-radius:2px; background:
+  repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 2.5%) 0 0 / 100% 45% no-repeat,
+  repeating-linear-gradient(90deg, #111 0 1.5px, transparent 1.5px 12.5%) 0 0 / 100% 80% no-repeat, #e9d77a; }
+.ds-tl-mark { position:absolute; top:-5px; bottom:-5px; left:0; width:2px; margin-left:-1px; background:var(--red); box-shadow:0 0 0 1px #fff8; }
+.ds-tl-mark::before { content:""; position:absolute; left:50%; top:-5px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--red); }
+.ds-tl-words { display:grid; grid-template-columns:repeat(4, 1fr); margin-top:9px; }
+.ds-tl-words span { text-align:center; font:400 clamp(11px, calc(12 * 100vw / 1440), 13px)/1.3 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; opacity:.4; transition:opacity .9s ease; }
+.ds-tl-words span.is-on, .ds-tl-words span.is-done { opacity:1; }
+.ds-tl-words span.is-on::before { content:""; display:inline-block; width:6px; height:6px; margin:0 .5em .12em 0; border-radius:50%; background:var(--red); vertical-align:middle; }
+/* the four tiles follow along: outlined until their step comes, then filled in */
+.ds-tiles strong { transition:color 1s ease, -webkit-text-stroke-color 1s ease; -webkit-text-stroke:1px transparent; }
+.ds-tiles li { position:relative; }
+.ds-tiles li::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:0 50%; transition:transform 1.4s cubic-bezier(.65,0,.35,1); }
+.ds-look.is-making .ds-tiles li:not(.is-on):not(.is-done) strong { color:transparent; -webkit-text-stroke-color:#ffffff8c; }
+.ds-look.is-making .ds-tiles li:not(.is-on):not(.is-done) .ds-t-s { opacity:.5; }
+.ds-tiles .ds-t-s { transition:opacity 1s ease; }
+.ds-look.is-making .ds-tiles li.is-on { background:#ffffff12; }
+.ds-look.is-making .ds-tiles li.is-on::after { transform:scaleX(1); }
+@media (max-width:700px) { .ds-tl { padding:8px 10px 10px; } .ds-tl-words span { font-size:10px; letter-spacing:.1em; } .ds-chalk img + img { filter:grayscale(1) blur(2px); } }
+
+@media (prefers-reduced-motion:reduce) {
+  .ds-pleats, .ds-sheen, .ds-stitch, .ds-make, .ds-tl { display:none; }
+  .ds-hero .ds-face { opacity:1 !important; }
+  .ds-rose, .ds-title .ds-l, .ds-band-track { animation:none !important; }
+}

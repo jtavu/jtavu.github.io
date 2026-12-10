@@ -1,0 +1,4 @@
+/* Marketing add-on: keep PUBLISH. clear of the left page edge at every width */
+.mk-words .art > p.word:nth-of-type(4) { left:max(14px, calc(24 / 1440 * 100%)); }
+/* tall or narrow windows: centre the pinned scene instead of leaving a white band under it */
+@media (min-width:701px) { .mk-pin > .mk-words { top:max(calc(var(--header, 68px) - 4.2vw), calc((100vh + var(--header, 68px) - 73.82vw) / 2)); } }

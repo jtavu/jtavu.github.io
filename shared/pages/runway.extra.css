@@ -1,0 +1,44 @@
+/* Runway add-ons (demo). The page is evergreen: no date, venue, schedule or countdown, nothing read from runway.json. */
+
+/* ---- hero title: anchored to the right edge so it never runs off the page ---- */
+@media (min-width:701px) {
+  .stage.rw-hero > .rw-title { left:auto; right:calc(36 / 1440 * 100%); width:auto; white-space:nowrap; }
+}
+.rw-title { perspective:900px; }
+.rw-title .rw-l { display:inline-block; backface-visibility:hidden; }
+.rw-title.rw-spin .rw-l { animation:rw-spin-in 1.1s cubic-bezier(.2,.9,.25,1) both; animation-delay:calc(var(--wait,0ms) + var(--i) * 55ms); }
+@keyframes rw-spin-in {
+  0% { opacity:0; transform:rotateY(-270deg) translateY(.25em); }
+  35% { opacity:1; }
+  100% { opacity:1; transform:none; }
+}
+
+/* ---- badge: a ring of text turning around the FAST logo ---- */
+.rw-hero .art > .rw-ring { height:auto !important; aspect-ratio:1; z-index:2; pointer-events:none; color:#fff; opacity:0; transform:scale(.6) rotate(-90deg); transition:opacity .8s ease, transform 1.4s cubic-bezier(.16,1,.3,1); }
+.rw-hero .art > .rw-ring.is-in { opacity:1; transform:none; }
+.rw-ring svg { display:block; width:100%; height:100%; overflow:visible; animation:rw-turn 22s linear infinite; animation-play-state:paused; }
+.rw-ring.is-run svg { animation-play-state:running; }
+.rw-ring text { fill:currentColor; font:400 14.5px "Prata", serif; letter-spacing:0; }
+.rw-ring-line { fill:none; stroke:currentColor; stroke-width:.8; opacity:.55; }
+.rw-ring-disc { fill:rgba(0,0,0,.28); }
+.rw-ring > img { position:absolute; left:24%; top:50%; width:52%; height:auto; transform:translateY(-50%); }
+@keyframes rw-turn { to { transform:rotate(360deg); } }
+
+/* ---- season line in the ticket panel, full-bleed second photo with the show name running across it ---- */
+.rw-ever .rw-cta .rw-season { font-size:clamp(54px,8.3vw,120px); line-height:1; letter-spacing:-.03em; margin-top:.12em; }
+.rw-band { position:absolute; left:0; right:0; bottom:clamp(20px,4vw,56px); z-index:2; overflow:hidden; pointer-events:none; color:#fff; }
+.rw-band-track { display:flex; width:max-content; white-space:nowrap; font:400 clamp(44px,8.3vw,120px)/1.15 "Prata", serif; letter-spacing:.02em; text-shadow:0 2px 24px rgba(0,0,0,.25); animation:rw-band 40s linear infinite; animation-play-state:paused; }
+.rw-band.is-run .rw-band-track { animation-play-state:running; }
+.rw-band-track > * { padding-right:.45em; }
+.rw-band-track i { font-style:normal; color:#e63c3c; }
+@keyframes rw-band { to { transform:translateX(-50%); } }
+
+@media (max-width:700px) {
+  .rw-hero .art > .rw-ring { left:auto; right:var(--gutter); top:auto; bottom:calc(18 / 560 * 100%); width:108px; }
+  .rw-hero > .rw-title { text-shadow:0 1px 14px rgba(0,0,0,.45); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .rw-ring svg, .rw-band-track { animation:none !important; }
+  .rw-hero .art > .rw-ring { opacity:1 !important; transform:none !important; transition:none !important; }
+}

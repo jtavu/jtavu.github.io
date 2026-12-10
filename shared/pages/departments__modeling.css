@@ -1,0 +1,131 @@
+/* Modeling (Figma "modeling - jannet"). Signature: the catwalk (Past Works photos glide in down the runway and flash to silhouette on their mark), plus
+   hero letter drop, Runway step-through with silhouette flash, Editorial red flood + letter flips, blooming flowers.
+   Every effect class below is added by the JS; without it the page is the static Figma layout. */
+.md-hero { color:var(--white); }
+.md-title { text-align:right; line-height:1.1; font-weight:400; white-space:nowrap; }
+.md-hero > .art { overflow:hidden; }
+.md-lede { text-align:right; line-height:1.2; }
+.md-tag { font-size:max(8px, calc(9 * 100cqw / 1440)); line-height:1; color:var(--white); white-space:nowrap; }
+.md-tag-r { text-align:right; left:auto; right:calc(50 / 1440 * 100%); width:auto; }
+.md-rule { height:1px; background:currentColor; opacity:.9; }
+.md-word { font-family:"IM Fell English",Georgia,serif; font-weight:400; font-size:calc(430 * 100cqw / 1440); line-height:1.267; white-space:nowrap; color:var(--white); }
+/* sized to sit inside the page with a margin, so no letter is cut at the edge */
+.md-word-run { font-size:calc(396 * 100cqw / 1440); text-align:center; }
+.md-word-it { font-style:italic; font-size:calc(350 * 100cqw / 1440); line-height:1; color:var(--black); }
+body :is(.md-word-it, #fx-type) { letter-spacing:.02em !important; }
+.md-cut { object-fit:contain !important; pointer-events:none; }
+.md-runway > .md-path { line-height:1.25; }
+.md-kicker { color:#790100; font-size:calc(16 * 100cqw / 1440); line-height:1; margin:0 0 .6em !important; letter-spacing:.05em; }
+.md-red { background:#790100; }
+.md-editorial { background:var(--white); color:var(--black); }
+.md-works-title { font-weight:400; line-height:1.1; color:var(--white); }
+.md-works-sub { line-height:1.2; color:var(--white); }
+.md-works { z-index:0; }
+.md-flower { object-fit:contain !important; pointer-events:none; }
+
+/* Catwalk (added by the JS only while the effect runs) */
+.md-catwalk { position:absolute; left:50%; top:calc(200 / 3947 * 100%); bottom:0; width:clamp(60px, 9cqw, 140px); transform:translateX(-50%) scaleY(var(--cw, 0)); transform-origin:top; pointer-events:none; z-index:-1;
+  background:linear-gradient(90deg, transparent, #ffffff10 18%, #ffffff10 82%, transparent),
+             repeating-linear-gradient(180deg, #ffffff55 0 26px, transparent 26px 60px) center / 1px 100% no-repeat; }
+.md-catwalk::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%); background:linear-gradient(180deg, #ffffff00, #ffffffaa 30%, #79010099 70%, #ffffff00); filter:blur(1px); box-shadow:0 0 18px 2px #ffffff30; }
+/* Past Works: each photo is cut in from the runway side (a clip wipe, the photo itself never moves), lands as a
+   black silhouette, fades up to colour, then a soft light sweeps across it once. */
+.md-pw .md-walk { clip-path:inset(0 0 0 100%); filter:brightness(0); transition:clip-path 1.15s cubic-bezier(.77,0,.18,1), filter 1s ease .95s; }
+.md-pw .md-walk.md-r { clip-path:inset(0 100% 0 0); }
+.md-pw .md-walk.is-in { clip-path:inset(0 0 0 0); filter:none; }
+.md-sheen { pointer-events:none; opacity:0; mix-blend-mode:soft-light;
+  background:linear-gradient(105deg, #fff0 35%, #ffffffb0 50%, #fff0 65%) 160% 0 / 300% 100% no-repeat; }
+.md-sheen.is-in { animation:md-sheen 1.5s cubic-bezier(.4,0,.2,1) 1.5s both; }
+@keyframes md-sheen { 0% { opacity:0; background-position:160% 0; } 15% { opacity:1; } 85% { opacity:1; } 100% { opacity:0; background-position:-60% 0; } }
+
+/* Editorial pathway: magazine-style stacked type. Big italic lines rise out of a mask one by one, the body lines follow,
+   and the frame corners around "the frame." are pushed outward. The hidden start state exists only once the JS adds .md-lines. */
+.md-ed-path { color:var(--black); }
+.md-ed-path .md-g { margin:0; }
+.md-ed-path .md-g2 { margin-top:calc(34 * 100cqw / 1440) !important; }
+.md-ln { display:block; }
+.md-in { display:inline-block; }
+.md-big { font-family:"IM Fell English",Georgia,serif; font-size:calc(62 * 100cqw / 1440); line-height:1.02; letter-spacing:-.01em; white-space:nowrap; padding-right:.15em; }
+.md-big em { font-style:italic; color:#790100; }
+.md-i1 { padding-left:1.3em; }
+.md-i2 { padding-left:.55em; }
+.md-and { font-size:.62em; font-style:italic; color:var(--black); vertical-align:.12em; }
+.md-body { font-size:calc(21 * 100cqw / 1440); line-height:1.3; margin-top:.75em; }
+.md-dash { display:inline-block; width:2.2em; height:1px; background:#790100; vertical-align:.33em; margin-right:.6em; transform-origin:left; }
+.md-frame { position:relative; display:inline-block; padding:0 .3em; margin-left:.1em; white-space:nowrap; }
+.md-c { position:absolute; width:.45em; height:.45em; border:0 solid #790100; }
+.md-c1 { left:-.15em; top:-.2em; border-width:1.5px 0 0 1.5px; }
+.md-c2 { right:-.15em; top:-.2em; border-width:1.5px 1.5px 0 0; }
+.md-c3 { left:-.15em; bottom:-.2em; border-width:0 0 1.5px 1.5px; }
+.md-c4 { right:-.15em; bottom:-.2em; border-width:0 1.5px 1.5px 0; }
+
+.md-lines:not(.is-done) .md-ln { clip-path:inset(-.4em -2em -.3em -2em); }
+.md-lines .md-in { transform:translateY(140%) skewY(4deg); transition:transform 1.05s cubic-bezier(.16,1,.3,1) calc(var(--li) * 120ms); }
+.md-lines .md-dash { transform:scaleX(0); transition:transform .8s cubic-bezier(.16,1,.3,1) calc(var(--li) * 120ms + 350ms); }
+.md-lines .md-c { opacity:0; translate:var(--cx) var(--cy); transition:translate .9s cubic-bezier(.2,1.4,.4,1) 1.3s, opacity .3s ease 1.3s; }
+.md-c1 { --cx:.35em; --cy:.3em; } .md-c2 { --cx:-.35em; --cy:.3em; } .md-c3 { --cx:.35em; --cy:-.3em; } .md-c4 { --cx:-.35em; --cy:-.3em; }
+.md-lines.is-in .md-in, .md-lines.is-in .md-dash { transform:none; }
+.md-lines.is-in .md-c { opacity:1; translate:0 0; }
+/* continuous slow "breathing" of the frame while the copy is on screen (corners only, text never moves) */
+.md-lines.is-done.is-live .md-c { animation:md-push 3.2s ease-in-out infinite alternate; }
+@keyframes md-push { to { translate:calc(var(--cx) * -.35) calc(var(--cy) * -.35); } }
+
+@media (max-width:700px) {
+  .md-ed-path .md-big { font-size:clamp(30px, 9.4vw, 40px); }
+  .md-ed-path .md-i1 { padding-left:.9em; }
+  .md-ed-path .md-i2 { padding-left:.3em; }
+  .md-ed-path .md-body { font-size:17px; }
+  .md-ed-path .md-g2 { margin-top:26px !important; }
+  .md-ed-path .md-dash { width:1.6em; }
+  .md-editorial > .md-ed-path { padding-bottom:56px; }
+  .stage.md-hero > .art { aspect-ratio:390 / 520; }
+  .md-hero-img { object-position:22% 50%; }
+  .md-hero { padding-bottom:8px; }
+  .md-hero > .md-title { text-align:left; font-size:clamp(44px,13vw,60px); padding-bottom:0; }
+  .md-hero > .md-lede { text-align:left; font-size:18px; padding-top:8px; }
+  .md-runway > .md-path { font-size:17px; }
+  .md-runway > .md-path br { display:none; }
+  .md-kicker { font-size:14px; }
+  .md-tag { font-size:7px; }
+  .md-works > .md-works-title { font-size:clamp(44px,13vw,60px); padding-bottom:0; }
+  .md-works > .md-works-sub { font-size:18px; padding-top:8px; padding-bottom:16px; }
+  .md-works > .art { margin-top:calc(-193 / 1440 * 100vw); }
+}
+
+/* ---- Hero entrance: the photo snaps into focus, "Modeling" drops in letter by letter and lands on a pose ---- */
+.md-l { display:inline-block; }
+.md-fx-hero .md-hero-img { animation:md-focus 1.9s cubic-bezier(.16,1,.3,1) var(--md-wait, 0ms) both; }
+.md-fx-hero .md-title .md-l { transform-origin:50% 100%; animation:md-drop .95s cubic-bezier(.2,1.5,.4,1) calc(var(--md-wait, 0ms) + 300ms + var(--i) * 75ms) both; }
+@keyframes md-focus { 0% { filter:blur(18px) contrast(1.7) brightness(.25); } 45% { filter:blur(0) contrast(1.35) brightness(.9); } 100% { filter:none; } }
+@keyframes md-drop {
+  0% { opacity:0; transform:translateY(-160%) rotate(-18deg) skewX(-14deg); }
+  55% { opacity:1; transform:translateY(6%) rotate(3deg) skewX(4deg) scaleY(.9); }
+  100% { opacity:1; transform:none; }
+}
+.md-hero-img, .md-hero > .md-title, .md-hero > .md-lede { will-change:translate; }
+
+/* ---- Runway: the model steps through the word; a front copy of the word covers her until she is out ---- */
+.md-runway .md-cut, .md-editorial .md-cut { transform-origin:50% 100%; }
+.md-word-front { pointer-events:none; }
+/* Silhouette strobe: a cut-out silhouette of the model flashes over her in place (on, off, on, fade) while a second
+   silhouette sits still behind her and fades. Opacity only: the model and the silhouettes never move. */
+.md-echo { pointer-events:none; opacity:0; -webkit-mask:var(--m) center / contain no-repeat; mask:var(--m) center / contain no-repeat; background:var(--c, #790100); translate:var(--ex, 0) var(--ey, 0); }
+.md-echo.is-on { animation:md-strobe 1.3s linear var(--t, 0ms) both; }
+.md-echo.md-ghost.is-on { animation:md-ghost 1.6s ease-out var(--t, 0ms) both; }
+@keyframes md-strobe { 0% { opacity:0; } 5% { opacity:.94; } 11% { opacity:0; } 17% { opacity:.94; } 30% { opacity:.94; } 100% { opacity:0; } }
+@keyframes md-ghost { 0% { opacity:0; } 12% { opacity:.7; } 100% { opacity:0; } }
+
+/* ---- Editorial: the section arrives flooded red, the flood shrinks into the red panel ---- */
+.md-flood { position:absolute; inset:0; background:#790100; pointer-events:none; }
+.md-word-it .md-l { transform-origin:50% 85%; }
+
+/* ---- Past Works flowers bloom in spinning, then sway while on screen ---- */
+.md-flower.is-bloomed { animation:md-sway 7s ease-in-out infinite alternate; animation-play-state:paused; transform-origin:50% 60%; }
+.md-works.md-live .md-flower.is-bloomed { animation-play-state:running; }
+@keyframes md-sway { 0% { transform:rotate(-2.5deg) scale(1); } 100% { transform:rotate(3deg) scale(1.03); } }
+
+@media (prefers-reduced-motion:reduce) {
+  .md-sheen, .md-lines.is-done.is-live .md-c, .md-flower.is-bloomed, .md-fx-hero .md-hero-img, .md-fx-hero .md-title .md-l { animation:none !important; }
+  .md-lines .md-in, .md-lines .md-dash, .md-lines .md-c, .md-pw .md-walk { opacity:1 !important; transform:none !important; translate:none !important; filter:none !important; clip-path:none !important; }
+  .md-catwalk, .md-echo, .md-flood, .md-word-front { display:none; }
+}
