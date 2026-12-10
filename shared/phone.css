@@ -1,0 +1,35 @@
+/* Phone layout fixes for the Hi Fi pages (390px and up to 700px). */
+@media (max-width:700px) {
+  /* photo credits: one line, pinned to the right edge */
+  .stage .credit { white-space:nowrap; width:auto !important; left:auto !important; right:12px; font-size:11px; }
+
+  /* Graphic Design hero: taller crop so the spotlight photo fills the phone, title sits on it */
+  .stage.gd-hero { display:block !important; position:relative; }
+  .stage.gd-hero > .art { aspect-ratio:390 / 470 !important; }
+  .stage.gd-hero > .art > img.abs { left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:50% 70%; }
+  .stage.gd-hero > .gd-title { position:absolute !important; top:calc(var(--header, 68px) + 24px) !important; left:var(--gutter) !important; margin:0 !important; z-index:2; }
+  .stage .credit { top:auto !important; bottom:8px; }
+
+  /* Graphic Design: collage fills the width, the eight pieces become a two-column grid */
+  section[aria-label="Graphic Design work"] { aspect-ratio:1003 / 760; }
+  section[aria-label="Graphic Design work"] img.abs { left:2%; top:0; width:96%; height:100%; object-fit:contain; }
+  .stage.gd-grid { aspect-ratio:auto; padding:28px var(--gutter) 36px; }
+  .stage.gd-grid > .art { position:static; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .stage.gd-grid img.abs { position:static; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+
+  /* Marketing: readable copy above the stickers */
+  .stage > .mk-copy h1 { font-size:52px !important; }
+  .stage > .mk-copy > p { font-size:17px !important; line-height:1.35; }
+  .stage > .mk-copy .mk-social > span { font-size:28px !important; }
+  .stage > .mk-copy .mk-cta { font-size:20px !important; }
+  .mk-top > .art { margin-top:-6%; }
+  html.mo .mk-tag { font-size:11px !important; --y:500 !important; border-width:1.5px; box-shadow:2px 2px 0 var(--red); }
+
+  /* Sustainability: letters and the photo stack scaled up to use the width */
+  .stage.su-hero > .art { width:116%; margin-left:0; }
+  .stage.su-band > .art { width:250%; margin-left:-4%; }
+
+  /* Runway: taller hero, title sits top right clear of the FAST logo */
+  .stage.rw-hero > .art { aspect-ratio:390 / 560 !important; }
+  .stage.rw-hero > .rw-title { position:absolute !important; top:calc(var(--header, 68px) + 14px) !important; bottom:auto !important; right:var(--gutter) !important; left:auto !important; }
+}

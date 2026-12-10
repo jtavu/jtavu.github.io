@@ -1,0 +1,14 @@
+/* Homepage: the thin scroll arrows become spinning badges (demo) */
+.fx-badge { position:relative; display:inline-grid; place-items:center; width:96px; height:96px; color:var(--pink, #e63c3c); }
+.fx-badge .fx-ring { position:absolute; inset:0; width:100%; height:100%; animation:fx-spin 12s linear infinite; }
+.fx-badge .fx-ring text { font:600 9.5px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing:.28em; fill:currentColor; text-transform:uppercase; }
+.fx-badge .fx-core { width:34px; height:34px; border-radius:50%; background:currentColor; display:grid; place-items:center; animation:fx-pulse 1.8s ease-in-out infinite; }
+.fx-badge .fx-core svg { width:12px; height:16px; color:#0b0b0b; animation:fx-drop 1.8s cubic-bezier(.6,0,.4,1) infinite; }
+a.fx-badge:hover .fx-ring, a.fx-badge:focus-visible .fx-ring { animation-duration:3s; }
+.scroll-cue.fx-badge { transition:opacity .4s ease, transform .4s ease; }
+.fx-gone { opacity:0 !important; transform:translateY(12px) scale(.9); pointer-events:none; }
+@keyframes fx-spin { to { transform:rotate(360deg); } }
+@keyframes fx-pulse { 50% { transform:scale(1.12); box-shadow:0 0 0 10px rgba(230,60,60,.12); } }
+@keyframes fx-drop { 0% { transform:translateY(-6px); opacity:0 } 30% { opacity:1 } 70% { transform:translateY(4px); opacity:1 } 100% { transform:translateY(8px); opacity:0 } }
+@media (max-width:700px) { .fx-badge { width:78px; height:78px; } .fx-badge .fx-core { width:28px; height:28px; } }
+@media (prefers-reduced-motion: reduce) { .fx-badge .fx-ring, .fx-badge .fx-core, .fx-badge .fx-core svg { animation:none; } }

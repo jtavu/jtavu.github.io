@@ -1,0 +1,76 @@
+/* Page motion for the Hi Fi pages. Everything is opt-in through motion.js and switched off for reduced motion. */
+.mo [data-mo] { will-change:transform, opacity, clip-path; }
+.mo [data-mo="rise"] { opacity:0; transform:translateY(36px); transition:opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="clip"] { clip-path:inset(100% 0 0 0); transition:clip-path 1.2s cubic-bezier(.76,0,.24,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="clip-down"] { clip-path:inset(0 0 100% 0); transition:clip-path 1.2s cubic-bezier(.76,0,.24,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="wipe"] { clip-path:inset(0 100% 0 0); transition:clip-path 1.4s cubic-bezier(.76,0,.24,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="pop"] { opacity:0; transform:translateY(30px) rotate(var(--rot,-4deg)) scale(.92); transition:opacity .6s ease, transform .9s cubic-bezier(.34,1.56,.64,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="slap"] { opacity:0; transform:scale(1.35) rotate(var(--rot,-10deg)); transition:opacity .25s ease, transform .7s cubic-bezier(.34,1.7,.64,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="drop"] { opacity:0; transform:translateY(-70px) rotate(var(--rot,8deg)); transition:opacity .5s ease, transform 1s cubic-bezier(.34,1.45,.64,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="from-right"] { opacity:0; transform:translateX(18%); transition:opacity .9s ease, transform 1.3s cubic-bezier(.16,1,.3,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="lights"] { filter:brightness(0); transform:scale(1.08); transition:filter 1.6s ease, transform 2.2s cubic-bezier(.16,1,.3,1); transition-delay:var(--d,0ms); }
+.mo [data-mo="zoom"] { transform:scale(1.14); transition:transform 2.6s cubic-bezier(.16,1,.3,1); }
+.mo .is-in[data-mo] { opacity:1; transform:none; clip-path:inset(0 0 0 0); filter:none; }
+/* split words */
+.mo .mo-w { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; margin-bottom:-.08em; }
+.mo .mo-w > span { display:inline-block; transform:translateY(105%); transition:transform 1s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--d,0ms) + var(--k) * 55ms); }
+.mo .is-in .mo-w > span, .mo .mo-w.is-in > span { transform:none; }
+/* scroll-scrubbed words (Marketing) */
+.mo .mo-scrub { opacity:.08; transform:translateX(-14%); filter:blur(6px); transition:opacity .5s ease, transform .8s cubic-bezier(.16,1,.3,1), filter .5s ease; }
+.mo .mo-scrub.is-on { opacity:1; transform:none; filter:none; }
+/* hover polish */
+.mo .gd-grid img.abs, .mo .pd-grid li { transition:transform .6s cubic-bezier(.16,1,.3,1), box-shadow .6s ease; }
+.mo .gd-grid img.abs:hover { transform:translateY(-8px) rotate(var(--hrot,1.5deg)) scale(1.04); z-index:2; box-shadow:0 18px 40px #0003; }
+.mo .pd-grid li { transform-style:preserve-3d; }
+.mo .rw-btn { transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion:reduce) { .mo [data-mo], .mo .mo-w > span, .mo .mo-scrub { opacity:1 !important; transform:none !important; clip-path:none !important; filter:none !important; transition:none !important; } }
+
+/* ---- Layout proposals (demo) ---- */
+/* Graphic Design: the staircase text is the only copy, so phones show it as a normal paragraph */
+@media (max-width:700px) {
+  .mo .gd-sweater > .gd-stair { display:block; white-space:normal; font-size:20px; line-height:1.25; color:var(--black); }
+}
+/* Marketing: the PITCH / FILM / EDIT / PUBLISH section holds still while the words play out */
+@media (min-width:701px) {
+  .mk-pin { position:relative; height:calc(73.82vw + 170vh); }
+  .mk-pin > .mk-words { position:sticky; top:calc(var(--header, 68px) - 4.2vw); }
+  .mk-pin img[src*="mk-big"] { transform:scale(calc(1.08 - var(--mkp, 0) * .08)); transform-origin:70% 40%; }
+}
+/* Professional Development: event flyers travel sideways while the section is pinned */
+.pd-intro { padding-bottom:clamp(24px,3vw,40px); }
+.pd-intro > p { margin:0; }
+.pd-pin { position:relative; }
+.pd-sticky { padding:0 clamp(24px,3.4vw,49px); }
+.pd-strip-label { margin:0 0 18px; }
+.pd-track { display:flex; gap:clamp(14px,1.9vw,27px); width:max-content; grid-template-columns:none; }
+.pd-track li { flex:none; width:clamp(240px,30.2vw,435px); }
+@media (min-width:701px) {
+  .pd-sticky { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; padding-top:calc(var(--header, 68px) + 8px); }
+  .pd-intro { padding-bottom:0; }
+  .pd-track { will-change:transform; }
+  .pd-track li { width:clamp(240px, calc((100vh - var(--header, 68px) - 120px) * 435 / 565), 560px); }
+}
+@media (max-width:700px) {
+  .pd-sticky { overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:24px; -webkit-overflow-scrolling:touch; }
+  .pd-sticky { padding:0 0 24px 24px !important; scroll-padding-left:24px; }
+  .pd-track { padding-right:24px; }
+  .pd-track li { width:78vw; scroll-snap-align:start; }
+}
+
+/* Runway (evergreen): no date / venue / schedule. Ticket link, a contact sheet of the show photos, full-bleed photo. */
+.rw-ever .rw-cta { justify-content:center; }
+.rw-go { margin-top:clamp(32px,4.4vw,64px); }
+.rw-sheet { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(6px,.7vw,10px); margin-top:clamp(40px,5vw,72px); padding:clamp(18px,1.9vw,26px) clamp(8px,.8vw,12px); background:#111; border-radius:3px; max-width:640px;
+  --hole:radial-gradient(circle at 50% 50%, #fcfcfc 0 45%, transparent 50%);
+  background-image:linear-gradient(90deg, #fcfcfc 0 40%, transparent 40%), linear-gradient(90deg, #fcfcfc 0 40%, transparent 40%);
+  background-size:clamp(14px,1.4vw,20px) clamp(6px,.6vw,8px); background-repeat:repeat-x; background-position:4px clamp(6px,.6vw,9px), 4px calc(100% - clamp(6px,.6vw,9px)); background-color:#111; }
+.rw-sheet img { width:100%; aspect-ratio:4 / 5; object-fit:cover; max-width:none; display:block; }
+.rw-sheet .rw-flashes { border-radius:3px; }
+.rw-ever .rw-photo { object-position:50% 12%; }
+.rw-reel { display:block; position:relative; overflow:hidden; background:var(--black); }
+.rw-reel .rw-photo { display:block; height:min(62vw,900px); min-height:0 !important; object-position:50% 35%; }
+@media (max-width:700px) {
+  .rw-ever .rw-cta { padding-bottom:36px; }
+  .rw-sheet { max-width:none; }
+  .rw-reel .rw-photo { height:auto; aspect-ratio:4 / 5; }
+}

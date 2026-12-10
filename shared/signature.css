@@ -1,0 +1,88 @@
+/* One signature effect per Hi Fi page. Loaded with motion.js, off for reduced motion. */
+
+/* Graphic Design: live spotlights over the merch table, title flickers on like stage lights */
+.sig .gd-hero img[src*="gd-spot"] { display:none; }
+.sig .gd-hero img[src*="gd-hero"] { -webkit-mask-image:var(--spots); mask-image:var(--spots); }
+.sig .gd-title .sig-l { display:inline-block; opacity:0; }
+.sig .gd-title.is-lit .sig-l { animation:sig-flicker 1.1s steps(1, end) forwards; animation-delay:var(--fd); }
+.sig .gd-title { text-shadow:0 0 calc(var(--glow, 0) * 28px) rgba(255,255,255, calc(var(--glow, 0) * .75)); transition:text-shadow .2s linear; }
+@keyframes sig-flicker { 0% { opacity:0 } 8% { opacity:1 } 14% { opacity:.1 } 22% { opacity:1 } 30% { opacity:.25 } 44% { opacity:1 } 52% { opacity:.6 } 60%, 100% { opacity:1 } }
+.sig .gd-hero { cursor:none; }
+.sig .gd-hero a, .sig .gd-hero button { cursor:pointer; }
+@media (hover:none) { .sig .gd-hero { cursor:auto; } }
+
+/* Marketing: camera viewfinder over the PITCH / FILM / EDIT / PUBLISH photo, @fastcal tag bursts hearts */
+.mo .mk-tag { --x:318 !important; --y:503 !important; width:auto !important; font-size:calc(30 * 100cqw / 1440); rotate:-5deg; white-space:nowrap; display:inline-block; padding:.15em .5em; background:var(--white); color:var(--black); border:2px solid var(--black); border-radius:999px; box-shadow:4px 4px 0 var(--red); z-index:3; }
+.mk-vf { position:absolute; left:calc(720 / 1440 * 100%); top:calc(170 / 1063 * 100%); width:calc(660 / 1440 * 100%); height:calc(820 / 1063 * 100%); pointer-events:none; opacity:0; transition:opacity .6s ease; z-index:2; filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85)); font:600 calc(15 * 100cqw / 1440)/1 ui-monospace, Menlo, monospace; color:var(--white); letter-spacing:.08em; }
+.mk-vf.is-on { opacity:1; }
+.mk-vf i { position:absolute; width:8%; aspect-ratio:1; border:0 solid var(--white); }
+.mk-vf i:nth-child(1) { left:0; top:0; border-width:3px 0 0 3px; }
+.mk-vf i:nth-child(2) { right:0; top:0; border-width:3px 3px 0 0; }
+.mk-vf i:nth-child(3) { left:0; bottom:0; border-width:0 0 3px 3px; }
+.mk-vf i:nth-child(4) { right:0; bottom:0; border-width:0 3px 3px 0; }
+.mk-vf .rec { position:absolute; left:5%; top:4%; display:flex; align-items:center; gap:.5em; }
+.mk-vf .rec::before { content:""; width:.8em; height:.8em; border-radius:50%; background:#ff2d2d; animation:sig-blink 2.6s ease-in-out infinite; }
+.mk-vf .tc { position:absolute; right:5%; bottom:4%; }
+.mk-vf .mode { position:absolute; right:5%; top:4%; }
+.mk-vf .cross { position:absolute; left:50%; top:50%; width:5%; aspect-ratio:1; transform:translate(-50%,-50%); }
+.mk-vf .cross::before, .mk-vf .cross::after { content:""; position:absolute; background:var(--white); }
+.mk-vf .cross::before { left:0; right:0; top:50%; height:2px; margin-top:-1px; }
+.mk-vf .cross::after { top:0; bottom:0; left:50%; width:2px; margin-left:-1px; }
+@keyframes sig-blink { 50% { opacity:.45 } }
+.sig-heart { position:absolute; pointer-events:none; z-index:4; width:22px; height:20px; color:#ff2d55; animation:sig-heart 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes sig-heart { 0% { opacity:0; transform:translate(0,0) scale(.3) rotate(0deg) } 15% { opacity:1 } 100% { opacity:0; transform:translate(var(--hx), var(--hy)) scale(var(--hs)) rotate(var(--hr)) } }
+.mk-vf.snap i { animation:mk-snap .7s cubic-bezier(.16,1,.3,1); }
+.mk-vf.snap i:nth-child(1) { --sx:-6px; --sy:-6px; } .mk-vf.snap i:nth-child(2) { --sx:6px; --sy:-6px; }
+.mk-vf.snap i:nth-child(3) { --sx:-6px; --sy:6px; } .mk-vf.snap i:nth-child(4) { --sx:6px; --sy:6px; }
+.mk-vf.snap .cross { animation:mk-cross .7s ease-out; }
+@keyframes mk-snap { 0% { translate:var(--sx) var(--sy); } 100% { translate:0 0; } }
+@keyframes mk-cross { 0% { scale:1.2; opacity:.6 } 100% { scale:1; opacity:1 } }
+.mk-focus { position:absolute; pointer-events:none; z-index:3; opacity:0; }
+.mk-focus i { position:absolute; width:14%; max-width:28px; aspect-ratio:1; border:0 solid var(--red, #e10600); }
+.mk-focus i:nth-child(1) { left:0; top:0; border-width:2px 0 0 2px; }
+.mk-focus i:nth-child(2) { right:0; top:0; border-width:2px 2px 0 0; }
+.mk-focus i:nth-child(3) { left:0; bottom:0; border-width:0 0 2px 2px; }
+.mk-focus i:nth-child(4) { right:0; bottom:0; border-width:0 2px 2px 0; }
+.mk-focus.snap { animation:mk-focus 1.6s ease forwards; }
+@keyframes mk-focus { 0% { opacity:0; scale:1.08 } 30% { opacity:.9; scale:1 } 70% { opacity:.9 } 100% { opacity:0; scale:1 } }
+
+/* Professional Development: the flyers start as a stacked deck and deal out across the table */
+.mo .pd-track li { transform-origin:50% 90%; }
+@media (max-width:700px) {
+  .mo .pd-track li { opacity:0; transform:translateX(calc(var(--i) * -40%)) rotate(calc(var(--i) * -4deg + 3deg)); transition:opacity .4s ease, transform .9s cubic-bezier(.34,1.3,.64,1); transition-delay:calc(var(--i) * 110ms); }
+  .mo .pd-track.is-dealt li { opacity:1; transform:none; }
+}
+
+/* Sustainability: a red thread stitches through the fabric letters, with a needle leading it */
+.su-thread { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.su-thread.is-front { z-index:2; }
+.su-thread .stitch { fill:none; stroke:var(--red, #c00); stroke-width:4; stroke-linecap:round; stroke-dasharray:16 12; }
+.su-thread .needle { fill:#bbb; stroke:#555; stroke-width:1.2; }
+.su-band { position:relative; }
+.su-seam { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1; }
+.su-seam .stitch { fill:none; stroke:var(--red, #c00); stroke-width:3; stroke-linecap:round; stroke-dasharray:14 10; }
+.su-seam .needle { fill:#ddd; stroke:#777; stroke-width:1.2; transition:opacity .4s; }
+
+/* Runway: paparazzi camera flashes */
+.rw-flashes { position:absolute; inset:0; pointer-events:none; z-index:3; overflow:hidden; }
+.rw-flash { position:absolute; width:14%; aspect-ratio:1; transform:translate(-50%,-50%) scale(.3); border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.8) 0 3%, rgba(255,255,255,.26) 9%, rgba(255,255,255,.07) 28%, transparent 56%); opacity:0; animation:sig-pop .7s ease-out forwards; mix-blend-mode:screen; }
+.rw-flash::before, .rw-flash::after { content:""; position:absolute; left:50%; top:50%; width:90%; height:1.5px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); transform:translate(-50%,-50%); }
+.rw-flash::after { transform:translate(-50%,-50%) rotate(90deg); width:56%; }
+@keyframes sig-pop { 0% { opacity:0; transform:translate(-50%,-50%) scale(.3) } 18% { opacity:.75; transform:translate(-50%,-50%) scale(1) } 100% { opacity:0; transform:translate(-50%,-50%) scale(1.15) } }
+
+@media (prefers-reduced-motion:reduce) { .mk-vf, .sig-heart, .su-thread, .su-seam, .rw-flashes, .mk-focus { display:none !important; } .sig .gd-title .sig-l { opacity:1 !important; animation:none !important; } }
+
+/* Graphic Design: slit-scan sweater + staircase copy printing line by line */
+.sig .gd-strips-src { visibility:hidden; }
+.sig .gd-settled .gd-strips-src { visibility:visible; }
+.gd-settled .gd-strips > span { visibility:hidden; }
+.gd-strips { overflow:visible; pointer-events:none; }
+.gd-strips > span { position:absolute; top:0; height:100%; background-repeat:no-repeat; mix-blend-mode:multiply; will-change:transform; }
+.sig .gd-stair .sig-line { display:inline-block; position:relative; overflow:hidden; vertical-align:top; }
+.sig .gd-stair .sig-line > span { display:inline-block; transform:translateX(-102%); transition:transform .7s cubic-bezier(.16,1,.3,1) .18s; }
+.sig .gd-stair .sig-line::after { content:""; position:absolute; inset:.08em 0; background:#e63c3c; transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+.sig .gd-stair .sig-line.is-in > span { transform:none; }
+.sig .gd-stair .sig-line.is-in::after { animation:gd-marker .62s cubic-bezier(.7,0,.3,1) forwards; }
+@keyframes gd-marker { 0% { transform:scaleX(0); transform-origin:left } 45% { transform:scaleX(1); transform-origin:left } 55% { transform:scaleX(1); transform-origin:right } 100% { transform:scaleX(0); transform-origin:right } }
+.gd-sweater .credit { z-index:2; }
+@media (max-width:700px) { .sig .gd-stair .sig-line { display:inline; overflow:visible; } .sig .gd-stair .sig-line > span { transform:none; opacity:0; transition:opacity .6s ease; } .sig .gd-stair .sig-line.is-in > span { opacity:1; } .sig .gd-stair .sig-line::after { display:none; } }
