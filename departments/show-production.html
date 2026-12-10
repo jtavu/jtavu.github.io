@@ -27,6 +27,7 @@
 <script defer src="/shared/signature.js"></script>
 <link rel="stylesheet" href="/shared/pages/departments__show-production.css" />
 <script defer src="/shared/pages/departments__show-production.js"></script>
+<link rel="stylesheet" href="/shared/pages/editorial-polish.css" />
 <script>document.documentElement.classList.add("js"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 <script defer src="/shared/chrome.js"></script>
 </head>
@@ -78,7 +79,8 @@
     <div class="sp-desk-lab"><span>Looks</span><span>Sounds</span><span>Runs</span></div>
   </div>
 </section>
-<section class="stage dark sp-bts" style="--H:960">
+<nav class="fast-index fast-index-show-production" aria-label="On this page"><a href="#show-backstage">Behind the Scene<span aria-hidden="true">↘</span></a><a href="#show-day">Showday<span aria-hidden="true">↘</span></a></nav>
+<section class="stage dark sp-bts" id="show-backstage" style="--H:960">
   <div class="art">
     <video class="abs sp-bts-video" style="--x:0;--y:0;--w:1440;--h:960" muted playsinline loop preload="none" poster="/img/sp-5.jpg" aria-label="Last year's runway show: models walking past draped fabric tents, with the audience seated in the dark">
       <source src="/media/sp-bts.mp4" type="video/mp4" />
@@ -87,7 +89,7 @@
   </div>
   <h2 class="abs copy display sp-bts-title" style="--x:143;--y:129;--w:520;--fs:96" data-mo="rise">Behind<br />the Scene</h2>
 </section>
-<section class="stage dark sp-gallery" style="--H:929" aria-label="Show Production on Showday">
+<section class="stage dark sp-gallery" id="show-day" style="--H:929" aria-label="Show Production on Showday">
   <div class="art">
     <div class="abs sp-rig" style="--x:770;--y:0;--w:670;--h:929" aria-hidden="true"><span style="--l:8%;--a0:14deg"><i></i></span><span style="--l:38%;--a0:-10deg"><i></i></span><span style="--l:66%;--a0:18deg"><i></i></span><span style="--l:92%;--a0:-16deg"><i></i></span></div>
     <img class="abs sp-g1" src="/img/sp-4.jpg" style="--x:0;--y:0;--w:770;--h:929" alt="Performer in a blue gown with arms outstretched in front of a draped frame" loading="lazy" decoding="async" data-mo="clip" />
@@ -96,7 +98,7 @@
   </div>
 </section>
 <section class="dept-join dept-join-light"><p class="eyebrow">Join FAST</p><a class="arrow-link" href="/join?department=Show%20Production#application">Join Show Production <span aria-hidden="true">&rarr;</span></a></section>
-
+<nav class="fast-department-nav" aria-label="Browse departments"><a class="fast-department-nav-previous" href="/departments/graphic-design"><span class="fast-department-nav-label">Previous</span><strong>Graphic Design</strong><span class="fast-department-nav-arrow" aria-hidden="true">←</span></a><a class="fast-department-nav-next" href="/departments/marketing"><span class="fast-department-nav-label">Next</span><strong>Marketing</strong><span class="fast-department-nav-arrow" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="ft" id="contact" aria-label="Footer">
       <div class="ft-inner">
