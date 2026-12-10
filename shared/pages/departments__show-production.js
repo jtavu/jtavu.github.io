@@ -1,9 +1,9 @@
 /* Show Production signature.
    Hero: the Fall 2026 recap plays inside the lens glass. It arrives out of focus and racks sharp while the focus ring
-   turns, re-racks on every loop, and "hunts" focus (brief blur, ring spins) when you scroll fast.
+   turns once on entry.
    Behind the Scene: an LED video wall powers on panel by panel, then resolves from chunky LEDs into the show video as the
    section scrolls in; level meters laid over the wall follow the clip's real audio
-   (levels pre-extracted to /media/sp-bts.levels.json and read at video.currentTime; picture brightness is the fallback).
+   (levels pre-extracted to /media/sp-bts.levels.json and read at video.currentTime).
    Videos only play while on screen. Reduced motion: no effects, no autoplay, posters shown, Play button still works. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,48 +41,19 @@
     if (!reduce) {
       const ticks = lens.querySelector(".sp-ticks");
       let svg = "";
-      for (let i = 0; i < 90; i++) {
-        const a = (i / 90) * Math.PI * 2, long = i % 6 === 0, r0 = 84, r1 = long ? 91 : 87.5;
+      for (let i = 0; i < 36; i++) {
+        const a = (i / 36) * Math.PI * 2, long = i % 6 === 0, r0 = 84, r1 = long ? 90 : 87;
         const c = Math.cos(a), s = Math.sin(a), f = (n) => n.toFixed(2);
         svg += `<line${long ? ' class="l"' : ""} x1="${f(c * r0)}" y1="${f(s * r0)}" x2="${f(c * r1)}" y2="${f(s * r1)}"/>`;
       }
       ticks.innerHTML = svg;
       lens.classList.add("is-fx", "is-soft");
-      const hero = lens.closest(".stage");
-      let base = 0, lastY = scrollY, hunt = 0;
-      const setTurn = () => lens.style.setProperty("--turn", (base + scrollY * .12).toFixed(1) + "deg");
-      const rack = (blur, turn) => { // pull focus: soft -> sharp with the ring turning
-        vid.style.transition = "opacity .9s ease, filter 1.5s cubic-bezier(.2,.8,.2,1)";
-        lens.style.setProperty("--blur", blur + "px");
-        lens.classList.remove("is-soft");
+      vid.addEventListener("playing", () => {
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          lens.style.setProperty("--blur", "0px"); base += turn; setTurn();
-          lens.classList.remove("is-glint"); void lens.offsetWidth; lens.classList.add("is-glint");
-          setTimeout(() => { vid.style.transition = ""; }, 1600);
+          lens.classList.remove("is-soft");
+          lens.style.setProperty("--turn", "-44deg");
         }));
-      };
-      let first = true, lastT = 0;
-      vid.addEventListener("playing", () => { if (first) { first = false; setTimeout(() => rack(18, -150), 120); } });
-      vid.addEventListener("timeupdate", () => { // loop wrapped: rack-focus pulse
-        if (vid.currentTime + .5 < lastT) rack(10, 90);
-        lastT = vid.currentTime;
-      });
-      const onScroll = () => {
-        const r = hero.getBoundingClientRect();
-        const y = scrollY, dy = y - lastY; lastY = y;
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        lens.style.setProperty("--push", (1 + .14 * clamp(-r.top / r.height)).toFixed(4));
-        setTurn();
-        const b = Math.min(10, Math.abs(dy) * .12);
-        if (b > 1.5 && !first) { // focus hunting on fast scroll, then snaps back
-          lens.classList.add("is-hunting");
-          lens.style.setProperty("--blur", b.toFixed(1) + "px");
-          clearTimeout(hunt);
-          hunt = setTimeout(() => { lens.classList.remove("is-hunting"); lens.style.setProperty("--blur", "0px"); }, 140);
-        }
-      };
-      addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      }, { once: true });
     }
   }
 
@@ -109,25 +80,6 @@
     const tick = (t) => { raf = 0; if (!on) return; frame(t); raf = requestAnimationFrame(tick); };
     const io = new IntersectionObserver((es) => es.forEach((x) => { on = x.isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); }));
     io.observe(el);
-  }
-
-  /* ---------- hero: lighting desk, faders ride with scroll + a slow cue fade ---------- */
-  const desk = document.querySelector(".sp-desk");
-  if (desk) {
-    const fs = [...desk.querySelectorAll(".sp-f")];
-    const base = fs.map((f) => parseFloat(f.style.getPropertyValue("--v")) || .5);
-    const cur = base.slice();
-    let lensL = null, askedL = false;
-    whileInView(desk, (t) => {
-      if (!askedL) { askedL = true; loadLevels("/media/sp-lens.levels.json", (j) => { lensL = j; }); }
-      const sp = scrollY * .004;
-      const snd = lensL && vid && !vid.paused; // the four "Sounds" faders ride the lens clip's audio
-      fs.forEach((f, i) => {
-        const target = snd && i >= 4 && i < 8 ? clamp(.08 + .88 * levelAt(lensL, (i - 4) / 3, vid.currentTime)) : clamp(base[i] + .28 * Math.sin(t * .0006 * (1 + i % 3 * .35) + i * 1.7 + sp * (i % 2 ? 1 : -1.3)));
-        cur[i] += (target - cur[i]) * (snd && i >= 4 && i < 8 ? .3 : .08);
-        f.style.setProperty("--v", cur[i].toFixed(3));
-      });
-    });
   }
 
   /* ---------- gallery: moving heads sweep with time and scroll ---------- */
@@ -165,7 +117,7 @@
   led.append(cv, tiles);
   bv.after(led);
   // spectrum strip along the bottom edge: one bar per vertical slice of the picture
-  const NB = matchMedia("(max-width:700px)").matches ? 16 : 32;
+  const NB = 16;
   const spec = document.createElement("div");
   spec.className = "sp-spec";
   spec.setAttribute("aria-hidden", "true");
@@ -176,25 +128,22 @@
   led.after(spec);
   const cols = [...m.children];
   const lv = new Float32Array(NB), pk = new Float32Array(NB), hold = new Float32Array(NB);
-  const PW = NB, PH = 12;
   const ctx = cv.getContext("2d", { alpha: false });
-  const probe = document.createElement("canvas"); probe.width = PW; probe.height = PH;
-  const pctx = probe.getContext("2d", { willReadFrequently: true });
 
   const poster = new Image();
   poster.src = bv.getAttribute("poster");
   const phone = matchMedia("(max-width:700px)");
-  let e = -1, live = false, raf = 0, prevLuma = null, done = false;
+  let e = -1, live = false, raf = 0, done = false;
 
   const source = () => bv.readyState >= 2 ? [bv, bv.videoWidth, bv.videoHeight] : (poster.complete && poster.naturalWidth ? [poster, poster.naturalWidth, poster.naturalHeight] : null);
   const crop = (sw, sh, W, H) => { // same crop as object-fit: cover
     const s = Math.max(W / sw, H / sh), vw = W / s, vh = H / s;
     return [(sw - vw) * (phone.matches ? .42 : .5), (sh - vh) * .5, vw, vh];
   };
-  let L = null, asked = false, lastT = -1; // real audio levels of the clip; until they load the bars follow the picture
+  let L = null, asked = false, lastT = -1; // Real audio levels of the clip.
   const draw = () => {
     const src = source();
-    if (!src) { if (L) meters(null); return; }
+    if (!src) { if (L) audioMeters(); return; }
     const W = art.clientWidth, H = art.clientHeight;
     if (!W || !H) return;
     const [sx, sy, sw, sh] = crop(src[1], src[2], W, H);
@@ -206,9 +155,9 @@
       led.style.setProperty("--ch", (H / rows).toFixed(2) + "px");
       ctx.drawImage(src[0], sx, sy, sw, sh, 0, 0, cols, rows);
     }
-    meters(src, sx, sy, sw, sh);
+    if (L) audioMeters();
+    else stamp();
   };
-  let prevMean = -1;
   const stamp = () => {
     const s = Math.floor(bv.currentTime || 0), f = Math.floor(((bv.currentTime || 0) % 1) * 30);
     tc.textContent = `00:${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
@@ -226,30 +175,6 @@
       cols[c].style.setProperty("--lv", lv[c].toFixed(3));
       cols[c].style.setProperty("--pk", pk[c].toFixed(3));
     }
-    stamp();
-  };
-  const meters = (src, sx, sy, sw, sh) => {
-    if (L) return audioMeters();
-    pctx.drawImage(src[0], sx, sy, sw, sh, 0, 0, PW, PH);
-    const d = pctx.getImageData(0, 0, PW, PH).data;
-    const luma = new Float32Array(PW * PH);
-    for (let i = 0, j = 0; i < d.length; i += 4, j++) luma[j] = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255;
-    let mean = 0; luma.forEach((l) => { mean += l; }); mean /= luma.length;
-    const cut = prevMean >= 0 && Math.abs(mean - prevMean) > .06; // cut or flash: every bar spikes
-    prevMean = mean;
-    const playing = !bv.paused;
-    for (let c = 0; c < PW; c++) {
-      let br = 0, mo = 0, top = 0;
-      for (let r = 0; r < PH; r++) { const k = r * PW + c, l = luma[k]; br += l; top = Math.max(top, l); if (prevLuma) mo += Math.abs(l - prevLuma[k]); }
-      br /= PH; mo /= PH;
-      let v = clamp(br * .55 + top * .35 + mo * 7 + (cut ? .45 : 0));
-      if (!playing) v *= .6;
-      lv[c] = v > lv[c] ? v : lv[c] * .88 + v * .12; // fast attack, slow release
-      if (lv[c] >= pk[c]) { pk[c] = lv[c]; hold[c] = 24; } else if (hold[c] > 0) hold[c]--; else pk[c] = Math.max(lv[c], pk[c] - .015);
-      cols[c].style.setProperty("--lv", lv[c].toFixed(3));
-      cols[c].style.setProperty("--pk", pk[c].toFixed(3));
-    }
-    prevLuma = luma;
     stamp();
   };
   const loop = () => { raf = 0; if (!live) return; draw(); if (!bv.paused) raf = requestAnimationFrame(loop); };
