@@ -1,44 +1,49 @@
-/* Runway add-ons (demo). The page is evergreen: no date, venue, schedule or countdown, nothing read from runway.json. */
-
-/* ---- hero title: anchored to the right edge so it never runs off the page ---- */
 @media (min-width:701px) {
-  .stage.rw-hero > .rw-title { left:auto; right:calc(36 / 1440 * 100%); width:auto; white-space:nowrap; }
+  .stage.rw-hero > .rw-title {
+    left:auto; right:calc(36 / 1440 * 100%); width:auto; white-space:nowrap;
+  }
 }
-.rw-title { perspective:900px; }
-.rw-title .rw-l { display:inline-block; backface-visibility:hidden; }
-.rw-title.rw-spin .rw-l { animation:rw-spin-in 1.1s cubic-bezier(.2,.9,.25,1) both; animation-delay:calc(var(--wait,0ms) + var(--i) * 55ms); }
-@keyframes rw-spin-in {
-  0% { opacity:0; transform:rotateY(-270deg) translateY(.25em); }
-  35% { opacity:1; }
-  100% { opacity:1; transform:none; }
+.rw-hero > .rw-title { text-shadow:0 1px 14px rgb(0 0 0 / .55); }
+.rw-lights {
+  position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none;
+  background:linear-gradient(90deg,rgb(13 8 10 / .45),transparent 13% 87%,rgb(13 8 10 / .45));
 }
-
-/* ---- badge: a ring of text turning around the FAST logo ---- */
-.rw-hero .art > .rw-ring { height:auto !important; aspect-ratio:1; z-index:2; pointer-events:none; color:#fff; opacity:0; transform:scale(.6) rotate(-90deg); transition:opacity .8s ease, transform 1.4s cubic-bezier(.16,1,.3,1); }
-.rw-hero .art > .rw-ring.is-in { opacity:1; transform:none; }
-.rw-ring svg { display:block; width:100%; height:100%; overflow:visible; animation:rw-turn 22s linear infinite; animation-play-state:paused; }
-.rw-ring.is-run svg { animation-play-state:running; }
-.rw-ring text { fill:currentColor; font:400 14.5px "Prata", serif; letter-spacing:0; }
-.rw-ring-line { fill:none; stroke:currentColor; stroke-width:.8; opacity:.55; }
-.rw-ring-disc { fill:rgba(0,0,0,.28); }
-.rw-ring > img { position:absolute; left:24%; top:50%; width:52%; height:auto; transform:translateY(-50%); }
-@keyframes rw-turn { to { transform:rotate(360deg); } }
-
-/* ---- season line in the ticket panel, full-bleed second photo with the show name running across it ---- */
-.rw-ever .rw-cta .rw-season { font-size:clamp(54px,8.3vw,120px); line-height:1; letter-spacing:-.03em; margin-top:.12em; }
-.rw-band { position:absolute; left:0; right:0; bottom:clamp(20px,4vw,56px); z-index:2; overflow:hidden; pointer-events:none; color:#fff; }
-.rw-band-track { display:flex; width:max-content; white-space:nowrap; font:400 clamp(44px,8.3vw,120px)/1.15 "Prata", serif; letter-spacing:.02em; text-shadow:0 2px 24px rgba(0,0,0,.25); animation:rw-band 40s linear infinite; animation-play-state:paused; }
-.rw-band.is-run .rw-band-track { animation-play-state:running; }
-.rw-band-track > * { padding-right:.45em; }
-.rw-band-track i { font-style:normal; color:#e63c3c; }
-@keyframes rw-band { to { transform:translateX(-50%); } }
-
-@media (max-width:700px) {
-  .rw-hero .art > .rw-ring { left:auto; right:var(--gutter); top:auto; bottom:calc(18 / 560 * 100%); width:108px; }
-  .rw-hero > .rw-title { text-shadow:0 1px 14px rgba(0,0,0,.45); }
+.rw-lights i {
+  position:absolute; inset:8% auto 8% clamp(12px,4vw,64px); width:5px;
+  background:radial-gradient(circle closest-side,#f6d2a6 35%,#e5874b 60%,transparent 100%) 0 0 / 100% clamp(24px,4vw,56px) repeat-y;
+  opacity:.55;
 }
-
+.rw-lights i + i { inset-inline:auto clamp(12px,4vw,64px); }
+.rw-lights-on .rw-lights i { animation:rw-light-rail 1.9s cubic-bezier(.23,.73,.37,1) both; }
+.rw-lights-on .rw-lights i + i { animation-delay:.24s; }
+.rw-lights::after {
+  content:""; position:absolute; inset:0 -40%;
+  background:linear-gradient(110deg,transparent 38%,rgb(255 208 155 / .21) 50%,transparent 62%);
+  opacity:0; transform:translateX(-46%);
+}
+.rw-lights-on .rw-lights::after { animation:rw-light-sweep 3.1s .36s ease-in-out both; }
+@keyframes rw-light-rail {
+  from { clip-path:inset(100% 0 0); opacity:.32; }
+  to { clip-path:inset(0); opacity:.75; }
+}
+@keyframes rw-light-sweep {
+  0% { opacity:0; transform:translateX(-46%); }
+  30% { opacity:1; }
+  75% { opacity:.65; }
+  100% { opacity:0; transform:translateX(43%); }
+}
 @media (prefers-reduced-motion:reduce) {
-  .rw-ring svg, .rw-band-track { animation:none !important; }
-  .rw-hero .art > .rw-ring { opacity:1 !important; transform:none !important; transition:none !important; }
+  .rw-lights-on .rw-lights i, .rw-lights-on .rw-lights::after { animation:none; }
+}
+.rw-archive-link {
+  display:inline-flex; align-items:center; gap:16px; margin-top:24px; width:max-content; max-width:100%;
+  font-size:clamp(16px,1.4vw,22px); text-decoration:underline; text-underline-offset:.22em;
+}
+.rw-archive-link:hover, .rw-archive-link:focus-visible { color:#aa2a23; }
+
+.rw-ever { background:#211e1d; color:#f7efe5; }
+.rw-ever .rw-archive-link:hover, .rw-ever .rw-archive-link:focus-visible { color:#f3b29d; }
+@media (min-width:701px) {
+  .rw-ever { grid-template-columns:1fr 1fr; min-height:0; }
+  .rw-ever .rw-photo { height:clamp(420px,44vw,640px); }
 }

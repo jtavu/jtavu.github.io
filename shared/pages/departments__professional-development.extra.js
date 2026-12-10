@@ -1,24 +1,23 @@
 /* Professional Development add-on: the lace "pixel" stencil (pd-stencil2.svg) breaks into pixels that fly out of the
-   stencil window into the empty black space and re-form as a big lace stencil, each pixel coloured from the photo
-   behind it (pd-a2). Cursor / finger pushes the pixels apart, a tap sends a shockwave, they always spring back.
+   stencil window into the empty black space and re-form as a big lace stencil alongside the portrait. Cursor / finger pushes the pixels apart, a tap sends a shockwave, they always spring back.
    A faint halftone grid fills the rest of the black and swells around the pointer. Only runs while in view. */
 (() => {
   const hero = document.querySelector(".pd-hero");
   const art = hero && hero.querySelector(".art");
-  const mask = art && art.querySelector('img[src*="pd-mask"]');
-  if (!art || !mask) return;
+  const portrait = art && art.querySelector(".pd-portrait");
+  if (!art || !portrait) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Canvas covers the left part of the hero in Figma px (0..940 x 0..898), between the mask and the right photo.
+  // Canvas covers the left part of the hero in Figma px (0..940 x 0..898), covering the left side of the portrait edge.
   const FW = 940, FH = 898;
   const cv = document.createElement("canvas");
   cv.className = "abs pd-pixels"; cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = `--x:0;--y:0;--w:${FW};--h:${FH}`;
-  mask.after(cv);
+  portrait.after(cv);
   const ctx = cv.getContext("2d");
 
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  Promise.all([load("/img/pd-stencil2.svg"), load("/img/pd-a2.jpg").catch(() => null)]).then(([sv, photo]) => {
+  Promise.all([load("/img/pd-stencil2.svg"), load(portrait.src).catch(() => null)]).then(([sv, photo]) => {
     // 1. sample the stencil into pixels
     const SW = 281, SH = 437, STEP = 3;
     const off = document.createElement("canvas"); off.width = SW; off.height = SH;
@@ -47,19 +46,20 @@
         d: Math.random() * 900 + (x / SW) * 500, dx: Math.cos(ang), dy: Math.sin(ang), dr: 80 + Math.random() * 260, tw: Math.random() * 6.28 });
     }
     // stencil window in the mask (where the dots come from)
-    const WX = 607, WY = 250;
+    const WX = 700, WY = 180;
 
-    let k = 1, home = { x: 0, y: 0, s: 1 }, grid = [];
+    let kx = 1, ky = 1, home = { x: 0, y: 0, s: 1 }, grid = [];
     const layout = () => {
       const r = cv.getBoundingClientRect();
       const dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-      k = cv.width / FW;
-      // Desktop: the title sits at y 600, so the lace fills 100..585. Phone: the title is below the photo, use the full height.
+      kx = cv.width / FW;
+      ky = cv.height / FH;
+      // Extend the bottom of the pattern behind both lines of the title.
       const phone = innerWidth <= 700;
-      const top = phone ? 40 : 100, bot = phone ? 860 : 585;
-      const s = (bot - top) / SH;
-      home = { s, x: (phone ? 300 : 330) - SW * s / 2, y: top };
+      const top = phone ? 42 : 54, bottom = phone ? 828 : 826;
+      const s = (bottom - top) / SH;
+      home = { s, x: (phone ? 339 : 388) - SW * s / 2, y: top };
       grid = [];
       const g = phone ? 34 : 22;
       for (let y = g; y < FH - g / 2; y += g) for (let x = g; x < 600; x += g) {
@@ -87,7 +87,7 @@
       scatter = Math.min(1, Math.max(0, -hr.top / hr.height * 1.4));
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.setTransform(kx, 0, 0, ky, 0, 0);
 
       // autopilot "lens" drifts through the lace when nobody is touching it (keeps phones alive)
       let lx = px, ly = py;

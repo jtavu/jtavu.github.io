@@ -80,6 +80,47 @@
     addEventListener("resize", () => { if (anim) fit(); });
   }
 
+  // Opposing film strips follow vertical scroll, stopping when the sheet leaves view.
+  const sheet = document.querySelector(".ph-sheet");
+  if (sheet && "IntersectionObserver" in window) {
+    const tracks = [...sheet.querySelectorAll(".ph-track")];
+    const selects = [...sheet.querySelectorAll(".ph-fr:has(.ph-grease)")];
+    sheet.classList.add("ph-sheet-live");
+
+    const drawSheet = () => {
+      raf = 0;
+      const rect = sheet.getBoundingClientRect();
+      const height = innerHeight;
+      const width = sheet.clientWidth;
+      const p = Math.min(1, Math.max(0, (height - rect.top) / (height + rect.height)));
+      const travel = tracks.map((track) => Math.max(0, track.scrollWidth - width));
+      const keepers = selects.map((frame) => {
+        const r = frame.getBoundingClientRect();
+        return r.top < height * .8 && r.bottom > 0 && r.left > 12 && r.right < width - 12;
+      });
+      tracks.forEach((track, index) => {
+        const progress = index % 2 ? 1 - p : p;
+        track.style.translate = `${(-travel[index] * progress).toFixed(1)}px 0`;
+      });
+      selects.forEach((frame, index) => {
+        if (keepers[index]) frame.classList.add("is-sel");
+      });
+    };
+    let raf = 0;
+    const scheduleSheet = () => { if (!raf) raf = requestAnimationFrame(drawSheet); };
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        addEventListener("scroll", scheduleSheet, { passive: true });
+        addEventListener("resize", scheduleSheet);
+        scheduleSheet();
+      } else {
+        removeEventListener("scroll", scheduleSheet);
+        removeEventListener("resize", scheduleSheet);
+      }
+    }).observe(sheet);
+    scheduleSheet();
+  }
+
   // ---- exposure bracket ----
   // As the section scrolls through the screen the frame steps -2, -1, 0, +1, +2 stops (one shutter blink per stop, the meter
   // needle follows), then settles back on 0 and the keeper thumbnail gets a grease-pencil circle. Scroll work only while in view.

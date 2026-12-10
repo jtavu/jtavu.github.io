@@ -1,0 +1,141 @@
+/* Shared editorial components. Incoming photographs stay still. */
+.fast-index, .fast-directory > div {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+  background:#151515; color:#fff; gap:1px; padding:1px 0;
+}
+.fast-index a, .fast-directory a {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  background:#272725; color:#fff; padding:16px clamp(16px,3vw,45px);
+  font-size:clamp(15px,1.4vw,21px); text-decoration:none;
+}
+.fast-index a span, .fast-directory a span { color:#f8a69b; }
+.fast-index a:hover, .fast-index a:focus-visible, .fast-directory a:hover, .fast-directory a:focus-visible { background:#672e28; color:#fff; }
+.fast-index a:focus-visible, .fast-directory a:focus-visible { outline:2px solid #f8a69b; outline-offset:-4px; }
+section[id], #application { scroll-margin-top:calc(var(--header,68px) + 8px); }
+
+.fast-feature, .fast-outreach {
+  --fast-feature-fill:#efece4; --fast-feature-text:#141414; --fast-feature-rule:#7d766c;
+  background:var(--fast-feature-fill); color:var(--fast-feature-text);
+  padding:clamp(34px,6vw,100px) max(var(--gutter,20px), min(6vw,110px));
+}
+.fast-feature-feed { --fast-feature-fill:#ecefde; --fast-feature-rule:#777d62; }
+.fast-feature h2, .fast-outreach h2, .fast-directory h2 {
+  font:400 clamp(32px,5.4vw,80px)/1.04 var(--font-display, Georgia, serif);
+  letter-spacing:-.035em; margin:0 0 .55em;
+}
+.fast-feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:clamp(14px,2.3vw,34px); }
+.fast-feature-card { display:block; color:inherit; text-decoration:none; border-bottom:1px solid var(--fast-feature-rule); }
+.fast-feature-picture { display:block; position:relative; overflow:hidden; aspect-ratio:4/3; background:#3a3430; }
+.fast-feature-picture img { width:100%; height:100%; object-fit:cover; display:block; }
+.fast-feature-picture::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.fast-feature-card:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.fast-feature-label { display:flex; justify-content:space-between; gap:10px; padding:12px 0; font-size:clamp(17px,1.65vw,24px); }
+.fast-outreach { background:#212121; color:#fff; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 28px; align-items:center; }
+.fast-outreach h2 { grid-column:1/-1; margin-bottom:0; }
+.fast-outreach p { margin:0; font-size:clamp(17px,1.9vw,25px); }
+.fast-outreach a { border:1px solid currentColor; color:inherit; padding:12px 16px; text-decoration:none; }
+.fast-outreach a:hover, .fast-outreach a:focus-visible { background:#fff; color:#212121; }
+.fast-dept-picture { margin:0; aspect-ratio:5/4; }
+.fast-dept-picture img { width:100%; height:100%; object-fit:cover; display:block; }
+.fast-directory { padding:24px 0 38px; }
+.fast-directory h2 { font-size:clamp(28px,4vw,54px); }
+body:has(.fast-directory) .editorial-intro .editorial-button { display:none; }
+.nf:has(+ .fast-index) { min-height:55vh; }
+@media (prefers-reduced-motion:no-preference) {
+  .fast-index a, .fast-directory a { transition:background-color .25s ease; }
+}
+@media (max-width:700px) {
+  .fast-outreach { grid-template-columns:1fr; }
+  .fast-outreach a { width:max-content; max-width:100%; }
+}
+
+/* The campaign still uses the same focus brackets as the Marketing viewfinder. */
+.fast-runway-copy { max-width:34ch; margin:12px 0 0; font-size:clamp(17px,1.6vw,24px); line-height:1.35; }
+.fast-feature-feed .fast-feature-picture::after {
+  background:linear-gradient(#eef4bf,#eef4bf) top left,linear-gradient(#eef4bf,#eef4bf) bottom right;
+  background-size:0 2px; background-repeat:no-repeat;
+}
+.fast-feature-feed .fast-feature-card:is(:hover,:focus-visible) .fast-feature-picture::after { inset:9px; background-size:22% 2px; }
+
+.fast-index-design { --index-accent:#eab7a2; }
+.fast-index-modeling { --index-accent:#f3a293; }
+.fast-index-photo, .fast-index-archive, .fast-index-runways { --index-accent:#f1d592; }
+.fast-index-styling { --index-accent:#f0b0b6; }
+.fast-index-video, .fast-index-show-production { --index-accent:#c9b8e8; }
+.fast-index-graphic-design { --index-accent:#ef8f80; }
+.fast-index a { position:relative; }
+.fast-index a::before { content:""; position:absolute; background:var(--index-accent,#f8a69b); inset:auto 0 0; height:2px; transform:scaleX(0); transform-origin:left; }
+.fast-index a:is(:hover,:focus-visible)::before { transform:scaleX(1); }
+.fast-index a span { color:var(--index-accent,#f8a69b); }
+.fast-index-modeling a::before { transform-origin:right; }
+.fast-index-graphic-design a::before { transform-origin:center; }
+.fast-index-photo a::before, .fast-index-runways a::before { height:4px; background:repeating-linear-gradient(90deg,var(--index-accent) 0 6px,transparent 6px 11px); }
+.fast-index-styling a::before { inset:0 auto 0 0; width:4px; height:auto; transform:scaleY(0); }
+.fast-index-styling a:is(:hover,:focus-visible)::before { transform:scaleY(1); }
+.fast-index-video a::before, .fast-index-show-production a::before { inset:0 0 auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .fast-index a::before { transition:transform .35s ease; }
+  .fast-feature-picture::after { transition:inset .35s ease, opacity .4s ease, background-size .4s ease; }
+}
+
+/* The same exit navigation on each department, independently of its artwork. */
+.fast-department-nav {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  background:#e8e4db; color:#191818; gap:1px; border-block:1px solid #d2ccc1;
+}
+.fast-department-nav a {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"label arrow" "name arrow"; align-items:center;
+  column-gap:16px; row-gap:7px; min-height:116px;
+  padding:clamp(16px,3vw,48px) max(16px,var(--gutter,24px));
+  color:inherit; background:#f5f2eb; text-decoration:none; overflow:hidden;
+}
+.fast-department-nav a::before {
+  content:""; position:absolute; inset:0; z-index:-1; background:#292624; transform:scaleX(0);
+}
+.fast-department-nav-previous::before { transform-origin:right; }
+.fast-department-nav-next::before { transform-origin:left; }
+.fast-department-nav a:is(:hover,:focus-visible,:active) { color:#fff; }
+.fast-department-nav a:is(:hover,:focus-visible,:active)::before { transform:scaleX(1); }
+.fast-department-nav a:focus-visible { outline:2px solid #b32b23; outline-offset:-4px; }
+.fast-department-nav-label { grid-area:label; font-size:clamp(12px,1.1vw,15px); line-height:1.2; }
+.fast-department-nav strong {
+  grid-area:name; font:400 clamp(21px,3.4vw,52px)/1.05 var(--font-display,Georgia,serif);
+  overflow-wrap:anywhere;
+}
+.fast-department-nav-arrow { grid-area:arrow; font-size:clamp(16px,2.1vw,28px); color:#aa2a23; }
+.fast-department-nav a:is(:hover,:focus-visible,:active) .fast-department-nav-arrow { color:#f3a69b; }
+.fast-department-nav a.fast-department-nav-next { text-align:right; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"arrow label" "arrow name"; }
+@media (max-width:420px) {
+  .fast-department-nav a { grid-template-columns:1fr; grid-template-areas:"label" "name"; min-height:96px; }
+  .fast-department-nav a.fast-department-nav-next { grid-template-columns:1fr; grid-template-areas:"label" "name"; }
+  .fast-department-nav-arrow { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fast-department-nav a { transition:color .25s ease; }
+  .fast-department-nav a::before { transition:transform .36s cubic-bezier(.2,.7,.2,1); }
+}
+
+.fast-related { background:#efece4; color:#1a1716; padding:clamp(30px,5vw,72px) max(var(--gutter,20px),min(6vw,110px)); }
+.fast-related h2 { font:400 clamp(30px,5vw,72px)/1.05 var(--font-display,Georgia,serif); margin:0 0 .45em; }
+.fast-related a {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:12px 0; border-top:1px solid currentColor; color:inherit; text-decoration:none;
+  font-size:clamp(17px,1.7vw,24px);
+}
+.fast-related a span { opacity:.64; }
+.fast-related a:is(:hover,:focus-visible) span { opacity:1; }
+.fast-related a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.2em; }
+.fast-related-runway, .fast-related-film, .fast-related-backstage, .fast-related-contact-sheet { background:#24201f; color:#f7efe5; }
+.fast-related-marketing { background:#ecefde; }
+.fast-related-seam { background:#e6e9d9; }
+.fast-related-seam a { border-top-style:dashed; }
+.fast-related-ledger { background:#e6eae5; }
+.fast-related-ledger a { border-top-style:double; }
+.fast-related-beauty { background:#f3e7e7; }
+.fast-related-masthead { background:#efdfd7; }
+.fast-feature-feed .fast-feature-grid { grid-template-columns:minmax(0,860px); }
+.fast-feature-feed .fast-feature-card:last-child img { object-fit:cover; }
+.fast-feature-feed .fast-feature-card:last-child .fast-feature-picture { aspect-ratio:16/8; }

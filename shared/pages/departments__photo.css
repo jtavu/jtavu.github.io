@@ -163,3 +163,8 @@
   .ph-brk-main img { filter:none !important; transition:none !important; }
   .ph-fc img, .ph-af { filter:none !important; animation:none !important; }
 }
+
+/* Scroll the rows normally when the film-feed motion is unavailable. */
+.ph-sheet:not(.ph-sheet-live) .ph-strip { margin:0; overflow-x:auto; }
+.ph-sheet-live .ph-strip { margin:0; }
+.ph-sheet-live .ph-track { margin-left:0; min-width:100%; transition:translate .22s cubic-bezier(.2,.7,.2,1); }

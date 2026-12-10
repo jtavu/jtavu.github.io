@@ -1,4 +1,42 @@
-/* Professional Development add-on: lace pixel field in the empty black of the hero (drawn by the .extra.js canvas). */
+/* Animated lace behind the title, with its black counterpart over the portrait. */
 .pd-hero .pd-pixels { pointer-events:none; display:block; }
-.pd-hero > .pd-title { position:absolute; z-index:2; }
-@media (max-width:700px) { .pd-hero > .pd-title { position:static; } }
+.pd-hero > .pd-title { position:absolute; z-index:3; text-shadow:0 2px 15px #080707, 0 2px 4px #080707; }
+.pd-lace-filters { position:absolute; }
+.pd-hero .art > .pd-black-lace {
+  left:60%; top:13%; width:35%; height:76%; object-fit:contain;
+  filter:brightness(0) url(#pd-lace-thin); opacity:.57; z-index:2; pointer-events:none;
+}
+.pd-hero .art > .credit { z-index:3; text-shadow:0 1px 6px #000; }
+
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .mo .pd-title .mo-w > span {
+    transform:none;
+    opacity:0;
+    transition-property:opacity;
+  }
+  .mo .pd-title.is-in .mo-w > span { opacity:1; }
+}
+
+.pd-hero .art > .pd-portrait { object-fit:cover; object-position:50% 37%; }
+.pd-hero .art::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#0a0909 0%,transparent 18% 88%,rgb(22 9 13 / .28));
+}
+.pd-hero .art > .pd-pixels { z-index:1; }
+@media (max-width:700px) {
+  .pd-hero > .art { aspect-ratio:390/402 !important; }
+  .pd-hero .art > .pd-portrait { width:60%; left:40%; }
+  .pd-hero .art > .pd-black-lace { left:43%; top:13%; width:54%; height:70%; opacity:.52; }
+  .pd-hero .art::after { background:linear-gradient(0deg,rgb(9 7 8 / .94),transparent 49%); }
+  .stage.pd-hero > .pd-title {
+    position:absolute; inset:auto var(--gutter) 32px; width:auto; padding:0;
+    font-size:clamp(32px,10vw,60px); line-height:.96;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pd-pin .pd-sticky { position:static; height:auto; overflow:visible; }
+  .pd-pin .pd-track { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); width:auto; }
+  .pd-pin .pd-track li { width:auto; }
+}
+
+.pd-strip-label { position:relative; z-index:2; width:max-content; background:var(--white,#fff); }

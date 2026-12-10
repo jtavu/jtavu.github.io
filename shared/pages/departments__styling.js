@@ -57,7 +57,7 @@
   });
 })();
 
-/* Styling, part 2: the hero swatch fan, the pixel rose, the scroll-driven marquee band and the strutting legs.
+/* Styling, part 2: the hero swatch fan, the pixel rose, and the scroll-driven marquee band, and the legs strip effect.
    Everything starts only under html.st-fx (never under reduced motion) and only runs while on screen. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

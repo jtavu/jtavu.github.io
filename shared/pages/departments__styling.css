@@ -82,3 +82,17 @@
   .st-sw { border-width:3px; }
   .st-rivet { width:9px; }
 }
+
+/* Keep the last spread balanced and make the board readable at phone size. */
+.st-last { background:#422521; }
+.st-last img { object-fit:contain; }
+@media (max-width:700px) {
+  .stage.st-board > .art { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:18px 12px;
+    aspect-ratio:auto !important; padding:16px var(--gutter) 36px; }
+  .st-board > .art > .st-lace { display:none; }
+  .st-board > .art > .st-pin { position:relative; left:auto; top:auto; width:100%; height:auto; aspect-ratio:var(--w) / var(--h); }
+}
+.st-board .st-pin:focus-visible { outline:2px solid var(--red,#b02020); outline-offset:6px; }
+@media (max-width:700px) {
+  .st-board > .art > .st-pin { aspect-ratio:4/5; }
+}
