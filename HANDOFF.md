@@ -33,7 +33,9 @@ To hand the club the Sheet and the form endpoint, share the Sheet and the Apps S
 | `/departments/beauty` | `departments/beauty.html` (+ `legacy/`) | Final Hi Fi (from the club repo) |
 | `/sustainability` | `sustainability.html` | Final Hi Fi |
 | `/runway` | `runway.html` | Final Hi Fi |
-| Other departments, `/archive`, `/join`, `/contact`, `/work-with-fast` | | Placeholder wireframes until their Hi Fi designs are done |
+| `/departments/design`, `/styling`, `/modeling`, `/photo`, `/video`, `/show-production` | `departments/*.html` (+ `shared/pages/`) | Final Hi Fi |
+| `/archive`, `/archive/runways`, `/archive/photoshoots` | `archive.html`, `archive/*.html` | Final Hi Fi |
+| `/departments/finance`, `/departments/execs`, `/join`, `/contact`, `/work-with-fast` | | Placeholder wireframes until their Hi Fi designs are done |
 | anything else | `404.html` | Custom 404 |
 
 `/runway` works because hosts serve `runway.html` for `/runway` (Vercel uses `cleanUrls` in `vercel.json`; GitHub Pages does this by default).
@@ -42,6 +44,8 @@ To hand the club the Sheet and the form endpoint, share the Sheet and the Apps S
 
 - `shared/` header, footer, menu animation and page styles used by every new page (`chrome.css`, `chrome.js`, `pages.css`, `menu.css`).
 - `img/` images exported from the Hi Fi frames.
+- `media/` club video clips (compressed, load only when scrolled to).
+- `shared/pages/` one stylesheet and script per page for its layout and effects; `shared/motion.*` and `shared/signature.*` hold the scroll reveals and effects for the first five pages.
 - `assets/` styles, scripts and images for the placeholder pages and the join/contact forms (`site.js`, `editorial.css`, `config.js`).
 - `legacy/` styles and photos for the Beauty page.
 - Root `*.jpg`, `*.svg`, `*.mp4`, `fonts.css` belong to the homepage (Bootzy TM is embedded in `fonts.css`).
