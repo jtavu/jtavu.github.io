@@ -27,6 +27,7 @@
 <script defer src="/shared/signature.js"></script>
 <link rel="stylesheet" href="/shared/pages/editorial-polish.css" />
 <link rel="stylesheet" href="/shared/pages/departments__marketing.extra.css" />
+<script defer src="/shared/pages/departments__marketing.extra.js"></script>
 <script>document.documentElement.classList.add("js"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 <script defer src="/shared/chrome.js"></script>
 </head>
@@ -68,18 +69,41 @@
       <img srcset="/img/mk-big.png" alt="" loading="lazy" decoding="async" />
       <img srcset="/img/mk-small2.png" alt="" loading="lazy" decoding="async" />
       <img srcset="/img/mk-small1.png" alt="" loading="lazy" decoding="async" />
-      <img srcset="/img/mk-lying.png" alt="" loading="lazy" decoding="async" />
+      <img class="mk-camera-publish" srcset="/img/mk-publish.jpg" alt="" loading="lazy" decoding="async" />
       <figcaption>@fastcal</figcaption>
     </figure>
   </div>
 </section>
-<section class="fast-feature fast-feature-feed">
-  <h2>What FAST shares</h2>
-  <div class="fast-feature-grid"><a class="fast-feature-card" href="https://www.tiktok.com/@fastcal">
-  <span class="fast-feature-picture"><img srcset="/img/mk-campaign-still.jpg" alt="Hands holding red fabric under red light" loading="lazy" decoding="async" /></span>
-  <span class="fast-feature-label">FAST on TikTok <span aria-hidden="true">↗</span></span>
-</a></div>
-</section><section class="fast-related fast-related-marketing"><h2>Explore the work</h2><div><a href="/archive/photoshoots">Past Photoshoots<span aria-hidden="true">↗</span></a><a href="/archive/runways">Past Runways<span aria-hidden="true">↗</span></a></div></section>
+<section class="mk-feed" id="fastcal" aria-labelledby="mk-feed-title">
+  <h2 id="mk-feed-title">What FAST shares</h2>
+  <div class="mk-feed-wrap">
+    <div class="mk-phone">
+      <div class="mk-phone-screen" aria-label="@fastcal" role="group">
+        <ul class="mk-story"><li class="is-on"><img src="/img/mk-feed-2.jpg" alt="Two models in silver jackets leaning together in a parking garage" style="object-position:56% 50%" loading="lazy" decoding="async" /></li><li><img src="/img/mk-feed-3.jpg" alt="Model in a dark knit dress on the runway under a Cal street sign" style="object-position:50% 30%" loading="lazy" decoding="async" /></li></ul>
+        <div class="mk-story-top">
+          <div class="mk-story-bars" aria-hidden="true"><span><i></i></span><span><i></i></span></div>
+          <p class="mk-story-handle"><img src="/favicon.png" alt="" width="22" height="22" />@fastcal</p>
+        </div>
+        <button class="mk-story-toggle" type="button" aria-label="Pause" hidden></button>
+        <button class="mk-story-prev" type="button" aria-label="Previous photo" hidden></button>
+        <button class="mk-story-next" type="button" aria-label="Next photo" hidden></button>
+      </div>
+    </div>
+    <div class="mk-feed-side">
+      <p class="mk-feed-handle">@fastcal</p>
+      <div class="mk-feed-grid"><a href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener" data-post="0"><img src="/img/mk-feed-2.jpg" alt="Two models in silver jackets leaning together in a parking garage" style="object-position:56% 50%" loading="lazy" decoding="async" /></a><a href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener" data-post="1"><img src="/img/mk-feed-3.jpg" alt="Model in a dark knit dress on the runway under a Cal street sign" style="object-position:50% 30%" loading="lazy" decoding="async" /></a></div>
+      <nav class="mk-feed-links" aria-label="@fastcal">
+        <a href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener">instagram<span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@fastcal" target="_blank" rel="noopener">tiktok<span aria-hidden="true">↗</span></a>
+      </nav>
+      <h3>Explore the work</h3>
+      <nav class="mk-feed-links mk-feed-work" aria-label="Explore the work">
+        <a href="/archive/photoshoots">Past Photoshoots<span aria-hidden="true">↗</span></a>
+        <a href="/archive/runways">Past Runways<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
 <section class="dept-join dept-join-light"><p class="eyebrow">Join FAST</p><a class="arrow-link" href="/join?department=Marketing#application">Join Marketing <span aria-hidden="true">&rarr;</span></a></section><nav class="fast-department-nav" aria-label="Browse departments"><a class="fast-department-nav-previous" href="/departments/show-production"><span class="fast-department-nav-label">Previous</span><strong>Show Production</strong><span class="fast-department-nav-arrow" aria-hidden="true">←</span></a><a class="fast-department-nav-next" href="/departments/finance"><span class="fast-department-nav-label">Next</span><strong>Finance</strong><span class="fast-department-nav-arrow" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="ft" id="contact" aria-label="Footer">
