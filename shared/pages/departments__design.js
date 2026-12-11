@@ -69,7 +69,7 @@
   if (!photo) return;
 
   // seconds on the look's own clock (it only runs while the look is on screen)
-  const T = { sketch: [.3, 3.4], drape: [3.9, 2.6], fit: [6.6, 1.8], finish: [9, 2.4], end: 11.6 };
+  const T = { sketch: [.05, 1.6], drape: [1.8, 1.5], fit: [3.4, 1.1], finish: [4.6, 1.4], end: 6.2 };
   const stageAt = (t) => (t < 3.8 ? 0 : t < 6.5 ? 1 : t < 8.9 ? 2 : 3);
   const tiles = [...look.querySelectorAll(".ds-tiles li")];
   let make, tl, mark, words = [], built = false, covered = false, started = false, finished = false;
@@ -150,8 +150,20 @@
   new IntersectionObserver((es, io) => {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect(); photo.loading = "eager";
-    loaded(photo).then(() => { build(); near = true; kick(); }, () => {});
+    loaded(photo).then(() => {
+      build(); near = true;
+      // the photo may finish loading after the look is already on screen: start now instead of waiting for the next scroll threshold
+      const r = box.getBoundingClientRect(), vis = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / Math.max(1, r.height);
+      if (!started && vis >= .3) { started = true; tl.classList.add("is-on"); }
+      kick();
+    }, () => { finished = true; make && make.remove && make.remove(); look.classList.remove("is-making"); });
   }, { rootMargin: "700px 0px" }).observe(look);
+  // safety: if the look is on screen and nothing has started after a few seconds, start (or reveal the photo if it never built)
+  setInterval(() => {
+    if (finished || started) return;
+    const r = box.getBoundingClientRect();
+    if (r.top < innerHeight * .7 && r.bottom > innerHeight * .3) { if (built) { started = true; tl.classList.add("is-on"); kick(); } }
+  }, 1500);
   // start once a good part of the photo is on screen
   new IntersectionObserver((es) => es.forEach((e) => {
     if (built && !started && e.isIntersecting && e.intersectionRatio >= .3) { started = true; tl.classList.add("is-on"); kick(); }

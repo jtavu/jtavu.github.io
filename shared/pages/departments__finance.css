@@ -118,3 +118,50 @@
   .fi-split > .art { order:1; }
   .fi-split > .fi-word-ed { order:2; text-align:right; }
 }
+
+/* ---------- Opening: a fan of FAST runway tickets (ticketing is Finance's) ---------- */
+.fi-tix { pointer-events:auto; }
+.fi-tix-t { position:absolute; left:8%; top:30%; width:84%; aspect-ratio:2.35 / 1; display:flex; border-radius:10px; overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.12); transform-origin:12% 120%;
+  transform:translate(calc(var(--i) * 3%), calc(var(--i) * -9%)) rotate(calc(-14deg + var(--i) * 7deg));
+  transition:transform .9s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 90ms); }
+.fi-tix-t::before, .fi-tix-t::after { content:""; position:absolute; left:calc(72% - 9px); width:18px; height:18px; border-radius:50%; background:var(--paper, #f7f4ee); z-index:2; }
+.fi-tix-t::before { top:-9px; } .fi-tix-t::after { bottom:-9px; }
+.fi-tix-main { flex:0 0 72%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:6% 7%; }
+.fi-tix-main img { width:46%; height:auto; }
+.fi-tix-show { font:400 clamp(20px,2.4vw,40px)/1 "Prata", Georgia, serif; text-transform:uppercase; letter-spacing:.06em; }
+.fi-tix-adm { font:600 clamp(9px,.8vw,12px)/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.28em; text-transform:uppercase; opacity:.75; }
+.fi-tix-stub { flex:1; position:relative; border-left:2px dashed currentColor; display:flex; align-items:center; justify-content:center; gap:10%;
+  transition:transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s ease; transform-origin:0 100%; }
+.fi-tix-bar { width:38%; height:62%; background:repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 13px); opacity:.85; }
+.fi-tix-adm2 { writing-mode:vertical-rl; transform:rotate(180deg); font:600 clamp(8px,.7vw,11px)/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.28em; text-transform:uppercase; }
+.fi-tix-black { background:#0b0b0b; color:#fff; } .fi-tix-black img { filter:brightness(0) invert(1); }
+.fi-tix-red { background:#a60000; color:#fff; } .fi-tix-red img { filter:brightness(0) invert(1); }
+.fi-tix-pink { background:#ffb6b6; color:#0b0b0b; }
+.fi-tix-cream { background:#fff; color:#0b0b0b; } .fi-tix-cream .fi-tix-show { color:#a60000; }
+/* deal in on load, fan wider on hover, the top ticket's stub tears off */
+.motion .fi-tix:not(.is-dealt) .fi-tix-t { transform:translate(10%, 70%) rotate(0deg); }
+.fi-tix:hover .fi-tix-t, .fi-tix.is-fan .fi-tix-t { transform:translate(calc(var(--i) * 5%), calc(var(--i) * -13%)) rotate(calc(-20deg + var(--i) * 10deg)); transition-delay:0s; }
+.fi-tix.is-torn .fi-tix-cream .fi-tix-stub { transform:translate(30%, 18%) rotate(16deg); }
+@media (prefers-reduced-motion:reduce) { .fi-tix-t, .fi-tix-stub { transition:none !important; } }
+
+/* thank-you post beside the receipt */
+.fi-thanks { margin:clamp(12px,2vw,28px) 0 0; width:min(100%, 380px); padding:10px 10px 34px; background:#fff; color:#0b0b0b; transform:rotate(-2.5deg);
+  box-shadow:0 20px 50px rgba(0,0,0,.45); position:relative; }
+.fi-thanks img { display:block; width:100%; aspect-ratio:4 / 3; object-fit:cover; }
+.fi-thanks figcaption { position:absolute; left:12px; bottom:10px; font:500 12px/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.12em; }
+
+@media (max-width:700px) {
+  .fi-hero > .art { display:block !important; position:relative; aspect-ratio:auto !important; height:260px; order:0; margin:0 var(--gutter) 24px; }
+  .fi-hero > .art > .fi-rule { display:none; }
+  .fi-hero > .art > .fi-tix { left:0; top:0; width:100%; height:100%; }
+  .fi-thanks { width:78%; margin-inline:auto; }
+}
+.fi-tix-cream img, .fi-tix-pink img { filter:brightness(0); }
+/* phone: no pinned printing (it left a tall empty black stretch); the receipt shows fully printed under the photo */
+@media (max-width:700px) {
+  .fi-fx .fi-run.fi-live { height:auto !important; }
+  .fi-fx .fi-run.fi-live .fi-pin { position:static !important; height:auto !important; padding:0 !important; }
+  .fi-fx .fi-run .fi-paper { transform:none !important; }
+  .fi-fx .fi-run .fi-ln { opacity:1 !important; }
+}

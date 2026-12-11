@@ -31,7 +31,7 @@
       const card = link.closest(".rw-look"), pic = link.querySelector("img");
       img.src = pic.currentSrc || pic.src; img.alt = pic.alt;
       cap.textContent = ["Look" + card.querySelector(".rw-look-no .rw-vh").textContent,
-        card.querySelector(".rw-look-show").textContent, card.querySelector(".rw-look-by").textContent].join("  /  ");
+        card.querySelector(".rw-look-show").textContent].join("  /  ");
       box.showModal();
     });
   }
@@ -77,4 +77,35 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   check();
+})();
+
+/* Runway opening: play the walk only in view (minimal pause icon), chase the bulbs, and pop a few small camera flashes
+   around the screen like the photographers' pit. Flashes are small and brief; none under reduced motion. */
+(() => {
+  const stage = document.querySelector(".rw-stage");
+  if (!stage) return;
+  const video = stage.querySelector(".rw-walk"), btn = stage.querySelector(".rw-pp"), fl = stage.querySelector(".rw-flashes");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let userPaused = reduce, inView = false, timer = 0;
+  const label = () => { btn.classList.toggle("is-paused", userPaused); btn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video"); };
+  const pop = () => {
+    if (!inView || document.hidden) return;
+    const r = stage.getBoundingClientRect(), s = stage.querySelector(".rw-screen").getBoundingClientRect();
+    // pick a spot in the dark area beside the screen, low in the frame (the photographers' pit)
+    const left = Math.random() < .5;
+    const x = left ? (s.left - r.left) * (.15 + Math.random() * .7) : (s.right - r.left) + (r.right - s.right) * (.15 + Math.random() * .7);
+    const y = r.height * (.55 + Math.random() * .38);
+    const f = document.createElement("span"); f.className = "rw-flash"; f.style.left = x + "px"; f.style.top = y + "px";
+    fl.append(f); setTimeout(() => f.remove(), 500);
+    if (Math.random() < .35) setTimeout(pop, 140);
+  };
+  const loop = () => { clearTimeout(timer); if (!inView || reduce) return; pop(); timer = setTimeout(loop, 900 + Math.random() * 1600); };
+  const sync = () => {
+    if (inView && !userPaused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause();
+    stage.classList.toggle("is-live", inView); label();
+  };
+  btn.addEventListener("click", () => { userPaused = !userPaused; sync(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; sync(); loop(); }), { threshold: .2 }).observe(stage);
+  } else { inView = true; sync(); }
 })();

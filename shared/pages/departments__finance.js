@@ -110,3 +110,15 @@
   }
   addEventListener("scroll", kick, { passive: true });
 })();
+
+/* Tickets: deal in once the hero is ready; tapping them (touch) fans them out and tears the stub; hover does it on desktop. */
+(() => {
+  const tix = document.querySelector(".fi-tix");
+  if (!tix) return;
+  const deal = () => tix.classList.add("is-dealt");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { deal(); return; }
+  setTimeout(deal, 450);
+  tix.addEventListener("mouseenter", () => tix.classList.add("is-torn"));
+  tix.addEventListener("mouseleave", () => tix.classList.remove("is-torn"));
+  tix.addEventListener("click", () => { const on = !tix.classList.contains("is-fan"); tix.classList.toggle("is-fan", on); tix.classList.toggle("is-torn", on); });
+})();
