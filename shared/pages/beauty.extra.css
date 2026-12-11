@@ -1,0 +1,20 @@
+/* Beauty signature: a blush brush sweeps each lookbook photo into view (replaces the plain wipe up). One soft pink stroke
+   passes across the photo as the brush mask opens it. Uses the page's own .is-in reveal; static under reduced motion. */
+.motion .lb-photo { clip-path:none; transition:none; position:relative; }
+.motion .lb-photo img, .motion .lb-model img {
+  -webkit-mask:linear-gradient(104deg, #000 0 42%, rgba(0,0,0,.55) 47%, transparent 56%) 100% 0 / 260% 100% no-repeat;
+          mask:linear-gradient(104deg, #000 0 42%, rgba(0,0,0,.55) 47%, transparent 56%) 100% 0 / 260% 100% no-repeat;
+  transition:-webkit-mask-position 1.7s cubic-bezier(.45,.05,.2,1), mask-position 1.7s cubic-bezier(.45,.05,.2,1), transform 1.6s var(--ease), opacity .6s ease; }
+.motion .lb-item.is-in .lb-photo img, .motion .lb-model.is-in img { -webkit-mask-position:0 0; mask-position:0 0; }
+.lb-item .fx-blush { position:absolute; inset:0; pointer-events:none; z-index:2; opacity:0; mix-blend-mode:soft-light;
+  background:linear-gradient(104deg, transparent 30%, rgba(255,182,182,.0) 38%, rgba(255,182,182,.85) 48%, rgba(166,0,0,.25) 53%, transparent 62%) 120% 0 / 260% 100% no-repeat; }
+.lb-item.is-in .fx-blush { animation:fx-blush 1.9s cubic-bezier(.45,.05,.2,1) .05s both; }
+@keyframes fx-blush { 0% { opacity:0; background-position:120% 0; } 15% { opacity:1; } 80% { opacity:1; } 100% { opacity:0; background-position:-20% 0; } }
+@media (prefers-reduced-motion:reduce) { .lb-item .fx-blush { display:none; } .lb-photo img, .lb-model img { -webkit-mask:none !important; mask:none !important; } }
+/* phone: the cut-out model was a narrow figure stuck to the left with an empty half beside it; centre and enlarge it */
+@media (max-width:700px) {
+  .lookbook .lb-model { grid-column:1 / -1; width:72% !important; justify-self:center; margin:0 auto !important; }
+  .lookbook .lb-model img { width:100%; }
+}
+/* the night photo is gone (it's on Modeling): the group shot takes its place in the middle */
+@media (min-width:701px) { .lb-group { left:30%; right:auto; top:50%; width:46%; } }

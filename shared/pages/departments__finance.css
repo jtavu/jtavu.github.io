@@ -1,0 +1,120 @@
+/* Finance (Hi Fi, demo). Signature: a thermal receipt that prints out of a slot as you scroll, one line per project Finance supports.
+   Brand colours only: black, #d9d9d9, white, deep red #a60000, pink #ffb6b6, warm paper #f7f4ee / #f0ece4. */
+.fi-hero, .fi-split { background:var(--paper, #f7f4ee); color:var(--ink, #0b0b0b); }
+.fi-hero-img { object-position:50% 40%; }
+.fi-eyebrow, .fi-kicker { color:var(--red, #a60000); letter-spacing:.16em; text-transform:uppercase; line-height:1.3; }
+.fi-title { line-height:.9; letter-spacing:-.03em; white-space:nowrap; }
+.fi-lede { line-height:1.18; letter-spacing:-.01em; }
+.fi-rule { height:max(1px, calc(3 * 100cqw / 1440)); border-block:max(1px, calc(1 * 100cqw / 1440)) solid var(--ink, #0b0b0b); background:transparent; box-sizing:border-box; }
+.fi-rule-red { border-color:var(--red, #a60000); }
+
+/* odometer title: letters roll up into place (set up by the page script) */
+.fi-ch { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.06em; margin-bottom:-.06em; }
+.fi-ch > span { display:inline-block; }
+.fi-fx .fi-title .fi-ch > span { transform:translateY(105%); transition:transform 1.3s cubic-bezier(.16,1,.3,1); transition-delay:calc(250ms + var(--i) * 70ms); }
+.fi-fx .fi-title.fi-in .fi-ch > span { transform:none; }
+
+/* ---------- receipt section ---------- */
+.fi-till { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:clamp(32px, 5vw, 88px);
+  align-items:start; background:var(--black, #000); color:#fff; padding:clamp(64px, 7vw, 110px) clamp(24px, 4.4vw, 64px); }
+.fi-till-intro { position:sticky; top:calc(var(--header, 72px) + 32px); display:flex; flex-direction:column; gap:clamp(16px, 1.6vw, 24px); }
+.fi-till .fi-kicker { margin:0; font-size:clamp(12px, 1.1vw, 16px); color:var(--pink-soft, #ffb6b6); }
+.fi-till-title { font-size:clamp(40px, 5.4vw, 84px); line-height:.95; letter-spacing:-.03em; max-width:9em; }
+.fi-till-photo { margin:clamp(8px, 1.4vw, 20px) 0 0; aspect-ratio:16 / 10; max-height:calc(100svh - var(--header, 72px) - 260px); min-height:200px; overflow:hidden; }
+.fi-till-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+
+.fi-run { position:relative; }
+.fi-pin { display:flex; flex-direction:column; align-items:center; padding-top:8px; }
+.fi-feed { position:relative; width:min(100%, 420px); overflow:hidden; padding:0 14px; margin:0 -14px; }
+.fi-paper { --ink:#141414; position:relative; background:#fff; color:var(--ink); padding:28px clamp(20px, 2vw, 30px) 22px;
+  font:400 clamp(13px, min(1.15vw, 1.95svh), 16px)/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; letter-spacing:.02em;
+  box-shadow:0 18px 40px rgb(0 0 0 / .45);
+  /* torn top edge */
+  -webkit-mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 7px / 100% calc(100% - 7px) no-repeat;
+  mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 7px / 100% calc(100% - 7px) no-repeat; }
+.fi-paper p, .fi-paper ul { margin:0; padding:0; list-style:none; }
+.fi-ln { display:block; }
+.fi-r-brand { font-family:var(--font-display); font-size:2.6em; line-height:1; letter-spacing:.04em; text-align:center; padding-top:.15em; }
+.fi-r-dept { text-align:center; text-transform:uppercase; letter-spacing:.32em; margin-top:.35em; }
+.fi-r-cut { height:0; border-top:1px dashed currentColor; margin:1.1em 0; opacity:.7; }
+.fi-r-head { text-transform:uppercase; letter-spacing:.12em; font-size:.86em; color:var(--red, #a60000); margin-bottom:.5em !important; }
+.fi-r-items a { display:flex; align-items:baseline; gap:.5em; padding:.42em 0; color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.fi-r-name { flex:none; }
+.fi-r-dots { flex:1; min-width:1.5em; border-bottom:2px dotted currentColor; opacity:.45; transform:translateY(-.3em); }
+.fi-r-arrow { flex:none; color:var(--red, #a60000); transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.fi-r-items a:is(:hover, :focus-visible) .fi-r-name { text-decoration:underline; text-underline-offset:.22em; }
+.fi-r-items a:is(:hover, :focus-visible) .fi-r-arrow { transform:translate(2px, -2px); }
+.fi-r-note { font-size:.92em; line-height:1.5; }
+.fi-r-bars { height:2.6em; margin:1.2em 0 .9em !important;
+  background:repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 13px, currentColor 13px 14px, transparent 14px 17px); opacity:.9; }
+.fi-r-join { text-align:center; }
+.fi-r-join a { display:inline-block; padding:.35em .2em; color:var(--red, #a60000); text-transform:uppercase; letter-spacing:.18em; text-decoration:none; border-bottom:1px solid currentColor; }
+.fi-r-join a:is(:hover, :focus-visible) { color:var(--ink); }
+
+/* the printer the paper comes out of */
+.fi-printer { position:relative; z-index:2; width:min(100%, 476px); height:clamp(54px, 6svh, 72px); margin-top:-2px; border-radius:6px 6px 14px 14px;
+  background:linear-gradient(#2a2a2a, #121212 60%, #0a0a0a); box-shadow:inset 0 1px 0 rgb(255 255 255 / .12), 0 16px 30px rgb(0 0 0 / .5); }
+.fi-slot { position:absolute; left:6%; right:6%; top:0; height:6px; border-radius:0 0 4px 4px; background:#000; box-shadow:inset 0 2px 3px rgb(0 0 0 / .9); }
+.fi-heat { position:absolute; left:10%; right:10%; top:5px; height:2px; border-radius:2px; background:#ffb6b6; opacity:0; filter:blur(1px); }
+
+/* scroll-driven printing (html.fi-fx is set by the page script, never under reduced motion) */
+.fi-fx .fi-run.fi-live { height:var(--run, auto); }
+.fi-fx .fi-till:has(.fi-live) { padding-bottom:clamp(24px, 3vw, 48px); }
+@media (min-width:701px) { .fi-fx .fi-till:has(.fi-live) .fi-till-intro { top:var(--header, 72px); min-height:calc(100svh - var(--header, 72px)); justify-content:center; } }
+.fi-fx .fi-run.fi-live .fi-pin { position:sticky; top:var(--header, 72px); height:calc(100svh - var(--header, 72px)); justify-content:center; padding:clamp(12px, 2svh, 24px) 0; box-sizing:border-box; }
+.fi-fx .fi-run.fi-live .fi-paper { transform:translate3d(0, var(--feed, 0px), 0); will-change:transform; }
+.fi-fx .fi-run.fi-live .fi-ln { opacity:var(--ink-on, 1); }
+
+/* ---------- runway / editorial: photos slide out like a drawer ---------- */
+.fi-drawer { margin:0; overflow:hidden; background:#f0ece4; }
+.fi-drawer img { display:block; width:100%; height:100%; object-fit:cover; }
+.fi-drawer-l img { object-position:50% 70%; }
+.fi-fx .fi-drawer { clip-path:inset(0 96% 0 0); transition:clip-path 1.5s cubic-bezier(.65,0,.2,1); }
+.fi-fx .fi-drawer-r { clip-path:inset(0 0 0 96%); }
+.fi-fx .fi-drawer img { transform:translateX(-14%) scale(1.06); transition:transform 1.9s cubic-bezier(.16,1,.3,1); }
+.fi-fx .fi-drawer-r img { transform:translateX(14%) scale(1.06); }
+.fi-fx .fi-drawer.fi-in { clip-path:inset(0); }
+.fi-fx .fi-drawer.fi-in img { transform:none; }
+.fi-word { line-height:.95; letter-spacing:-.03em; white-space:nowrap; }
+.fi-word a { color:inherit; text-decoration:none; background:linear-gradient(var(--red, #a60000), var(--red, #a60000)) 0 100% / 0 max(2px, .03em) no-repeat; transition:background-size .6s cubic-bezier(.16,1,.3,1), color .3s ease; }
+.fi-word a:is(:hover, :focus-visible) { color:var(--red, #a60000); background-size:100% max(2px, .03em); }
+.fi-word-run { text-align:left; }
+.fi-fx .fi-word .fi-ch > span { transform:translateY(105%); transition:transform 1.2s cubic-bezier(.16,1,.3,1); transition-delay:calc(350ms + var(--i) * 60ms); }
+.fi-fx .fi-word.fi-in .fi-ch > span { transform:none; }
+
+@media (prefers-reduced-motion:reduce) {
+  .fi-ch > span, .fi-drawer, .fi-drawer img, .fi-paper, .fi-ln { transform:none !important; clip-path:none !important; opacity:1 !important; transition:none !important; }
+}
+
+@media (max-width:1100px) {
+  .fi-till { column-gap:32px; }
+}
+
+@media (max-width:700px) {
+  .fi-hero { padding-top:var(--header); }
+  .fi-hero > .fi-eyebrow { order:-3; font-size:12px; padding:24px var(--gutter) 0; }
+  .fi-hero > .fi-title { order:-2; font-size:clamp(56px, 18vw, 76px); padding-top:6px; padding-bottom:0; }
+  .fi-hero > .fi-lede { order:-1; font-size:21px; line-height:1.25; padding-top:12px; padding-bottom:28px; }
+  .fi-hero > .art { display:none; }
+  .fi-hero > .fi-lede { border-bottom:1px solid #000; box-shadow:0 6px 0 -5px #a60000; margin:0 var(--gutter) 24px; padding-left:0 !important; padding-right:0 !important; }
+  .fi-hero > .art > .fi-hero-img { left:0; top:0; width:100%; height:100%; object-position:50% 35%; }
+  .fi-hero > .art > .fi-rule { display:none; }
+
+  .fi-till { grid-template-columns:1fr; padding:56px var(--gutter) 40px; row-gap:36px; }
+  .fi-till-intro { position:static; }
+  .fi-till-title { font-size:clamp(40px, 12vw, 54px); }
+  .fi-till-photo { max-height:none; aspect-ratio:4 / 3; }
+  .fi-paper { font-size:13.5px; }
+  .fi-feed { width:min(100%, 360px); }
+  .fi-printer { width:min(100%, 400px); }
+
+  .fi-split > .art { aspect-ratio:auto !important; display:flex; flex-direction:column; gap:20px; padding:0 var(--gutter); }
+  .fi-split > .art > .fi-drawer { position:relative; left:auto; top:auto; width:100%; height:auto; aspect-ratio:16 / 9; }
+  .fi-split > .art > .fi-rule { display:none; }
+  .fi-split { padding:40px 0 48px; }
+  .fi-split > .fi-split-kicker { order:-1; font-size:12px; padding:0 var(--gutter) 20px; }
+  .fi-split > .fi-word { font-size:clamp(48px, 15vw, 64px); padding:16px var(--gutter) 8px; }
+  .fi-split > .fi-word-run { order:0; }
+  .fi-split > .art { order:1; }
+  .fi-split > .fi-word-ed { order:2; text-align:right; }
+}

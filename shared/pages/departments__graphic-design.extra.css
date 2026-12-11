@@ -1,5 +1,4 @@
-/* Keep the scroll-driven fold. Pointer movement should not reopen the slice edges. */
-.gd-sweater .gd-strips { pointer-events:none !important; }
+/* Hover ripple on the sweater strips is back (John, Dec 10). */
 .gd-hero .art { filter:saturate(.72); }
 .gd-hero .art::after {
   content:""; position:absolute; inset:16% 0 auto; height:6%; pointer-events:none;
