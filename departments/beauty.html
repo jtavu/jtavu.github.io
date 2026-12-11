@@ -203,6 +203,61 @@
 <link rel="stylesheet" href="/shared/pages/beauty.extra.css" />
 <script defer src="/shared/footer.js"></script>
 <script defer src="/shared/pages/beauty.extra.js"></script>
+<style>/* footer-v2.css */
+/* Footer v2: email field always open, tighter. */
+html .ft { padding-top:clamp(28px,3vw,40px); }
+html .ft .ft-inner { min-height:0; }
+html .ft .ft-mid { padding:clamp(32px,4.5vw,64px) 0 clamp(28px,4vw,56px); align-items:flex-end; }
+html .ft .ft-news { min-height:0; width:min(520px,100%); display:flex; flex-direction:column; gap:12px; }
+html .ft .ft-news-open { display:none !important; }
+.ft-news-head { margin:0; font:400 clamp(26px,2.3vw,34px)/1.1 var(--font-display); color:#fff; letter-spacing:.01em; }
+.ft-news-sub { margin:0 0 6px; font-size:14px; line-height:1.4; color:#bdbdbd; letter-spacing:.02em; }
+html .ft .ft-news:not([data-state="sent"]) .ft-news-form { position:relative; inset:auto; opacity:1; pointer-events:auto; visibility:visible; }
+html .ft .ft-news-form { display:flex; gap:8px; padding:6px 6px 6px 20px; border:1px solid #ffffff4d; border-radius:999px; transition:border-color .25s ease, box-shadow .25s ease; }
+html .ft .ft-news-form:focus-within { border-color:#ffb6b6; box-shadow:0 0 0 3px #a6000040; }
+html .ft .ft-news-form input[type="email"] { font:400 17px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing:.01em; padding:10px 0; }
+html .ft .ft-news-send { display:inline-flex; align-items:center; gap:8px; padding:0 20px; min-height:46px; border-radius:999px; background:#a60000; color:#fff;
+  font:400 15px/1 var(--font-display); letter-spacing:.04em; transition:background .2s ease, color .2s ease; }
+html .ft .ft-news-send::before { content:"Sign up"; }
+html .ft .ft-news-send .ft-mailicon { width:20px; height:20px; }
+html .ft .ft-news-send:hover, html .ft .ft-news-send:focus-visible { background:#ffb6b6; color:#000; }
+html .ft .ft-line { display:none; }
+html .ft .ft-news-note { position:static; opacity:1; transform:none; font-size:11px; color:#9a9a9a; }
+html .ft .ft-news-error { position:static; }
+html .ft .ft-news-error:empty { display:none; }
+html .ft .ft-news-thanks { top:auto; bottom:28px; }
+html .ft .ft-news[data-state="sent"] .ft-news-form { visibility:hidden; }
+@media (max-width:700px) {
+  html .ft .ft-mid { gap:40px; align-items:stretch; padding:32px 0 36px; }
+  html .ft .ft-news-send { padding:0 16px; }
+  html .ft .ft-news-send .ft-mailicon { display:none; }
+}
+/* reveal: heading, line, field and note rise in one after another when the footer comes into view */
+html.motion .ft .ft-news > .ft-news-head, html.motion .ft .ft-news > .ft-news-sub, html.motion .ft .ft-news:not([data-state="sent"]) > .ft-news-form, html.motion .ft .ft-news > .ft-news-note {
+  opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1), border-color .25s ease, box-shadow .25s ease; }
+html.motion .ft.is-in .ft-news > .ft-news-head { opacity:1; transform:none; transition-delay:.15s; }
+html.motion .ft.is-in .ft-news > .ft-news-sub { opacity:1; transform:none; transition-delay:.25s; }
+html.motion .ft.is-in .ft-news:not([data-state="sent"]) > .ft-news-form { opacity:1; transform:none; transition-delay:.35s, .35s, 0s, 0s; }
+html.motion .ft.is-in .ft-news > .ft-news-note { opacity:1; transform:none; transition-delay:.5s; }
+html.motion .ft .ft-news-send::after { content:""; }
+html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both; }
+@keyframes ftv2-glint { 0% { box-shadow:0 0 0 0 rgb(255 182 182 / .0); } 40% { box-shadow:0 0 0 6px rgb(255 182 182 / .35); } 100% { box-shadow:0 0 0 14px rgb(255 182 182 / 0); } }
+@media (prefers-reduced-motion:reduce) { html .ft .ft-news > * { opacity:1 !important; transform:none !important; animation:none !important; } }
+
+/* ---- Site flair (Dec 11): pixel flowers flicker like a sign with a loose wire, flash red now and then, and glitch
+   a pixel sideways on hover. A small trail of FAST-coloured pixels follows the cursor on desktop. ---- */
+.px-flick { animation:px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
+.px-flick.px-dark { animation-name:px-flick-d; }
+@keyframes px-flick { 0%,84% { filter:none; } 85% { filter:contrast(.35) brightness(1.25); } 86% { filter:none; } 87% { filter:contrast(.5) brightness(1.15); }
+  88% { filter:sepia(1) saturate(7) hue-rotate(-45deg) brightness(.9); } 90% { filter:none; } 95% { filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(1.05); } 96%,100% { filter:none; } }
+@keyframes px-flick-d { 0%,84% { filter:none; } 85% { filter:brightness(.35); } 86% { filter:none; } 87% { filter:brightness(.5); }
+  88% { filter:brightness(1.6) drop-shadow(0 0 8px rgb(255 60 60 / .7)); } 90% { filter:none; } 95% { filter:brightness(1.4) drop-shadow(0 0 6px rgb(255 182 182 / .7)); } 96%,100% { filter:none; } }
+.px-flick:hover { animation:px-glitch .36s steps(1,end) 2, px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
+@keyframes px-glitch { 0% { translate:3px 0; } 25% { translate:-2px 1px; } 50% { translate:0 -2px; } 75% { translate:2px 2px; } 100% { translate:0 0; } }
+.px-trail { position:fixed; z-index:9990; width:8px; height:8px; margin:-4px 0 0 -4px; pointer-events:none; animation:px-trail .65s steps(4,end) forwards; }
+@keyframes px-trail { 0% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(.4) translateY(10px); } }
+@media (prefers-reduced-motion:reduce) { .px-flick, .px-flick:hover { animation:none !important; } .px-trail { display:none; } }
+</style>
 </head>
   <body>
     <div class="curtain" aria-hidden="true"></div>
@@ -229,9 +284,8 @@
           <div class="hero-photo"><img src="/legacy/beauty-hero.webp" alt="A FAST model in bold graphic eye makeup, holding headphones" fetchpriority="high" /></div>
           <div class="hero-shade"></div>
           <div class="hero-copy">
-            <span class="eyebrow">Department 03 &middot; Create</span>
             <h1 id="dept-title" data-chars aria-label="Beauty">Beauty</h1>
-            <p class="hero-sub">Makeup and hair for every look.</p>
+            <p class="hero-sub">Conceptualize and execute makeup and hair looks for the runway, photoshoots, tutorials, and short films. Work with Modeling, Styling, Design, and Photography.</p>
           </div>
           <div class="hero-cue" aria-hidden="true"><i></i>Scroll</div>
         </div>
@@ -502,5 +556,48 @@
         reduce.addEventListener("change", () => { motion = !reduce.matches; root.classList.toggle("motion", motion); queue(); });
       })();
     </script>
-  </body>
+  <script>addEventListener('DOMContentLoaded',()=>{/* Footer v2: the email field is always there. Keeps the original submit code; just unhides and labels. */
+(() => {
+  const box = document.querySelector(".ft .ft-news");
+  if (!box || box.dataset.v2) return;
+  box.dataset.v2 = "1";
+  const head = document.createElement("p"); head.className = "ft-news-head"; head.textContent = "Stay updated";
+  const sub = document.createElement("p"); sub.className = "ft-news-sub"; sub.textContent = "Show dates, casting calls and new drops. No spam.";
+  box.prepend(head, sub);
+  const fix = () => box.querySelectorAll('.ft-news-form input[type="email"], .ft-news-send').forEach((el) => { el.tabIndex = 0; });
+  fix();
+  new MutationObserver(() => { if (box.dataset.state === "idle") fix(); }).observe(box, { attributes: true, attributeFilter: ["data-state"] });
+})();
+
+/* Site flair: flicker the pixel flowers, and a small pixel trail behind the cursor. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sel = 'img[src*="rose"], img[src*="flower"], .rose canvas, canvas.rose, .rose-wrap img, .rose-wrap canvas, .rose-light';
+  const tag = () => document.querySelectorAll(sel).forEach((el, i) => {
+    if (el.classList.contains("px-flick")) return;
+    if (el.closest(".fx-px, .ft")) return;
+    el.classList.add("px-flick");
+    if (/\.png|\.svg/.test(el.getAttribute("src") || "") || el.tagName === "CANVAS") el.classList.add("px-dark");
+    el.style.setProperty("--pd", (-(i * 2.3) % 7).toFixed(2) + "s");
+    el.style.setProperty("--pf", (6 + (i % 4) * 1.3).toFixed(1) + "s");
+  });
+  tag(); setTimeout(tag, 1500);
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const C = ["#a60000", "#ffb6b6", "#d9d9d9", "#a60000"];
+  let last = 0, n = 0;
+  addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (now - last < 45) return;
+    last = now;
+    const p = document.createElement("i");
+    p.className = "px-trail"; p.setAttribute("aria-hidden", "true");
+    p.style.left = (Math.round(e.clientX / 8) * 8 + ((n % 3) - 1) * 8) + "px";
+    p.style.top = (Math.round(e.clientY / 8) * 8 + 8) + "px";
+    p.style.background = C[n++ % C.length];
+    document.body.append(p);
+    setTimeout(() => p.remove(), 700);
+  }, { passive: true });
+})();
+});</script>
+</body>
 </html>
