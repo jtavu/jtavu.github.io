@@ -8,3 +8,10 @@
     host.append(s);
   });
 })();
+
+/* a11y: the scroll-read paragraphs split into hidden word spans and put the text in aria-label on a <p>, which
+   screen readers may ignore. Keep the real words readable instead. */
+document.querySelectorAll("[data-read]").forEach((p) => {
+  p.removeAttribute("aria-label");
+  p.querySelectorAll('.w[aria-hidden="true"]').forEach((w) => w.removeAttribute("aria-hidden"));
+});

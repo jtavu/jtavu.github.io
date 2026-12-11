@@ -83,8 +83,8 @@
   const garments = [["f", [5, 150, 160, 210], "tee"], ["t", [130, 170, 160, 300], "dress"], ["s", [5, 115, 130, 220], "tank"],
                     ["amp", [5, 170, 100, 190], "dress"], ["t", [250, 10, 200, 140], "tee"]];
   const hangs = garments.map(([key, win, shape], n) => {
-    const h = document.createElement("button");
-    h.type = "button"; h.className = "su-hang" + (reduce ? "" : " wait"); h.tabIndex = -1; h.setAttribute("aria-hidden", "true");
+    const h = document.createElement("span");
+    h.className = "su-hang" + (reduce ? "" : " wait"); h.tabIndex = -1; h.setAttribute("aria-hidden", "true");
     h.style.setProperty("--gx", (2 + n * 19.5) + "%"); h.style.setProperty("--gw", "15%");
     h.style.setProperty("--dl", (n * 140) + "ms"); h.style.setProperty("--from", (160 + (4 - n) * 110) + "%");
     h.style.setProperty("--sd", (3.2 + n * .45).toFixed(2) + "s"); h.style.setProperty("--sw", (1.2 + (n % 3) * .6) + "deg");

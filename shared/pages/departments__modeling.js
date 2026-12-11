@@ -72,7 +72,7 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const split = (el) => {
-    const t = el.textContent; el.setAttribute("aria-label", t); el.textContent = "";
+    const t = el.textContent; el.setAttribute("aria-label", t); if (!/^H[1-6]$/.test(el.tagName)) el.setAttribute("role", "img"); el.textContent = "";
     return [...t].map((ch, i) => { const s = document.createElement("span"); s.className = "md-l"; s.textContent = ch; s.style.setProperty("--i", i); s.setAttribute("aria-hidden", "true"); el.append(s); return s; });
   };
   const parts = [];
@@ -126,7 +126,7 @@
   if (run) {
     const word = $(".md-word", run), cut = $(".md-cut", run);
     const letters = split(word);
-    const front = word.cloneNode(true); front.classList.add("md-word-front"); front.removeAttribute("aria-label");
+    const front = word.cloneNode(true); front.classList.add("md-word-front"); front.removeAttribute("aria-label"); front.removeAttribute("role"); front.setAttribute("aria-hidden", "true");
     const fl = [...front.children];
     const pose = strobe(cut, "#790100", [["#790100", "-4%", 60], ["#8f8f8f", "4%", 200]]); // dark section: red flash, red + grey behind
     let inserted = false, done = false;
