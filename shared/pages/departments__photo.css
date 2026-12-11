@@ -107,9 +107,9 @@
 .ph-focus-live .ph-fc img { filter:blur(14px); transform:scale(1.06); }
 .ph-focus-live .ph-af { opacity:.5; transform:translate(-50%,-50%) scale(1.7); }
 .ph-focus-live .ph-fc.is-lock img { filter:none; transform:none; animation:ph-pull 1.25s cubic-bezier(.3,.6,.2,1) var(--fd,0ms) backwards; }
-.ph-focus-live .ph-fc.is-lock .ph-af { opacity:1; color:#7fe39a; transform:translate(-50%,-50%); animation:ph-lock 1.25s cubic-bezier(.3,.6,.2,1) var(--fd,0ms) backwards; }
+.ph-focus-live .ph-fc.is-lock .ph-af { opacity:1; color:#ffb6b6; transform:translate(-50%,-50%); animation:ph-lock 1.25s cubic-bezier(.3,.6,.2,1) var(--fd,0ms) backwards; }
 @keyframes ph-pull { 0% { filter:blur(14px); transform:scale(1.06); } 48% { filter:blur(0); transform:scale(1.015); } 64% { filter:blur(3.5px); transform:scale(1.02); } 100% { filter:blur(0); transform:scale(1); } }
-@keyframes ph-lock { 0% { opacity:.5; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.7); } 48% { opacity:1; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(.94); } 64% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.12); } 86% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1); } 100% { opacity:1; color:#7fe39a; transform:translate(-50%,-50%) scale(1); } }
+@keyframes ph-lock { 0% { opacity:.5; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.7); } 48% { opacity:1; color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(.94); } 64% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1.12); } 86% { color:rgba(241,236,226,.85); transform:translate(-50%,-50%) scale(1); } 100% { opacity:1; color:#ffb6b6; transform:translate(-50%,-50%) scale(1); } }
 @media (max-width:700px) {
   .ph-focus-in { flex-direction:column; }
   .ph-fc { flex:none; width:100%; }
@@ -168,3 +168,5 @@
 .ph-sheet:not(.ph-sheet-live) .ph-strip { margin:0; overflow-x:auto; }
 .ph-sheet-live .ph-strip { margin:0; }
 .ph-sheet-live .ph-track { margin-left:0; min-width:100%; transition:translate .22s cubic-bezier(.2,.7,.2,1); }
+/* one wide close-up (the lip-brush frame is the Design hero, so it no longer repeats here) */
+.ph-fc-wide img { object-position:70% 34%; }

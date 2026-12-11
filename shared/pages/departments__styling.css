@@ -84,8 +84,8 @@
 }
 
 /* Keep the last spread balanced and make the board readable at phone size. */
-.st-last { background:#422521; }
-.st-last img { object-fit:contain; }
+.st-last { background:#000; }
+.st-last img { object-fit:cover; object-position:50% 40%; }
 @media (max-width:700px) {
   .stage.st-board > .art { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:18px 12px;
     aspect-ratio:auto !important; padding:16px var(--gutter) 36px; }

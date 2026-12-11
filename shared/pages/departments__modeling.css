@@ -24,7 +24,7 @@ body :is(.md-word-it, #fx-type) { letter-spacing:.02em !important; }
 .md-flower { object-fit:contain !important; pointer-events:none; }
 
 /* Catwalk (added by the JS only while the effect runs) */
-.md-catwalk { position:absolute; left:50%; top:calc(200 / 3947 * 100%); bottom:0; width:clamp(60px, 9cqw, 140px); transform:translateX(-50%) scaleY(var(--cw, 0)); transform-origin:top; pointer-events:none; z-index:-1;
+.md-catwalk { position:absolute; left:50%; top:calc(200 / 3437 * 100%); bottom:0; width:clamp(60px, 9cqw, 140px); transform:translateX(-50%) scaleY(var(--cw, 0)); transform-origin:top; pointer-events:none; z-index:-1;
   background:linear-gradient(90deg, transparent, #ffffff10 18%, #ffffff10 82%, transparent),
              repeating-linear-gradient(180deg, #ffffff55 0 26px, transparent 26px 60px) center / 1px 100% no-repeat; }
 .md-catwalk::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%); background:linear-gradient(180deg, #ffffff00, #ffffffaa 30%, #79010099 70%, #ffffff00); filter:blur(1px); box-shadow:0 0 18px 2px #ffffff30; }
@@ -129,3 +129,5 @@ body :is(.md-word-it, #fx-type) { letter-spacing:.02em !important; }
   .md-lines .md-in, .md-lines .md-dash, .md-lines .md-c, .md-pw .md-walk { opacity:1 !important; transform:none !important; translate:none !important; filter:none !important; clip-path:none !important; }
   .md-catwalk, .md-echo, .md-flood, .md-word-front { display:none; }
 }
+/* John: no runway centre line through Past Works */
+.md-catwalk { display:none !important; }
