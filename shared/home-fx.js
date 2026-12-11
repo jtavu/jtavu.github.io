@@ -179,3 +179,14 @@
   loader.append(b);
   requestAnimationFrame(() => b.classList.add("is-on"));
 })();
+
+/* Readability: while the transparent header sits over the scrolling story text, give it a dark veil so the nav
+   and the words underneath never collide. */
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  let raf = 0;
+  const tick = () => { raf = 0; header.classList.toggle("hfx-veil", scrollY > 60 && !header.classList.contains("is-solid")); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  tick();
+})();

@@ -184,3 +184,6 @@ a.fx-badge:hover .fx-ring, a.fx-badge:focus-visible .fx-ring { animation-duratio
 .loader-skip.is-on { opacity:.8; transform:translate(-50%, 0); }
 .loader-skip:hover, .loader-skip:focus-visible { opacity:1; border-color:#ffb6b6; color:#ffb6b6; }
 .loader.is-open .loader-skip { opacity:0; transition:opacity .2s ease; }
+
+/* dark veil behind the transparent header while it sits over the story (readability) */
+.site-header.hfx-veil:not(.is-solid)::after { opacity:1; background:rgba(8,8,8,.88); border-bottom-color:#ffffff1f; }
