@@ -163,3 +163,19 @@
     };
   }
 })();
+
+/* Loader: the first visit in a session plays as designed. On later visits (coming back from another page) a small
+   Skip control appears in the corner; clicking it (or anywhere on the loader, or any key) opens the page right away. */
+(() => {
+  const loader = document.querySelector(".loader");
+  const KEY = "fast-loader-seen";
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === "1"; sessionStorage.setItem(KEY, "1"); } catch {}
+  if (!loader || !seen || !document.documentElement.classList.contains("motion")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "loader-skip"; b.textContent = "Skip";
+  b.setAttribute("aria-label", "Skip intro");
+  b.addEventListener("click", (e) => { e.stopPropagation(); loader.click(); });
+  loader.append(b);
+  requestAnimationFrame(() => b.classList.add("is-on"));
+})();
