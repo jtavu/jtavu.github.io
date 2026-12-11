@@ -12,3 +12,166 @@ a.fx-badge:hover .fx-ring, a.fx-badge:focus-visible .fx-ring { animation-duratio
 @keyframes fx-drop { 0% { transform:translateY(-6px); opacity:0 } 30% { opacity:1 } 70% { transform:translateY(4px); opacity:1 } 100% { transform:translateY(8px); opacity:0 } }
 @media (max-width:700px) { .fx-badge { width:78px; height:78px; } .fx-badge .fx-core { width:28px; height:28px; } }
 @media (prefers-reduced-motion: reduce) { .fx-badge .fx-ring, .fx-badge .fx-core, .fx-badge .fx-core svg { animation:none; } }
+
+/* ================= Departments: a live preview of each page's signature effect (demo; markup added by home-fx.js) ================= */
+.departments.hfx .dept-float, .departments.hfx ~ .dept-float, .departments.hfx .dept-swipe, .departments.hfx .dept-marquees { display:none !important; }
+.hfx-col, .hfx-thumb { display:none; }
+.hfx-screen, .hfx-thumb { position:relative; overflow:hidden; container-type:size; background:#0b0b0b; }
+.hfx-p { position:absolute; inset:0; overflow:hidden; opacity:0; transition:opacity .6s ease; }
+.hfx-p.is-on { opacity:1; z-index:1; }
+.hfx-p > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.hfx-p img:not([src]) { visibility:hidden; }
+.dept-row .dept-num { transition:color .4s ease; }
+.dept-row.hfx-on .dept-num { color:#a60000; }
+
+/* Desktop and tablet: list on the left, sticky screen on the right, starting level with the heading */
+@media (min-width:701px) {
+  .departments.hfx { padding-top:clamp(56px,6vw,88px); }
+  .departments.hfx .section-inner { display:grid; grid-template-columns:minmax(0,1fr) clamp(240px,27vw,380px); column-gap:clamp(32px,4.5vw,72px); align-items:start; }
+  .departments.hfx .section-head { grid-column:1; grid-row:1; }
+  .departments.hfx .dept-list { grid-column:1; grid-row:2; }
+  .departments.hfx .dept-name { overflow-wrap:anywhere; }
+  .hfx-col { display:block; grid-column:2; grid-row:1 / span 2; align-self:stretch; }
+  .hfx-stage { position:sticky; top:calc(var(--header, 72px) + 28px); }
+  .hfx-screen { aspect-ratio:4/5; cursor:pointer; box-shadow:0 24px 50px rgba(0,0,0,.16); }
+  .hfx-cap { display:flex; align-items:baseline; gap:14px; margin:14px 0 0; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted, #6b6763); }
+  .hfx-cap-n { color:#a60000; }
+  .hfx-cap-name { color:#0b0b0b; font:400 18px/1.1 var(--font-display); letter-spacing:.035em; text-transform:none; }
+  .hfx-cap-t { margin-left:auto; white-space:nowrap; }
+}
+@media (min-width:701px) and (max-width:1100px) { .departments.hfx .dept-tag, .hfx-cap-t { display:none; } .departments.hfx .dept-row { grid-template-columns:52px minmax(0,1fr); } }
+
+/* Phone: the list comes back (instead of swipe cards + marquees), each row with a small tile */
+@media (max-width:700px) {
+  .departments.hfx { padding-top:64px; }
+  .departments.hfx .section-head { margin-bottom:22px; }
+  .departments.hfx .dept-list { display:block; }
+  .departments.hfx .dept-row { grid-template-columns:minmax(0,1fr) 112px; grid-template-rows:auto auto; column-gap:14px; row-gap:2px; align-items:center; padding:12px 0; }
+  .departments.hfx .dept-num { grid-column:1; grid-row:1; align-self:end; font-size:11px; }
+  .departments.hfx .dept-name { grid-column:1; grid-row:2; align-self:start; font-size:clamp(25px,7.4vw,30px); line-height:1.08; transition:color .45s ease; }
+  .departments.hfx .dept-tag { display:none; }
+  .departments.hfx .dept-list.is-hovering .dept-row:not(.is-active) { opacity:1; }
+  .departments.hfx .dept-row.is-active .dept-name { transform:none; }
+  .departments.hfx .dept-row.hfx-on .dept-name { color:#a60000; }
+  .hfx-thumb { display:block; grid-column:2; grid-row:1 / span 2; width:112px; aspect-ratio:4/3; }
+  .hfx-thumb .hfx-p { opacity:1; filter:grayscale(1) brightness(.92); transition:filter .6s ease; }
+  .hfx-thumb .hfx-p.is-on { filter:none; }
+}
+
+/* ---- 01 Design: the Sketch / Drape / Fit / Finish tape ---- */
+.hfx-tape { position:absolute; left:0; right:0; bottom:7%; height:12%; display:flex; align-items:center; overflow:hidden; background:#0b0b0b; }
+.hfx-track { display:flex; align-items:center; width:max-content; }
+.hfx-track span { padding:0 3cqw; color:#f7f4ee; font:400 5.4cqw/1 var(--font-display, sans-serif); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.hfx-track i { width:1.6cqw; height:1.6cqw; border-radius:50%; background:#a60000; flex:none; }
+.hfx-run .is-on .hfx-track { animation:hfx-slide 18s linear infinite; }
+
+/* ---- 02 Styling: the legs photo in six strips that strut out of line and settle ---- */
+.hfx-styling { background:#fff; }
+.hfx-strip { position:absolute; top:0; bottom:0; left:calc(var(--i) * 100% / 6); width:calc(100% / 6 + 1px); overflow:hidden; }
+.hfx-strip img { position:absolute; top:0; height:100%; width:600%; max-width:none; left:calc(var(--i) * -100%); object-fit:cover; }
+.hfx-run .is-on .hfx-strip { animation:hfx-strut 1.5s cubic-bezier(.25,1.25,.4,1) calc(var(--i) * 90ms) both; }
+.hfx-strip:nth-child(even) { --dy:7%; }
+.hfx-strip:nth-child(odd) { --dy:-7%; }
+
+/* ---- 03 Beauty: a soft blush sweep ---- */
+.hfx-beauty > img { object-position:28% 40%; }
+.hfx-blush { position:absolute; inset:0; background:radial-gradient(ellipse 52% 22% at 40% 36%, rgba(255,182,182,.24), rgba(255,182,182,0) 75%); mix-blend-mode:screen; transform:rotate(-8deg); }
+.hfx-run .is-on .hfx-blush { animation:hfx-blush 2.8s cubic-bezier(.3,.6,.2,1) both; }
+
+/* ---- 04 Modeling: the catwalk centre line drawn behind the model ---- */
+.hfx-modeling { background:radial-gradient(ellipse 80% 40% at 50% 100%, #2a2524, #0b0b0b 70%); }
+.hfx-walk { position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:linear-gradient(#fff0, #ffffffbb 30%, #790100bb 75%, #fff0); box-shadow:0 0 14px 2px #ffffff26; transform-origin:top; }
+.hfx-p > img.hfx-cut { object-fit:contain; object-position:50% 100%; top:6%; height:94%; }
+.hfx-run .is-on .hfx-walk { animation:hfx-grow 2s cubic-bezier(.3,.6,.2,1) both; }
+
+/* ---- 05 Photo: a sliver of black film sliding past ---- */
+.hfx-film { position:absolute; left:-3%; right:-3%; bottom:8%; height:26%; background:#000; transform:rotate(-2deg); overflow:hidden; box-shadow:0 1cqw 3cqw rgba(0,0,0,.4); }
+.hfx-film::before, .hfx-film::after { content:""; position:absolute; left:0; right:0; height:2.4cqw; background:repeating-linear-gradient(90deg, rgba(247,244,238,.78) 0 2.6cqw, transparent 2.6cqw 5.6cqw); border-radius:1px; }
+.hfx-film::before { top:5%; }
+.hfx-film::after { bottom:5%; }
+.hfx-reel { position:absolute; top:22%; bottom:22%; left:0; display:flex; width:max-content; }
+.hfx-reel img { height:100%; aspect-ratio:3/2; object-fit:cover; margin-right:2cqw; display:block; }
+.hfx-run .is-on .hfx-reel { animation:hfx-slide 24s linear infinite; }
+
+/* ---- 06 Video: letterbox, REC and a running timecode ---- */
+.hfx-bar { position:absolute; left:0; right:0; top:0; height:11%; background:#000; }
+.hfx-bar-b { top:auto; bottom:0; }
+.hfx-rec, .hfx-tc { position:absolute; z-index:1; color:#f7f4ee; font:600 3.6cqw/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.08em; }
+.hfx-rec { left:5%; top:3.4%; display:flex; align-items:center; gap:1.4cqw; }
+.hfx-rec b { width:2.4cqw; height:2.4cqw; border-radius:50%; background:#e3261c; }
+.hfx-tc { right:5%; bottom:3.4%; font-variant-numeric:tabular-nums; }
+.hfx-run .is-on .hfx-rec b { animation:hfx-rec 2.4s ease-in-out infinite; }
+.hfx-thumb .hfx-rec, .hfx-thumb .hfx-tc { font-size:7cqw; }
+.hfx-thumb .hfx-meter { width:46%; height:30%; padding:3cqw 3.4cqw; }
+.hfx-thumb .hfx-meter i { background:repeating-linear-gradient(0deg, rgba(255,182,182,.85) 0 1.6cqw, transparent 1.6cqw 2.6cqw); }
+.hfx-thumb .hfx-rec b { width:4cqw; height:4cqw; }
+
+/* ---- 07 Graphic Design: a soft spotlight drifting over the work ---- */
+.hfx-spot { position:absolute; inset:-60%; background:radial-gradient(circle, rgba(0,0,0,0) 0 17cqw, rgba(0,0,0,.55) 27cqw, rgba(0,0,0,.86) 40cqw); }
+.hfx-run .is-on .hfx-spot { animation:hfx-roam 14s ease-in-out infinite alternate; }
+
+/* ---- 08 Show Production: compact audio meter bars (brand pink, deep red peak) ---- */
+.hfx-meter { position:absolute; left:6%; width:30%; bottom:5%; height:12%; display:flex; align-items:stretch; gap:6%; padding:2.4cqw 2.6cqw; background:rgba(11,11,11,.55); border-radius:2px; }
+.hfx-meter i { position:relative; flex:1; background:repeating-linear-gradient(0deg, rgba(255,182,182,.85) 0 1cqw, transparent 1cqw 1.6cqw); clip-path:inset(var(--hi) 0 0 0); }
+.hfx-meter b { position:absolute; left:0; right:0; top:var(--hi); height:.5cqw; background:#a60000; }
+.hfx-run .is-on .hfx-meter i { animation:hfx-level var(--d) ease-in-out infinite alternate; }
+
+/* ---- 09 Marketing: camera viewfinder corners finding the shot ---- */
+.hfx-vf { position:absolute; inset:12% 10%; }
+.hfx-vf b { position:absolute; width:12cqw; height:12cqw; border:0 solid #f7f4ee; }
+.hfx-vf b:nth-child(1) { left:0; top:0; border-width:2px 0 0 2px; }
+.hfx-vf b:nth-child(2) { right:0; top:0; border-width:2px 2px 0 0; }
+.hfx-vf b:nth-child(3) { left:0; bottom:0; border-width:0 0 2px 2px; }
+.hfx-vf b:nth-child(4) { right:0; bottom:0; border-width:0 2px 2px 0; }
+.hfx-vf u { position:absolute; left:50%; top:50%; width:5cqw; height:5cqw; margin:-2.5cqw 0 0 -2.5cqw; background:linear-gradient(#e3261c,#e3261c) center/100% 1px no-repeat, linear-gradient(#e3261c,#e3261c) center/1px 100% no-repeat; }
+.hfx-run .is-on .hfx-vf { animation:hfx-frame 1.8s cubic-bezier(.2,.7,.2,1) both; }
+
+/* ---- 10 Finance: a receipt line printing out of the slot ---- */
+.hfx-finance > img { filter:brightness(.62); }
+.hfx-slot { position:absolute; left:20%; right:20%; top:14%; height:2.4%; border-radius:2px; background:#0b0b0b; box-shadow:0 0 0 1px rgba(255,255,255,.14); z-index:1; }
+.hfx-roll { position:absolute; left:26%; right:26%; top:15.2%; height:66%; overflow:hidden; }
+.hfx-receipt { height:100%; box-sizing:border-box; padding:7cqw 5cqw; display:flex; flex-direction:column; gap:3.6cqw; background:#fff;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 2cqw) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/3cqw 2cqw repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 2cqw) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/3cqw 2cqw repeat-x; }
+.hfx-receipt i { display:block; width:var(--w); height:1.2cqw; background:#d9d9d9; flex:none; }
+.hfx-receipt i:first-child { height:2.2cqw; background:#0b0b0b; }
+.hfx-receipt i.hfx-cut-line { width:100%; height:0; border-top:1px dashed #6b6763; background:none; }
+.hfx-run .is-on .hfx-receipt { animation:hfx-print 3.6s cubic-bezier(.45,.1,.4,1) both; }
+.hfx-thumb .hfx-receipt { padding:5cqw 4cqw; gap:3cqw; }
+
+/* ---- 11 Professional Development: a thin black lace edge ---- */
+.hfx-lace { position:absolute; left:0; right:0; bottom:0; height:4.2cqw; opacity:.88;
+  background:radial-gradient(circle, transparent 0 .45cqw, #000 .6cqw) 0 0/2cqw 2cqw; }
+.hfx-lace::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:2cqw; background:radial-gradient(circle at 50% 100%, transparent 0 .5cqw, #000 .65cqw 1.85cqw, transparent 1.95cqw) 0 0/4cqw 2cqw repeat-x; }
+.hfx-run .is-on .hfx-lace, .hfx-run .is-on .hfx-lace::before { animation:hfx-lace 9s linear infinite; }
+
+/* ---- 12 Sustainability: a needle stitching a red thread ---- */
+.hfx-sew { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.hfx-stitch { fill:none; stroke:#a60000; stroke-width:.9; stroke-linecap:round; stroke-dasharray:3 2.4; }
+.hfx-draw { fill:none; stroke:#fff; stroke-width:6; stroke-dasharray:100 100; stroke-dashoffset:0; }
+.hfx-needle { display:none; }
+.hfx-needle path { fill:#d9d9d9; stroke:#555; stroke-width:.3; }
+.hfx-needle ellipse { fill:#555; }
+.hfx-run .is-on .hfx-draw { animation:hfx-sew 3.6s cubic-bezier(.45,.1,.4,1) both; }
+@supports (offset-path: path("M0 0")) {
+  .hfx-needle { display:inline; offset-rotate:auto; offset-distance:100%; }
+  .hfx-run .is-on .hfx-needle { animation:hfx-needle 3.6s cubic-bezier(.45,.1,.4,1) both; }
+}
+
+@keyframes hfx-slide { to { transform:translateX(-50%); } }
+@keyframes hfx-strut { from { transform:translateY(var(--dy)); } to { transform:none; } }
+@keyframes hfx-blush { from { opacity:0; transform:rotate(-8deg) translateX(-30%); } to { opacity:1; transform:rotate(-8deg); } }
+@keyframes hfx-grow { from { transform:scaleY(0); } to { transform:none; } }
+@keyframes hfx-rec { 50% { opacity:.3; } }
+@keyframes hfx-roam { 0% { transform:translate(-7%,-5%); } 50% { transform:translate(6%,-1%); } 100% { transform:translate(-2%,6%); } }
+@keyframes hfx-level { from { clip-path:inset(var(--lo) 0 0 0); } to { clip-path:inset(calc(var(--hi) + 4%) 0 0 0); } }
+@keyframes hfx-frame { from { inset:3% 2%; opacity:0; } 35% { opacity:1; } to { inset:12% 10%; } }
+@keyframes hfx-print { from { transform:translateY(-100%); } to { transform:none; } }
+@keyframes hfx-lace { to { background-position:-4cqw 0; } }
+@keyframes hfx-sew { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes hfx-needle { from { offset-distance:0%; } to { offset-distance:100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hfx-p, .hfx-p *, .hfx-p *::before, .hfx-p *::after, .hfx-thumb .hfx-p { animation:none !important; transition:none !important; }
+  .hfx-needle { display:none !important; }
+}
