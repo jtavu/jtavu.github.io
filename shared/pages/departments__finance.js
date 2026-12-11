@@ -51,8 +51,8 @@
     const room = innerHeight - header;
     live = paperH + printer + 40 <= room;
     if (!live) { run.classList.remove("fi-live"); lines.forEach((l) => l.style.removeProperty("--ink-on")); return; }
-    travel = Math.round(paperH * 1.5 + room * 0.15);
-    lead = Math.round(room * 0.45); // printing starts while the printer is still rising into place
+    travel = Math.round(paperH * 1.05 + room * 0.1);
+    lead = Math.round(room * 0.6); // printing starts while the printer is still rising into place
     run.style.setProperty("--run", room + travel - lead + "px");
     run.classList.add("fi-live");
   };

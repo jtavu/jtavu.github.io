@@ -1,34 +1,38 @@
-/* Archive overview. Signature: slide projector. The hero is a projector tray holding the two stacked Figma photos;
-   while it is in view the lamp flickers and the slides change with a carousel "clack" (archive.js). */
-.ar-hero { background:#000; }
-.ar-hero-copy { color:var(--white); text-align:center; z-index:2; }
-.ar-hero-copy h1 { font-size:calc(96 * 100cqw / 1440); line-height:1.05; margin:0 0 .25em; }
-.ar-hero-copy p { font-size:calc(30 * 100cqw / 1440); line-height:1.2; max-width:11em; margin:0 auto; }
+/* Archive overview signature (Dec 11, v2): a sideways pan. On desktop the hero pins and vertical scroll slides a
+   strip of full-bleed archive photos sideways while giant words glide across at a different speed (difference blend).
+   On phones it is a native swipe strip (scroll-snap) with arrow buttons, so swipe and tap both work. */
+.ar-pan { --n:3; --p:0; position:relative; background:#000; color:#fff; height:calc(var(--n) * 100vh); }
+.ar-pan-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+.ar-pan-track { display:flex; height:100%; margin:0; padding:0; list-style:none; width:calc(var(--n) * 100%);
+  transform:translateX(calc(var(--p) * (var(--n) - 1) * -100% / var(--n))); will-change:transform; }
+.ar-sl { position:relative; flex:0 0 calc(100% / var(--n)); height:100%; overflow:hidden; }
+.ar-sl img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; max-width:none; filter:brightness(.62);
+  transform:translateX(calc((var(--p) * (var(--n) - 1) - var(--i)) * 12%)) scale(1.18); user-select:none; }
+.ar-sl-word { position:absolute; left:0; right:0; top:50%; margin:0; text-align:center; z-index:1; pointer-events:none;
+  font-size:clamp(90px,19vw,340px); line-height:.8; text-transform:uppercase; white-space:nowrap; color:#fff; mix-blend-mode:difference;
+  transform:translate(calc((var(--p) * (var(--n) - 1) - var(--i)) * -38%), -50%); }
+.ar-sl-copy { position:absolute; z-index:2; left:var(--gutter); bottom:clamp(32px,7vh,72px); max-width:30ch; }
+.ar-sl-copy p { margin:0 0 14px; font-size:clamp(18px,1.6vw,24px); line-height:1.3; text-shadow:0 1px 10px rgb(0 0 0 / .6); }
+.ar-sl-go { display:inline-flex; gap:10px; padding:14px 20px; background:#a60000; color:#fff; font-size:16px; box-shadow:4px 4px 0 #fff; transition:transform .2s ease, box-shadow .2s ease; }
+.ar-sl-go:hover, .ar-sl-go:focus-visible { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #fff; }
+.ar-pan-ui { position:absolute; z-index:3; left:var(--gutter); right:var(--gutter); bottom:clamp(24px,4vh,40px); display:flex; align-items:center; gap:16px; }
+.ar-pan-count { margin:0; font-size:14px; color:#d9d9d9; white-space:nowrap; }
+.ar-pan-count b { font:400 26px/1 var(--font-display); color:#fff; margin-right:4px; }
+.ar-pan-line { flex:1; height:1px; background:rgb(255 255 255 / .3); position:relative; }
+.ar-pan-line i { position:absolute; left:0; top:-1px; height:3px; width:calc(100% / var(--n)); background:#ffb6b6;
+  transform:translateX(calc(var(--p) * (var(--n) - 1) * 100%)); }
+.ar-pan-btn { width:42px; height:42px; border:1px solid rgb(255 255 255 / .5); border-radius:50%; background:none; color:#fff; font-size:18px; cursor:pointer; flex:0 0 auto; }
+.ar-pan-btn:hover, .ar-pan-btn:focus-visible { background:#a60000; border-color:#a60000; }
 
-.ar-slide { transition:opacity .45s ease, transform .9s var(--ease), filter .9s ease; }
-.ar-beam { position:absolute; inset:0; pointer-events:none; opacity:0; z-index:1;
-  background:radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255,236,200,.16), transparent 70%),
-             radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.5) 100%); }
-.ar-pp { position:absolute; right:max(16px, calc(40 * 100cqw / 1440)); bottom:max(16px, calc(32 * 100cqw / 1440)); z-index:3;
-  width:32px; height:32px; border:0; border-radius:0; background:none; color:#fff; opacity:.62; transition:opacity .25s ease;
-  filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)); display:grid; place-items:center; cursor:pointer; padding:0; }
-.ar-pp:hover, .ar-pp:focus-visible { opacity:1; }
-.ar-pp svg { width:10px; height:10px; fill:currentColor; }
-.ar-pp:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-.ar-dots { position:absolute; left:50%; bottom:max(22px, calc(44 * 100cqw / 1440)); transform:translateX(-50%); z-index:3; display:flex; gap:8px; }
-.ar-dots i { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); transition:background .3s, transform .3s; }
-.ar-dots i.on { background:#fff; transform:scale(1.3); }
-
-/* projector states, only when archive.js runs */
-.ar-proj .ar-beam { opacity:1; }
-.ar-proj .ar-slide { opacity:0; transform:translateY(-4%) scale(1.03); filter:brightness(1.12) blur(3px); }
-.ar-proj .ar-slide.is-on { opacity:1; transform:none; filter:none; }
-.ar-proj .ar-slide.is-out { opacity:0; transform:translateY(6%) scale(.99); filter:brightness(.2); transition:opacity .35s ease, transform .5s ease-in, filter .35s ease; }
-.ar-live .ar-beam { animation:arFlicker 2.8s steps(1, end) infinite; }
-.ar-clack .ar-beam { animation:arClack .55s ease-out; }
-@keyframes arFlicker { 0%{opacity:1} 12%{opacity:.82} 14%{opacity:1} 47%{opacity:.9} 49%{opacity:1} 71%{opacity:.86} 73%{opacity:1} }
-@keyframes arClack { 0%{opacity:1; background-color:rgba(0,0,0,.55)} 25%{background-color:rgba(255,240,215,.1)} 100%{opacity:1; background-color:transparent} }
-
+/* phones and touch screens: native horizontal swipe strip, no pin */
+.ar-swipe { height:auto; }
+.ar-swipe .ar-pan-stage { position:relative; height:min(86svh, 760px); }
+.ar-swipe .ar-pan-track { width:100%; transform:none; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+.ar-swipe .ar-pan-track::-webkit-scrollbar { display:none; }
+.ar-swipe .ar-sl { flex-basis:100%; scroll-snap-align:start; }
+.ar-swipe .ar-sl img { transform:none; }
+.ar-swipe .ar-sl-word { transform:translate(0,-50%); font-size:clamp(64px,22vw,140px); }
+@media (prefers-reduced-motion:reduce) { .ar-sl img, .ar-sl-word { transform:translate(0,-50%); } .ar-sl img { transform:none; } }
 /* sections: each is a Figma "door" card plus a preview of what is behind it */
 .ar-sec { padding:clamp(40px, 5vw, 80px) clamp(20px, 4.8vw, 69px); }
 .ar-runs { background:#000; color:var(--white); }
@@ -79,12 +83,6 @@
 .ar-collage:hover .ar-sc img { transform:scale(1.04); }
 
 @media (max-width:700px) {
-  .ar-hero { aspect-ratio:auto; display:block; }
-  .stage.ar-hero > .art.ar-projector { position:relative; aspect-ratio:390 / 640; }
-  .ar-slide { object-position:42% 50%; }
-  .stage.ar-hero > .ar-hero-copy { position:absolute; left:0; right:0; top:auto; bottom:84px; width:auto; padding:0 var(--gutter); }
-  .stage .ar-hero-copy h1 { font-size:56px; }
-  .stage .ar-hero-copy p { font-size:20px; }
   .ar-sec { padding:40px var(--gutter); }
   .ar-split, .ar-split-r { grid-template-columns:1fr; }
   .ar-door { min-height:0; aspect-ratio:4 / 5; }
@@ -99,4 +97,4 @@
   .ar-show-lead .ar-card-go { left:auto; right:14px; bottom:12px; }
   .ar-sc-rose { top:-34px; left:auto; right:-8px; width:104px; }
 }
-@media (prefers-reduced-motion:reduce) { .ar-slide, .ar-show-card img, .ar-sc img, .ar-door img { transition:none; } .ar-beam { animation:none !important; } .ar-reel-track { animation:none !important; } }
+@media (prefers-reduced-motion:reduce) { .ar-show-card img, .ar-sc img, .ar-door img { transition:none; } .ar-reel-track { animation:none !important; } }

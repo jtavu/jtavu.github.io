@@ -1,58 +1,49 @@
-/* Archive overview signature: slide projector. The two hero photos sit in a projector tray; while the hero is on
-   screen the lamp flickers and every few seconds the next slide drops in with a carousel "clack".
-   Tap the photo (or use the button) to advance / pause. Nothing runs under reduced motion; without JS the Figma photo shows. */
+/* Archive overview signature: sideways pan. Desktop (fine pointer, wide): the hero pins and scroll progress --p moves
+   the strip and the giant words. Touch / narrow / reduced motion: native swipe strip with arrow buttons. */
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const art = document.querySelector(".ar-projector");
-  if (!art) return;
-  const slides = [...art.querySelectorAll(".ar-slide")].reverse(); // top (Figma) photo first
-  if (slides.length < 2) return;
-  const hero = art.closest(".stage");
-  let cur = 0, timer = 0, paused = false, inView = false;
+  const pan = document.querySelector(".ar-pan");
+  if (!pan) return;
+  const track = pan.querySelector(".ar-pan-track"), slides = [...pan.querySelectorAll(".ar-sl")];
+  const n = slides.length, count = pan.querySelector(".ar-pan-count b");
+  pan.style.setProperty("--n", n);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swipeMode = () => still || matchMedia("(hover: none), (max-width: 800px)").matches;
+  let swipe = swipeMode(), cur = 0;
+  const setCount = (k) => { if (k !== cur) { cur = k; if (count) count.textContent = String(k + 1).padStart(2, "0"); } };
 
-  art.classList.add("ar-proj");
-  slides.forEach((s, i) => s.classList.toggle("is-on", i === 0));
-
-  const dots = document.createElement("div");
-  dots.className = "ar-dots"; dots.setAttribute("aria-hidden", "true");
-  dots.innerHTML = slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
-  const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "ar-pp";
-  const icon = () => {
-    btn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    btn.innerHTML = paused ? '<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>'
-                           : '<svg viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>';
+  const apply = () => {
+    swipe = swipeMode();
+    pan.classList.toggle("ar-swipe", swipe);
+    if (swipe) { pan.style.setProperty("--p", 0); syncSwipe(); } else frame();
   };
-  icon();
-  hero.append(dots, btn);
-
-  const show = (n) => {
-    const prev = slides[cur];
-    cur = (n + slides.length) % slides.length;
-    prev.classList.remove("is-on"); prev.classList.add("is-out");
-    setTimeout(() => prev.classList.remove("is-out"), 600);
-    slides[cur].classList.add("is-on");
-    [...dots.children].forEach((d, i) => d.classList.toggle("on", i === cur));
-    art.classList.remove("ar-clack"); void art.offsetWidth; art.classList.add("ar-clack");
+  const frame = () => {
+    if (swipe) return;
+    const r = pan.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    pan.style.setProperty("--p", p.toFixed(4));
+    setCount(Math.round(p * (n - 1)));
   };
-  const stop = () => { clearInterval(timer); timer = 0; };
-  const run = () => {
-    stop();
-    art.classList.toggle("ar-live", inView);
-    if (inView && !paused && !document.hidden) timer = setInterval(() => show(cur + 1), 5200);
+  const syncSwipe = () => {
+    if (!swipe) return;
+    const k = Math.round(track.scrollLeft / track.clientWidth);
+    setCount(Math.max(0, Math.min(n - 1, k)));
+    // in swipe mode the giant word still drifts a little with the swipe
+    slides.forEach((s, i) => s.querySelector(".ar-sl-word").style.transform =
+      still ? "" : `translate(${(track.scrollLeft / track.clientWidth - i) * -30}%, -50%)`);
   };
-
-  btn.addEventListener("click", () => { paused = !paused; icon(); run(); });
-  art.addEventListener("click", () => { show(cur + 1); run(); });
-  document.addEventListener("visibilitychange", run);
-  const check = () => {
-    const r = hero.getBoundingClientRect();
-    const v = r.bottom > 80 && r.top < innerHeight - 80;
-    if (v !== inView) { inView = v; run(); }
+  const go = (d) => {
+    const k = Math.max(0, Math.min(n - 1, cur + d));
+    if (swipe) { track.scrollTo({ left: k * track.clientWidth, behavior: still ? "auto" : "smooth" }); return; }
+    const top = pan.getBoundingClientRect().top + scrollY, span = pan.offsetHeight - innerHeight;
+    scrollTo({ top: top + span * (k / (n - 1)), behavior: "smooth" });
   };
-  addEventListener("scroll", check, { passive: true });
-  addEventListener("resize", check);
-  check();
+  pan.querySelectorAll(".ar-pan-btn").forEach((b) => b.addEventListener("click", () => go(+b.dataset.d)));
+  pan.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  let q = false;
+  addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; frame(); }); } }, { passive: true });
+  track.addEventListener("scroll", () => requestAnimationFrame(syncSwipe), { passive: true });
+  addEventListener("resize", apply);
+  apply();
 })();
 /* Film reel between the sections: duplicated so it loops seamlessly; runs only while on screen. */
 (() => {

@@ -165,3 +165,13 @@
   .fi-fx .fi-run .fi-paper { transform:none !important; }
   .fi-fx .fi-run .fi-ln { opacity:1 !important; }
 }
+
+/* Dec 11: less dead space. Tighter section padding, the left column sits at the top instead of floating in the
+   middle of a full-height column, the printer sits right under the intro instead of at the bottom of the screen,
+   and the receipt prints over a shorter scroll. */
+.fi-till { padding-top:clamp(40px, 4.5vw, 64px); }
+@media (min-width:701px) {
+  .fi-fx .fi-till:has(.fi-live) .fi-till-intro { min-height:0; justify-content:flex-start; padding-top:clamp(20px, 3svh, 36px); }
+  .fi-fx .fi-run.fi-live .fi-pin { height:auto; min-height:0; justify-content:flex-start; padding-top:clamp(20px, 3svh, 36px); }
+}
+.fi-fx ~ .dept-join, main .dept-join { padding-block:clamp(24px,3vw,36px); }

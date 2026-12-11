@@ -1,0 +1,254 @@
+/* Join Us (Dec 11, v2): clean, minimal, dark, lit by one fluorescent tube. The tube flickers on above the title and
+   casts a soft cool glow; departments are a quiet hairline grid that glows on hover; the form is dark with hairline
+   fields that light up on focus. Brand colors only (#000 #d9d9d9 #fff #ffb6b6 #a60000). */
+html body, html body.page-light { background:#050505 !important; color:#f2f2f2 !important; }
+html body .site-header { color:#f2f2f2; }
+html body .site-header::after { background:#050505 !important; border-bottom-color:#ffffff14 !important; }
+html body .site-header .logo-white { opacity:1 !important; }
+html body .site-header .logo-ink { opacity:0 !important; }
+html body .site-header a, html body .site-header button { color:inherit; }
+html body main, html body .editorial-main { background:transparent; color:inherit; }
+
+/* hero + tube */
+html .editorial-intro { position:relative; padding-top:clamp(72px,11vh,128px); padding-bottom:clamp(28px,4vh,44px); text-align:center; display:flex; flex-direction:column; align-items:center; }
+html .editorial-intro::before { content:""; position:absolute; left:50%; top:0; width:min(900px,90vw); height:min(520px,70vh); transform:translateX(-50%);
+  background:radial-gradient(ellipse 50% 60% at 50% 8%, rgb(255 236 240 / .13), rgb(255 182 182 / .05) 45%, transparent 72%); pointer-events:none; opacity:var(--lit,1); }
+.jn-tube { display:block; width:min(340px,60vw); height:4px; border-radius:4px; margin:0 auto clamp(28px,4vh,44px);
+  background:#fff6f7; box-shadow:0 0 6px 1px #fff, 0 0 22px 4px rgb(255 182 182 / .55), 0 0 70px 14px rgb(255 182 182 / .18); }
+.jn-eyebrow { margin:0 0 14px; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:#d9d9d9b3; }
+html .editorial-intro h1 { margin:0; font-family:var(--font-display); font-size:clamp(52px,8vw,128px); line-height:.9; text-transform:uppercase; letter-spacing:.01em; color:#fff;
+  text-shadow:0 0 18px rgb(255 255 255 / .25), 0 0 60px rgb(255 182 182 / .25); }
+html .editorial-intro p:not(.jn-eyebrow) { margin:18px auto 0; max-width:40ch; font-size:clamp(16px,1.4vw,19px); line-height:1.55; color:#d9d9d9; }
+
+/* departments: hairline grid */
+html .fast-directory { padding:clamp(20px,3vh,36px) 0 clamp(28px,4vh,48px); }
+html .fast-directory h2, html .editorial-rule h2 { font-size:12px !important; letter-spacing:.24em; text-transform:uppercase; font-weight:400; color:#d9d9d9b3; text-align:center; margin:0 0 20px; }
+html .fast-directory > div { grid-template-columns:repeat(4,1fr); gap:0; padding:0; background:none; border-top:1px solid #ffffff1a; border-left:1px solid #ffffff1a; }
+html .fast-directory > div > a { min-height:76px; background:transparent; color:#d9d9d9; border-right:1px solid #ffffff1a; border-bottom:1px solid #ffffff1a;
+  font-size:clamp(15px,1.2vw,18px); transition:color .3s ease, background .3s ease, text-shadow .3s ease; }
+html .fast-directory > div > a span { color:#ffb6b6; opacity:.5; transition:opacity .3s ease, transform .35s cubic-bezier(.16,1,.3,1); }
+html .fast-directory > div > a:hover, html .fast-directory > div > a:focus-visible { background:rgb(255 255 255 / .035); color:#fff; text-shadow:0 0 14px rgb(255 182 182 / .6); }
+html .fast-directory > div > a:hover span, html .fast-directory > div > a:focus-visible span { opacity:1; transform:translate(3px,3px); }
+@media (max-width:1000px) { html .fast-directory > div { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:600px) { html .fast-directory > div { grid-template-columns:repeat(2,1fr); } html .fast-directory > div > a { min-height:60px; padding:12px 14px; } }
+
+/* form */
+html .editorial-rule { border-top:0 !important; margin-top:0; padding-top:clamp(28px,4vh,48px); }
+html .editorial-rule::before { content:none; }
+html .editorial-rule > section:first-child { height:0; overflow:hidden; }
+html .editorial-rule > section:first-child h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#application form, html .editorial-rule form { max-width:720px; margin:0 auto; }
+html .editorial-rule form > h2, html .editorial-rule form h2:first-child { font-family:var(--font-display) !important; font-size:clamp(28px,3vw,40px) !important; letter-spacing:.01em !important; text-transform:uppercase; color:#fff !important; text-align:center; }
+html .editorial-rule form > p { text-align:center; color:#d9d9d9; margin:0 auto 28px; }
+html .editorial-rule label, html .editorial-rule legend { color:#d9d9d9; font-size:14px; }
+html .editorial-rule input:not([type=checkbox]), html .editorial-rule select, html .editorial-rule textarea {
+  background:#0c0c0c; color:#fff; border:1px solid #ffffff26; border-radius:2px; transition:border-color .25s ease, box-shadow .25s ease; }
+html .editorial-rule input:not([type=checkbox]):focus, html .editorial-rule select:focus, html .editorial-rule textarea:focus {
+  outline:none; border-color:#ffd9de; box-shadow:0 0 0 1px #ffd9de55, 0 0 18px rgb(255 182 182 / .25); }
+html .editorial-rule fieldset { border:1px solid #ffffff1f; }
+html .editorial-rule input[type=checkbox] { accent-color:#ffb6b6; }
+html .editorial-rule button[type=submit], html .editorial-rule form button:last-of-type {
+  display:block; margin:28px auto 0; background:transparent; color:#fff; border:1px solid #fff; padding:15px 34px; letter-spacing:.14em; text-transform:uppercase; font-size:13px;
+  box-shadow:0 0 0 rgb(255 182 182 / 0); transition:box-shadow .3s ease, background .3s ease, color .3s ease; cursor:pointer; }
+html .editorial-rule button[type=submit]:hover, html .editorial-rule button[type=submit]:focus-visible { background:#fff; color:#050505; box-shadow:0 0 24px rgb(255 182 182 / .55); }
+
+/* motion: tube flickers on, then everything fades up softly */
+.jn-js .jn-tube { animation:jn-flicker 1.5s steps(1,end) .2s both; }
+.jn-js .editorial-intro::before { animation:jn-glow 1.5s steps(1,end) .2s both; }
+@keyframes jn-flicker { 0% { opacity:0; } 12% { opacity:.9; } 16% { opacity:.1; } 24% { opacity:1; } 28% { opacity:.25; } 34% { opacity:.85; } 38% { opacity:.4; } 46%,100% { opacity:1; } }
+@keyframes jn-glow { 0% { opacity:0; } 12% { opacity:.6; } 16% { opacity:0; } 24% { opacity:.8; } 28% { opacity:.1; } 34% { opacity:.7; } 38% { opacity:.2; } 46%,100% { opacity:1; } }
+.jn-js .editorial-intro > :not(.jn-tube), .jn-js .fast-directory h2, .jn-js .editorial-rule h2 { opacity:0; transform:translateY(10px); transition:opacity 1s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+.jn-js .editorial-intro.is-in > :not(.jn-tube), .jn-js .fast-directory h2.is-in, .jn-js .editorial-rule h2.is-in { opacity:1; transform:none; }
+.jn-js .editorial-intro.is-in > .jn-eyebrow { transition-delay:.7s; }
+.jn-js .editorial-intro.is-in > h1 { transition-delay:.85s; }
+.jn-js .editorial-intro.is-in > p:not(.jn-eyebrow) { transition-delay:1s; }
+.jn-js .fast-directory > div > a { opacity:0; transition:opacity .8s ease calc(var(--k, 0) * 40ms), color .3s ease, background .3s ease, text-shadow .3s ease; }
+.jn-js .fast-directory.is-in > div > a { opacity:1; }
+.jn-js #application .jn-f { opacity:0; transform:translateY(10px); transition:opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); }
+.jn-js #application .jn-f.is-in { opacity:1; transform:none; }
+
+/* picked department: the row lights up once */
+.jn-pick { animation:jn-pick 1.6s ease-out; border-radius:2px; }
+@keyframes jn-pick { 0% { box-shadow:0 0 0 rgb(255 182 182 / 0); } 20% { box-shadow:0 0 0 1px #ffd9de, 0 0 22px rgb(255 182 182 / .55); } 100% { box-shadow:0 0 0 rgb(255 182 182 / 0); } }
+
+@media (prefers-reduced-motion:reduce) { .jn-js * , .jn-js *::before { transition:none !important; animation:none !important; opacity:1 !important; transform:none !important; } }
+html body .site-nav > a, html body .site-nav > .nav-dept > a, html body .site-nav .nav-dept-toggle, html body .menu { color:#d9d9d9 !important; }
+html body .site-nav > a:hover, html body .site-nav > a[aria-current], html body .site-nav > .nav-dept > a:hover { color:#fff !important; }
+html .editorial-intro p.jn-eyebrow { font-size:12px !important; letter-spacing:.24em; margin:0 0 14px; color:#d9d9d9b3; }
+html .editorial-intro::before { background:radial-gradient(closest-side, rgb(255 236 240 / .12), rgb(255 182 182 / .04) 55%, transparent 100%) !important;
+  width:min(1000px,96vw); height:min(640px,80vh); top:-60px; }
+
+/* v2.1 extras: a soft light follows the pointer, tiles light a tube along their top edge on hover,
+   the tube hums with a rare flicker, and the send button gets its own tube. */
+.jn-amb { position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgb(255 214 222 / .06), transparent 70%); transition:opacity .6s ease; }
+html body main { position:relative; z-index:1; }
+html .fast-directory > div > a { position:relative; }
+html .fast-directory > div > a::before { content:""; position:absolute; left:14%; right:14%; top:-1px; height:2px; border-radius:2px; background:#fff6f7;
+  box-shadow:0 0 6px #fff, 0 0 18px rgb(255 182 182 / .7); opacity:0; transform:scaleX(.4); transition:opacity .25s ease, transform .4s cubic-bezier(.16,1,.3,1); }
+html .fast-directory > div > a:hover::before, html .fast-directory > div > a:focus-visible::before { opacity:1; transform:none; animation:jn-tick-on .35s steps(1,end); }
+@keyframes jn-tick-on { 0% { opacity:0; } 30% { opacity:1; } 45% { opacity:.2; } 60%,100% { opacity:1; } }
+.jn-tube.is-hum { animation:jn-hum .9s steps(1,end); }
+@keyframes jn-hum { 0% { opacity:1; } 20% { opacity:.35; } 32% { opacity:1; } 50% { opacity:.6; } 62%,100% { opacity:1; } }
+html .editorial-rule button[type=submit] { position:relative; overflow:visible; }
+html .editorial-rule button[type=submit]::after { content:""; position:absolute; left:18%; right:18%; bottom:-10px; height:2px; border-radius:2px; background:#fff6f7;
+  box-shadow:0 0 6px #fff, 0 0 16px rgb(255 182 182 / .65); opacity:.0; transition:opacity .3s ease; }
+html .editorial-rule button[type=submit]:hover::after, html .editorial-rule button[type=submit]:focus-visible::after { opacity:1; }
+.jn-sign { margin:clamp(56px,8vh,96px) auto 0; text-align:center; font:400 12px/1 var(--font-display); letter-spacing:.3em; text-transform:uppercase; color:#d9d9d9a0; }
+.jn-sign i { display:block; width:56px; height:2px; margin:0 auto 18px; border-radius:2px; background:#fff6f7; box-shadow:0 0 6px #fff, 0 0 16px rgb(255 182 182 / .6); }
+@media (hover:none) { .jn-amb { display:none; } }
+@media (prefers-reduced-motion:reduce) { .jn-amb { display:none; } .jn-tube.is-hum { animation:none; } }
+
+/* v2.2: neon letters instead of the slide-up */
+.jn-js .editorial-intro > h1 { opacity:1 !important; transform:none !important; transition:none !important; text-shadow:none; }
+.jn-l { display:inline-block; color:#fff; text-shadow:0 0 14px rgb(255 255 255 / .35), 0 0 46px rgb(255 182 182 / .35); }
+.jn-js .jn-l { animation:jn-neon-0 1.2s steps(1,end) var(--fd) both; }
+.jn-js .jn-l[style*="--fv:1"] { animation-name:jn-neon-1; }
+.jn-js .jn-l[style*="--fv:2"] { animation-name:jn-neon-2; }
+.jn-js .jn-l.jn-late { animation:jn-neon-1 1.2s steps(1,end) 1.6s both, jn-late 2.4s steps(1,end) 2.8s; }
+@keyframes jn-neon-0 { 0% { color:#1a1a1a; text-shadow:none; } 18% { color:#fff; } 24% { color:#2a2a2a; text-shadow:none; } 40% { color:#fff; } 46% { color:#555; text-shadow:none; } 60%,100% { color:#fff; } }
+@keyframes jn-neon-1 { 0% { color:#1a1a1a; text-shadow:none; } 30% { color:#fff; } 36% { color:#222; text-shadow:none; } 70%,100% { color:#fff; } }
+@keyframes jn-neon-2 { 0% { color:#1a1a1a; text-shadow:none; } 10% { color:#fff; } 16% { color:#333; text-shadow:none; } 22% { color:#fff; } 28% { color:#1a1a1a; text-shadow:none; } 52%,100% { color:#fff; } }
+@keyframes jn-late { 0%,100% { color:#fff; } 8% { color:#333; text-shadow:none; } 12% { color:#fff; } 70% { color:#fff; } 73% { color:#444; text-shadow:none; } 76% { color:#fff; } }
+@media (prefers-reduced-motion:reduce) { .jn-l { animation:none !important; color:#fff !important; } }
+
+/* ---- Join v3 (Dec 11): JOIN FAST as hollow neon tubes, and the department picker as a wall of tube words ---- */
+html .editorial-intro > h1 { letter-spacing:.03em !important; }
+.jn-l { color:transparent !important; -webkit-text-stroke:2px #ffeef0; text-shadow:none !important;
+  filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px rgb(255 182 182 / .85)) drop-shadow(0 0 28px rgb(166 0 0 / .7)); }
+.jn-js .jn-l { animation-name:jn-tube-0; }
+.jn-js .jn-l[style*="--fv:1"] { animation-name:jn-tube-1; }
+.jn-js .jn-l[style*="--fv:2"] { animation-name:jn-tube-2; }
+.jn-js .jn-l.jn-late { animation:jn-tube-1 1.2s steps(1,end) 1.6s both, jn-tube-late 2.4s steps(1,end) 2.8s; }
+@keyframes jn-tube-0 { 0% { -webkit-text-stroke-color:#262626; filter:none; } 18% { -webkit-text-stroke-color:#ffeef0; } 24% { -webkit-text-stroke-color:#2a2a2a; filter:none; } 40% { -webkit-text-stroke-color:#ffeef0; } 46% { -webkit-text-stroke-color:#555; filter:none; } 60%,100% { -webkit-text-stroke-color:#ffeef0; } }
+@keyframes jn-tube-1 { 0% { -webkit-text-stroke-color:#262626; filter:none; } 30% { -webkit-text-stroke-color:#ffeef0; } 36% { -webkit-text-stroke-color:#2a2a2a; filter:none; } 70%,100% { -webkit-text-stroke-color:#ffeef0; } }
+@keyframes jn-tube-2 { 0% { -webkit-text-stroke-color:#262626; filter:none; } 10% { -webkit-text-stroke-color:#ffeef0; } 16% { -webkit-text-stroke-color:#333; filter:none; } 22% { -webkit-text-stroke-color:#ffeef0; } 28% { -webkit-text-stroke-color:#262626; filter:none; } 52%,100% { -webkit-text-stroke-color:#ffeef0; } }
+@keyframes jn-tube-late { 0%,100% { -webkit-text-stroke-color:#ffeef0; } 8% { -webkit-text-stroke-color:#333; filter:none; } 12% { -webkit-text-stroke-color:#ffeef0; } 50% { -webkit-text-stroke-color:#3a3a3a; filter:none; } 53% { -webkit-text-stroke-color:#ffeef0; } }
+
+html .fast-directory > div { display:flex !important; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:clamp(6px,1vw,14px) clamp(14px,2vw,30px) !important;
+  border:0 !important; max-width:1040px; margin:0 auto; }
+html .fast-directory > div > a { min-height:0 !important; padding:4px 2px !important; border:0 !important; background:none !important; display:inline-block !important;
+  font:400 clamp(26px,3.3vw,46px)/1.1 var(--font-display) !important; text-transform:uppercase; letter-spacing:.01em;
+  color:transparent !important; -webkit-text-stroke:1px rgb(217 217 217 / .55); text-shadow:none !important;
+  transition:opacity .8s ease calc(var(--k,0) * 40ms), -webkit-text-stroke-color .2s ease, color .2s ease, filter .2s ease !important; }
+html .fast-directory > div > a::before { display:none !important; }
+html .fast-directory > div > a span { display:none !important; }
+html .fast-directory > div > a:hover, html .fast-directory > div > a:focus-visible, html .fast-directory > div > a.is-picked {
+  -webkit-text-stroke-color:#ffeef0; color:#fff !important; outline:none;
+  filter:drop-shadow(0 0 6px rgb(255 182 182 / .9)) drop-shadow(0 0 22px rgb(166 0 0 / .8)); animation:jn-word-on .32s steps(1,end); }
+@keyframes jn-word-on { 0% { color:transparent; filter:none; } 35% { color:#fff; } 55% { color:transparent; filter:none; } 100% { color:#fff; } }
+html .fast-directory > div > a:not(:last-child)::after { content:"/"; display:inline-block; margin-left:clamp(14px,2vw,30px); color:#a60000; -webkit-text-stroke:0; filter:none; }
+html .fast-directory h2 { margin-bottom:clamp(18px,2.4vw,30px) !important; }
+@media (max-width:600px) {
+  html .fast-directory > div { gap:4px 14px !important; }
+  html .fast-directory > div > a { font-size:clamp(22px,7vw,30px) !important; -webkit-text-stroke-color:rgb(217 217 217 / .7); }
+  html .fast-directory > div > a:not(:last-child)::after { margin-left:14px; }
+  .jn-l { -webkit-text-stroke-width:1.5px; }
+}
+@media (prefers-reduced-motion:reduce) { .jn-l { animation:none !important; -webkit-text-stroke-color:#ffeef0 !important; } html .fast-directory > div > a { animation:none !important; } }
+html .fast-directory > div > a:not(:last-child)::after { content:"/" / ""; }
+@media (max-width:600px) {
+  html .fast-directory > div > a { font-size:clamp(18px,5.4vw,24px) !important; white-space:nowrap; }
+  html .fast-directory > div > a:not(:last-child)::after { margin-left:10px; }
+  html .fast-directory > div { gap:6px 10px !important; }
+}
+
+/* ---- Join v4 (Dec 11): red neon sign (JOIN in white tubes, FAST in red) and a numbered department index with a red swipe ---- */
+.jn-l.jn-red { -webkit-text-stroke-color:#ff5a5a; filter:drop-shadow(0 0 2px #ff7b7b) drop-shadow(0 0 12px #ff2a2a) drop-shadow(0 0 34px #a60000) drop-shadow(0 0 70px rgb(166 0 0 / .8)); }
+.jn-js .jn-l.jn-red { animation-name:jn-tube-red-0; }
+.jn-js .jn-l.jn-red[style*="--fv:1"] { animation-name:jn-tube-red-1; }
+.jn-js .jn-l.jn-red.jn-late { animation:jn-tube-red-1 1.2s steps(1,end) 1.6s both, jn-tube-red-late 2.4s steps(1,end) 2.8s, jn-red-buzz 9s steps(1,end) 6s infinite; }
+@keyframes jn-tube-red-0 { 0% { -webkit-text-stroke-color:#2a1010; filter:none; } 18% { -webkit-text-stroke-color:#ff5a5a; } 24% { -webkit-text-stroke-color:#2a1010; filter:none; } 40% { -webkit-text-stroke-color:#ff5a5a; } 46% { -webkit-text-stroke-color:#4a1515; filter:none; } 60%,100% { -webkit-text-stroke-color:#ff5a5a; } }
+@keyframes jn-tube-red-1 { 0% { -webkit-text-stroke-color:#2a1010; filter:none; } 30% { -webkit-text-stroke-color:#ff5a5a; } 36% { -webkit-text-stroke-color:#2a1010; filter:none; } 70%,100% { -webkit-text-stroke-color:#ff5a5a; } }
+@keyframes jn-tube-red-late { 0%,100% { -webkit-text-stroke-color:#ff5a5a; } 8% { -webkit-text-stroke-color:#3a1212; filter:none; } 12% { -webkit-text-stroke-color:#ff5a5a; } 50% { -webkit-text-stroke-color:#3a1212; filter:none; } 53% { -webkit-text-stroke-color:#ff5a5a; } }
+@keyframes jn-red-buzz { 0%,100% { opacity:1; } 1% { opacity:.25; } 2% { opacity:1; } 3% { opacity:.4; } 4% { opacity:1; } }
+html .editorial-intro > h1 { font-style:italic; transform:skewX(-6deg) !important; }
+.jn-tube { background:#ffe0e0 !important; box-shadow:0 0 6px #ff4d4d, 0 0 18px #ff2a2a, 0 0 46px #a60000, 0 0 90px rgb(166 0 0 / .6) !important; }
+html .editorial-intro::before { background:radial-gradient(closest-side, rgb(166 0 0 / .32), rgb(166 0 0 / .08) 55%, transparent) !important; }
+
+html .fast-directory > div { display:grid !important; grid-template-columns:1fr 1fr; grid-template-rows:repeat(6,auto); grid-auto-flow:column; gap:0 clamp(24px,4vw,64px) !important;
+  max-width:1080px; counter-reset:dept; border-top:0 !important; }
+html .fast-directory > div > a { position:relative; display:flex !important; align-items:center; gap:18px; overflow:hidden; counter-increment:dept; isolation:isolate;
+  padding:16px 14px !important; border-bottom:1px solid #ffffff22 !important; white-space:nowrap;
+  font:400 clamp(22px,2.3vw,32px)/1.1 var(--font-display) !important; text-transform:none; letter-spacing:-.01em;
+  color:#f2f2f2 !important; -webkit-text-stroke:0 !important; filter:none !important; animation:none !important;
+  transition:opacity .8s ease calc(var(--k,0) * 40ms), color .3s ease, padding .45s cubic-bezier(.16,1,.3,1) !important; }
+html .fast-directory > div > a:nth-child(-n+6) { border-top:0 !important; }
+html .fast-directory > div > a:nth-child(1), html .fast-directory > div > a:nth-child(7) { border-top:1px solid #ffffff22 !important; }
+html .fast-directory > div > a::before { content:counter(dept, decimal-leading-zero) !important; display:inline-block !important; position:static !important; order:-1;
+  width:auto !important; height:auto !important; background:none !important; box-shadow:none !important; opacity:1 !important; transform:none !important; animation:none !important;
+  font:400 12px/1 ui-monospace, Menlo, monospace; letter-spacing:.08em; color:#ffb6b6; transition:color .3s ease; }
+html .fast-directory > div > a::after { content:"" !important; position:absolute; inset:0; z-index:-1; margin:0 !important; background:#a60000; color:transparent;
+  transform:scaleX(0); transform-origin:right; transition:transform .5s cubic-bezier(.76,0,.24,1); }
+html .fast-directory > div > a span { display:inline-block !important; margin-left:auto; color:#ffb6b6; opacity:.6; font-family:inherit; transition:transform .45s cubic-bezier(.16,1,.3,1), opacity .3s ease, color .3s ease; }
+html .fast-directory > div > a:hover, html .fast-directory > div > a:focus-visible, html .fast-directory > div > a.is-picked { color:#fff !important; padding-left:24px !important; outline:none; }
+html .fast-directory > div > a:hover::after, html .fast-directory > div > a:focus-visible::after, html .fast-directory > div > a.is-picked::after { transform:scaleX(1); transform-origin:left; }
+html .fast-directory > div > a:hover::before, html .fast-directory > div > a:focus-visible::before, html .fast-directory > div > a.is-picked::before { color:#fff; }
+html .fast-directory > div > a:hover span, html .fast-directory > div > a:focus-visible span, html .fast-directory > div > a.is-picked span { color:#fff; opacity:1; transform:translate(4px,4px); }
+@media (max-width:700px) {
+  html .fast-directory > div { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
+  html .fast-directory > div > a { font-size:22px !important; padding:13px 8px !important; white-space:normal; }
+  html .fast-directory > div > a:nth-child(7) { border-top:0 !important; }
+}
+@media (prefers-reduced-motion:reduce) { html .fast-directory > div > a::after { transition:none; } .jn-l.jn-red { animation:none !important; -webkit-text-stroke-color:#ff5a5a !important; } }
+
+/* ---- Join v4.1: the light line becomes a real hanging tube light: two suspension cables, a brushed metal housing,
+   a glass tube with metal end caps. Only the gas inside flickers; the hardware stays visible when it's dark. ---- */
+html body .jn-tube { position:relative; width:min(420px,72vw) !important; height:34px !important; background:none !important; box-shadow:none !important; border-radius:0 !important;
+  margin-top:clamp(70px,10vh,110px); margin-bottom:clamp(26px,4vh,40px); animation:none !important; opacity:1 !important; }
+.jn-tube .jt-wire { position:absolute; bottom:100%; width:1px; height:clamp(90px,14vh,150px); background:linear-gradient(#0000, #5a5a5a 30%, #8a8a8a); }
+.jn-tube .jt-wire.l { left:14%; } .jn-tube .jt-wire.r { right:14%; }
+.jn-tube .jt-wire::after { content:""; position:absolute; left:-2px; bottom:-2px; width:5px; height:6px; border-radius:1px; background:linear-gradient(90deg,#4a4a4a,#9a9a9a,#4a4a4a); }
+.jn-tube .jt-housing { position:absolute; left:3%; right:3%; top:0; height:10px; border-radius:3px 3px 5px 5px;
+  background:linear-gradient(180deg,#5d5d5d,#2b2b2b 45%,#141414); box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 2px 4px rgb(0 0 0 / .6); }
+.jn-tube .jt-housing::after { content:""; position:absolute; inset:2px 6px auto; height:1px; background:repeating-linear-gradient(90deg, rgb(255 255 255 / .12) 0 2px, transparent 2px 5px); }
+.jn-tube .jt-glass { position:absolute; left:4%; right:4%; top:15px; height:14px; border-radius:7px;
+  background:linear-gradient(180deg, #4a4446 0%, #2a2527 35%, #1a1617 60%, #3a3436 100%); box-shadow:inset 0 1px 1px rgb(255 255 255 / .35), inset 0 -2px 3px rgb(0 0 0 / .5); }
+.jn-tube .jt-glass::before { content:""; position:absolute; left:6px; right:6px; top:2px; height:3px; border-radius:2px; background:linear-gradient(90deg, transparent, rgb(255 255 255 / .35) 15% 85%, transparent); z-index:2; }
+.jn-tube .jt-glass::after { content:""; position:absolute; inset:0; border-radius:7px; z-index:1;
+  background:linear-gradient(180deg, #ffe9ec 0%, #fff 40%, #ffd6db 70%, #ffb6b6 100%);
+  box-shadow:0 0 8px 2px #fff, 0 0 26px 6px rgb(255 90 90 / .55), 0 0 80px 22px rgb(166 0 0 / .35), 0 30px 90px 30px rgb(166 0 0 / .18); }
+.jn-tube .jt-cap { position:absolute; top:13px; width:16px; height:18px; border-radius:3px; z-index:3;
+  background:linear-gradient(180deg,#d8d8d8,#8d8d8d 40%,#4b4b4b 80%,#9a9a9a); box-shadow:inset 0 0 0 1px rgb(0 0 0 / .35); }
+.jn-tube .jt-cap.l { left:calc(4% - 8px); } .jn-tube .jt-cap.r { right:calc(4% - 8px); }
+.jn-tube .jt-cap::after { content:""; position:absolute; top:6px; width:5px; height:2px; background:#bdbdbd; box-shadow:0 4px 0 #bdbdbd; }
+.jn-tube .jt-cap.l::after { left:-4px; } .jn-tube .jt-cap.r::after { right:-4px; }
+.jn-js .jn-tube .jt-glass::after { animation:jn-flicker 1.5s steps(1,end) .2s both; }
+.jn-tube.is-hum .jt-glass::after { animation:jn-hum .9s steps(1,end); }
+@media (max-width:600px) { .jn-tube .jt-wire { height:70px; } }
+@media (prefers-reduced-motion:reduce) { .jn-tube .jt-glass::after { animation:none !important; } }
+
+/* ---- Join v4.2: cleaner, more realistic tube. No housing; a slim T5 glass tube on two fine cables.
+   Real fluorescent start-up: the cathodes at each end glow first, the tube tries twice, strikes, then settles
+   with a faint 50Hz shimmer. ---- */
+.jn-tube .jt-housing { display:none !important; }
+html body .jn-tube { height:20px !important; width:min(380px,66vw) !important; }
+.jn-tube .jt-wire { width:1px; background:linear-gradient(#0000, #4a4a4a 40%, #6d6d6d) !important; }
+.jn-tube .jt-wire::after { width:3px; height:4px; left:-1px; bottom:-3px; background:#8a8a8a; }
+.jn-tube .jt-wire.l { left:16%; } .jn-tube .jt-wire.r { right:16%; }
+.jn-tube .jt-glass { top:4px !important; height:9px !important; left:3% !important; right:3% !important; border-radius:5px !important;
+  background:linear-gradient(180deg, rgb(255 255 255 / .22), rgb(255 255 255 / .06) 45%, rgb(255 255 255 / .03) 60%, rgb(255 255 255 / .14)) !important;
+  box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .18) !important; }
+.jn-tube .jt-glass::before { top:1px !important; height:1.5px !important; left:8px !important; right:8px !important; background:linear-gradient(90deg, transparent, rgb(255 255 255 / .5) 20% 80%, transparent) !important; }
+.jn-tube .jt-glass::after { border-radius:5px !important;
+  background:linear-gradient(180deg, #fff 0%, #fff7f4 45%, #ffe6e6 100%) !important;
+  box-shadow:0 0 4px 1px #fff, 0 0 14px 3px rgb(255 236 236 / .75), 0 0 46px 10px rgb(255 150 150 / .28), 0 24px 120px 40px rgb(166 0 0 / .14) !important; }
+.jn-tube .jt-cap { top:3px !important; width:9px !important; height:11px !important; border-radius:2px !important;
+  background:linear-gradient(180deg,#cfcfcf,#8a8a8a 45%,#5a5a5a 85%,#9a9a9a) !important; }
+.jn-tube .jt-cap.l { left:calc(3% - 6px) !important; } .jn-tube .jt-cap.r { right:calc(3% - 6px) !important; }
+.jn-tube .jt-cap::after { top:4px !important; width:3px !important; height:1px !important; box-shadow:0 2px 0 #bdbdbd !important; }
+.jn-tube .jt-cap.l::after { left:-3px !important; } .jn-tube .jt-cap.r::after { right:-3px !important; }
+/* cathode glow at each end */
+.jn-tube .jt-cap::before { content:""; position:absolute; top:1px; width:18px; height:9px; border-radius:5px; background:radial-gradient(closest-side, rgb(255 170 120 / .95), rgb(255 120 90 / .4) 60%, transparent);
+  opacity:0; animation:jn-cathode 1.9s linear .1s both; }
+.jn-tube .jt-cap.l::before { left:7px; } .jn-tube .jt-cap.r::before { right:7px; }
+@keyframes jn-cathode { 0% { opacity:0; } 10% { opacity:.5; } 30% { opacity:1; } 62% { opacity:1; } 66%,100% { opacity:0; } }
+.jn-js .jn-tube .jt-glass::after { animation:jn-strike 1.9s linear .1s both, jn-mains .12s steps(2,end) 2.2s 14 !important; }
+@keyframes jn-strike {
+  0%, 38% { opacity:0; } 39% { opacity:.85; } 41% { opacity:.08; } 47% { opacity:0; }
+  52% { opacity:.95; } 53.5% { opacity:.25; } 55% { opacity:.7; } 57% { opacity:.15; }
+  63% { opacity:1; } 66% { opacity:.9; } 72%, 100% { opacity:1; } }
+@keyframes jn-mains { 0% { opacity:1; } 50% { opacity:.94; } 100% { opacity:1; } }
+.jn-tube.is-hum .jt-glass::after { animation:jn-hum2 .7s linear !important; }
+@keyframes jn-hum2 { 0%,100% { opacity:1; } 12% { opacity:.2; } 16% { opacity:.95; } 22% { opacity:.4; } 30% { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .jn-tube .jt-cap::before { animation:none; } }
