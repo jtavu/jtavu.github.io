@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Execs | FAST at Berkeley</title>
-<meta name="description" content="Coordinate the departments and set the direction for each semester." />
+<meta name="description" content="Meet the FAST executive board, the students who run every department and every show." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Execs | FAST at Berkeley" />
-<meta property="og:description" content="Coordinate the departments and set the direction for each semester." />
+<meta property="og:description" content="Meet the FAST executive board, the students who run every department and every show." />
 <meta property="og:image" content="/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.png" />
@@ -21,12 +21,16 @@
 <link rel="stylesheet" href="/shared/type.css" />
 <script defer src="/shared/nav.js"></script>
 <link rel="stylesheet" href="/shared/phone.css" />
+<link rel="stylesheet" href="/shared/motion.css" />
+<script defer src="/shared/motion.js"></script>
+<link rel="stylesheet" href="/shared/signature.css" />
+<script defer src="/shared/signature.js"></script>
+<link rel="stylesheet" href="/shared/pages/departments__execs.css" />
+<script defer src="/shared/pages/departments__execs.js"></script>
 <link rel="stylesheet" href="/shared/pages/editorial-polish.css" />
-<link rel="stylesheet" href="/assets/editorial.css" />
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/site.js"></script>
 <script>document.documentElement.classList.add("js"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 <script defer src="/shared/chrome.js"></script>
+<script>(function(p){p=location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")||"/";document.documentElement.dataset.fx=p==="/"?"home":/^\/runway/.test(p)?"runway":/^\/archive/.test(p)?"archive":/^\/join/.test(p)?"join":/^\/(departments|sustainability)/.test(p)?"dept":"plain"})()</script>
 <style>/* footer-v2.css */
 /* Footer v2: email field always open, tighter. */
 html .ft { padding-top:clamp(28px,3vw,40px); }
@@ -69,31 +73,331 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 @media (prefers-reduced-motion:reduce) { html .ft .ft-news > * { opacity:1 !important; transform:none !important; animation:none !important; } }
 
 /* ---- Site flair (Dec 11): pixel flowers flicker like a sign with a loose wire, flash red now and then, and glitch
-   a pixel sideways on hover. A small trail of FAST-coloured pixels follows the cursor on desktop. ---- */
+   a pixel sideways on hover. No colour shift on photos (the old sepia flash read as yellow). ---- */
 .px-flick { animation:px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
 .px-flick.px-dark { animation-name:px-flick-d; }
 @keyframes px-flick { 0%,84% { filter:none; } 85% { filter:contrast(.35) brightness(1.25); } 86% { filter:none; } 87% { filter:contrast(.5) brightness(1.15); }
-  88% { filter:sepia(1) saturate(7) hue-rotate(-45deg) brightness(.9); } 90% { filter:none; } 95% { filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(1.05); } 96%,100% { filter:none; } }
+  88% { filter:opacity(.45); } 90% { filter:none; } 95% { filter:opacity(.7) contrast(1.1); } 96%,100% { filter:none; } }
 @keyframes px-flick-d { 0%,84% { filter:none; } 85% { filter:brightness(.35); } 86% { filter:none; } 87% { filter:brightness(.5); }
   88% { filter:brightness(1.6) drop-shadow(0 0 8px rgb(255 60 60 / .7)); } 90% { filter:none; } 95% { filter:brightness(1.4) drop-shadow(0 0 6px rgb(255 182 182 / .7)); } 96%,100% { filter:none; } }
 .px-flick:hover { animation:px-glitch .36s steps(1,end) 2, px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
 @keyframes px-glitch { 0% { translate:3px 0; } 25% { translate:-2px 1px; } 50% { translate:0 -2px; } 75% { translate:2px 2px; } 100% { translate:0 0; } }
-.px-trail { position:fixed; z-index:9990; width:8px; height:8px; margin:-4px 0 0 -4px; pointer-events:none; animation:px-trail .65s steps(4,end) forwards; }
-@keyframes px-trail { 0% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(.4) translateY(10px); } }
-@media (prefers-reduced-motion:reduce) { .px-flick, .px-flick:hover { animation:none !important; } .px-trail { display:none; } }
+@media (prefers-reduced-motion:reduce) { .px-flick, .px-flick:hover { animation:none !important; } }
+
+/* The old red dot that followed the mouse on Home and Beauty is retired; the FAST logo cursor replaces it. */
+.cursor { display:none !important; }
+
+/* FAST logo cursor (Dec 11): tiny black logo, red over links. Mouse/trackpad only; touch screens keep the default. */
+@media (hover:hover) and (pointer:fine) {
+  html, body { cursor:url(/img/fast-cursor.png) 3 3, auto; cursor:-webkit-image-set(url(/img/fast-cursor.png) 1x, url(/img/fast-cursor@2x.png) 2x) 3 3, auto; cursor:image-set(url(/img/fast-cursor.png) 1x, url(/img/fast-cursor@2x.png) 2x) 3 3, auto; }
+  a, button, [role="button"], label, summary, select, [onclick] { cursor:url(/img/fast-cursor-link.png) 3 3, pointer !important; cursor:-webkit-image-set(url(/img/fast-cursor-link.png) 1x, url(/img/fast-cursor-link@2x.png) 2x) 3 3, pointer !important; cursor:image-set(url(/img/fast-cursor-link.png) 1x, url(/img/fast-cursor-link@2x.png) 2x) 3 3, pointer !important; }
+  input[type="text"], input[type="email"], input:not([type]), textarea { cursor:text !important; }
+}
+
+/* footer bottom row: four links (Partner with us added Dec 11) wrap cleanly on phones */
+@media (max-width:700px) { html .ft-bottom { flex-wrap:wrap; justify-content:flex-start; align-items:baseline; gap:14px 22px; } html .ft-bottom span { flex-basis:100%; } }
 </style>
 </head>
-<body class="sub page-light interim">
+<body class="sub page-dark">
 <header class="site-header">
   <div class="header-inner">
     <a class="logo-link" href="/" aria-label="FAST home"><img class="logo-image logo-white" src="/fast-logo.svg" alt="" /><img class="logo-image logo-ink" src="/fast-logo.svg" alt="" /></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">Menu <span class="menu-plus" aria-hidden="true">+</span></button>
-    <nav class="site-nav" id="siteNav" aria-label="Main"><div class="nav-dept"><a class="nav-dept-link" href="/#departments">Departments</a><button class="nav-dept-toggle" type="button" aria-expanded="false" aria-controls="navDeptMenu" aria-label="Show departments"><span aria-hidden="true">+</span></button><div class="nav-dept-menu" id="navDeptMenu"><ul><li><a href="/departments/design"><span class="num">01</span>Design</a></li><li><a href="/departments/styling"><span class="num">02</span>Styling</a></li><li><a href="/departments/beauty"><span class="num">03</span>Beauty</a></li><li><a href="/departments/modeling"><span class="num">04</span>Modeling</a></li><li><a href="/departments/photo"><span class="num">05</span>Photo</a></li><li><a href="/departments/video"><span class="num">06</span>Video</a></li><li><a href="/departments/graphic-design"><span class="num">07</span>Graphic Design</a></li><li><a href="/departments/show-production"><span class="num">08</span>Show Production</a></li><li><a href="/departments/marketing"><span class="num">09</span>Marketing</a></li><li><a href="/departments/finance"><span class="num">10</span>Finance</a></li><li><a href="/departments/professional-development"><span class="num">11</span>Professional Development</a></li><li><a href="/sustainability"><span class="num">12</span>Sustainability</a></li></ul></div></div><a href="/runway">Runway</a><a href="/archive">Archive</a><a href="/join">Join Us</a></nav>
+    <nav class="site-nav" id="siteNav" aria-label="Main"><div class="nav-dept"><a class="nav-dept-link" href="/#departments">Departments</a><button class="nav-dept-toggle" type="button" aria-expanded="false" aria-controls="navDeptMenu" aria-label="Show departments"><span aria-hidden="true">+</span></button><div class="nav-dept-menu" id="navDeptMenu"><ul><li><a href="/departments/design"><span class="num">01</span>Design</a></li><li><a href="/departments/styling"><span class="num">02</span>Styling</a></li><li><a href="/departments/beauty"><span class="num">03</span>Beauty</a></li><li><a href="/departments/modeling"><span class="num">04</span>Modeling</a></li><li><a href="/departments/photo"><span class="num">05</span>Photo</a></li><li><a href="/departments/video"><span class="num">06</span>Video</a></li><li><a href="/departments/graphic-design"><span class="num">07</span>Graphic Design</a></li><li><a href="/departments/show-production"><span class="num">08</span>Show Production</a></li><li><a href="/departments/marketing"><span class="num">09</span>Marketing</a></li><li><a href="/departments/finance"><span class="num">10</span>Finance</a></li><li><a href="/departments/professional-development"><span class="num">11</span>Professional Development</a></li><li><a href="/sustainability"><span class="num">12</span>Sustainability</a></li></ul></div></div><a href="/runway">Runway</a><a href="/archive">Archive</a><a href="/departments/execs" aria-current="page">Execs</a><a href="/join">Join Us</a></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main">
-<div class="editorial-main"><p class="editorial-back"><a href="/#departments">← All departments</a></p><div class="editorial-split"><section class="editorial-intro"><p class="editorial-label">Departments</p><h1>Execs</h1><p>Coordinate the departments and set the direction for each semester.</p><a href="/join?department=Execs#application" class="editorial-button" data-form="join" data-department="Execs">Join this department</a></section><figure class="fast-dept-picture"><img src="/img/rw-diesel.jpg" alt="" /></figure></div></div><section class="fast-related fast-related-masthead"><h2>What FAST works on</h2><div><a href="/departments/professional-development#fast-events">Recent Events<span aria-hidden="true">↗</span></a><a href="/archive/runways">Past Runways<span aria-hidden="true">↗</span></a><a href="/archive/photoshoots">Past Photoshoots<span aria-hidden="true">↗</span></a></div></section><nav class="fast-department-nav" aria-label="Browse departments"><a class="fast-department-nav-previous" href="/departments/finance"><span class="fast-department-nav-label">Previous</span><strong>Finance</strong><span class="fast-department-nav-arrow" aria-hidden="true">←</span></a><a class="fast-department-nav-next" href="/departments/professional-development"><span class="fast-department-nav-label">Next</span><strong>Professional Development</strong><span class="fast-department-nav-arrow" aria-hidden="true">→</span></a></nav>
+<!-- HOW TO UPDATE: the board is grouped by team (.ex-group). Each exec is one <li class="ex-card">, numbered 01 to 32.
+     Photo: upload a portrait JPG (4:5, about 800 x 1000) to /img/execs/ named 01.jpg ... 32.jpg, matching the card number.
+     Photos show in black and white and turn to colour on hover, so any colour photo works.
+     Text: change "Name" and "Position" on the card. To move someone to another team, move their <li> and fix the "N people" count.
+     A card with no photo shows its number in big type on a dark tile until the photo is added.
+     Optional: to show a group photo through the letters of EXECS, upload /img/execs/group.jpg and change --knock:none
+     on the EXECS line to --knock:url(/img/execs/group.jpg). -->
+<section class="ex-hero" aria-labelledby="ex-title">
+  <p class="ex-eyebrow" data-mo="rise" data-mo-now>Departments</p>
+  <div class="ex-top">
+  <h1 class="ex-title" id="ex-title" aria-label="Meet the Execs">
+    <span class="ex-line ex-l1" style="--dir:-1" aria-hidden="true"><span class="ex-fit">Meet <span class="ex-red">the</span></span></span>
+    <span class="ex-line ex-l2" style="--dir:1" aria-hidden="true"><span class="ex-fit ex-knock" style="--knock:none">Execs</span></span>
+  </h1>
+  <nav class="ex-index" aria-label="Teams on this page" data-mo="rise" data-mo-now style="--d:700ms"><p class="ex-index-k">In this issue</p><ol><li><a href="#team-01"><span>01</span>Presidents</a></li><li><a href="#team-02"><span>02</span>Design</a></li><li><a href="#team-03"><span>03</span>Styling</a></li><li><a href="#team-04"><span>04</span>Beauty</a></li><li><a href="#team-05"><span>05</span>Modeling</a></li><li><a href="#team-06"><span>06</span>Photography</a></li><li><a href="#team-07"><span>07</span>Videography</a></li><li><a href="#team-08"><span>08</span>Graphic Design</a></li><li><a href="#team-09"><span>09</span>Show Production</a></li><li><a href="#team-10"><span>10</span>Marketing</a></li><li><a href="#team-11"><span>11</span>Finance</a></li><li><a href="#team-12"><span>12</span>Professional Development</a></li></ol><p class="ex-index-k ex-index-end">FW26 &middot; Berkeley</p></nav>
+  </div>
+  <div class="ex-foot">
+    <p class="ex-stat" data-mo="rise" data-mo-now style="--d:1050ms"><span class="ex-stat-n">32</span><span class="ex-stat-k"><span>People</span><span>One board</span><span>Every show</span></span></p>
+  </div>
+</section>
+
+<section class="ex-board" aria-labelledby="ex-board-title">
+  <div class="ex-board-head">
+    <h2 class="ex-board-title" id="ex-board-title">Masthead</h2>
+    <p class="ex-board-count">FW26 &middot; 32 people &middot; 12 teams</p>
+  </div>
+  <div class="ex-group" id="team-01">
+    <h3 class="ex-group-head"><span class="ex-group-no">01</span><span class="ex-group-name">Presidents</span><span class="ex-group-count">2 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Presidents</span><div class="ex-side-in"><span class="ex-side-no">01</span><span class="ex-side-name">Presidents</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="01"><img src="/img/execs/01.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /><span class="ex-tag">President</span></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">01/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="02"><img src="/img/execs/02.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /><span class="ex-tag">President</span></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">02/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/contact"><span class="ex-more-k">01 &middot; Presidents</span><span class="ex-more-t">Want to talk to the board?</span><span class="ex-more-go">Get in touch <span aria-hidden="true">&rarr;</span></span></a></li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-02">
+    <h3 class="ex-group-head"><span class="ex-group-no">02</span><span class="ex-group-name"><a href="/departments/design">Design</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Design</span><div class="ex-side-in"><span class="ex-side-no">02</span><span class="ex-side-name">Design</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="03"><img src="/img/execs/03.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">03/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="04"><img src="/img/execs/04.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">04/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="05"><img src="/img/execs/05.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">05/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-03">
+    <h3 class="ex-group-head"><span class="ex-group-no">03</span><span class="ex-group-name"><a href="/departments/styling">Styling</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Styling</span><div class="ex-side-in"><span class="ex-side-no">03</span><span class="ex-side-name">Styling</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="06"><img src="/img/execs/06.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">06/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="07"><img src="/img/execs/07.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">07/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="08"><img src="/img/execs/08.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">08/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-04">
+    <h3 class="ex-group-head"><span class="ex-group-no">04</span><span class="ex-group-name"><a href="/departments/beauty">Beauty</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Beauty</span><div class="ex-side-in"><span class="ex-side-no">04</span><span class="ex-side-name">Beauty</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="09"><img src="/img/execs/09.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">09/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="10"><img src="/img/execs/10.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">10/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="11"><img src="/img/execs/11.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">11/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-05">
+    <h3 class="ex-group-head"><span class="ex-group-no">05</span><span class="ex-group-name"><a href="/departments/modeling">Modeling</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Modeling</span><div class="ex-side-in"><span class="ex-side-no">05</span><span class="ex-side-name">Modeling</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="12"><img src="/img/execs/12.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">12/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="13"><img src="/img/execs/13.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">13/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="14"><img src="/img/execs/14.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">14/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-06">
+    <h3 class="ex-group-head"><span class="ex-group-no">06</span><span class="ex-group-name"><a href="/departments/photo">Photography</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Photography</span><div class="ex-side-in"><span class="ex-side-no">06</span><span class="ex-side-name">Photography</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="15"><img src="/img/execs/15.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">15/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="16"><img src="/img/execs/16.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">16/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="17"><img src="/img/execs/17.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">17/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-07">
+    <h3 class="ex-group-head"><span class="ex-group-no">07</span><span class="ex-group-name"><a href="/departments/video">Videography</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Videography</span><div class="ex-side-in"><span class="ex-side-no">07</span><span class="ex-side-name">Videography</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="18"><img src="/img/execs/18.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">18/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="19"><img src="/img/execs/19.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">19/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="20"><img src="/img/execs/20.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">20/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-08">
+    <h3 class="ex-group-head"><span class="ex-group-no">08</span><span class="ex-group-name"><a href="/departments/graphic-design">Graphic Design</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Graphic Design</span><div class="ex-side-in"><span class="ex-side-no">08</span><span class="ex-side-name">Graphic Design</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="21"><img src="/img/execs/21.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">21/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="22"><img src="/img/execs/22.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">22/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="23"><img src="/img/execs/23.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">23/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-09">
+    <h3 class="ex-group-head"><span class="ex-group-no">09</span><span class="ex-group-name"><a href="/departments/show-production">Show Production</a></span><span class="ex-group-count">3 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Show Production</span><div class="ex-side-in"><span class="ex-side-no">09</span><span class="ex-side-name">Show Production</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="24"><img src="/img/execs/24.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">24/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="25"><img src="/img/execs/25.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">25/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:2">
+        <figure class="ex-photo" data-n="26"><img src="/img/execs/26.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">26/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-10">
+    <h3 class="ex-group-head"><span class="ex-group-no">10</span><span class="ex-group-name"><a href="/departments/marketing">Marketing</a></span><span class="ex-group-count">2 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Marketing</span><div class="ex-side-in"><span class="ex-side-no">10</span><span class="ex-side-name">Marketing</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="27"><img src="/img/execs/27.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">27/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="28"><img src="/img/execs/28.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">28/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/marketing"><span class="ex-more-k">10 &middot; Marketing</span><span class="ex-more-t">See what Marketing makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-11">
+    <h3 class="ex-group-head"><span class="ex-group-no">11</span><span class="ex-group-name"><a href="/departments/finance">Finance</a></span><span class="ex-group-count">2 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Finance</span><div class="ex-side-in"><span class="ex-side-no">11</span><span class="ex-side-name">Finance</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="29"><img src="/img/execs/29.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">29/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="30"><img src="/img/execs/30.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">30/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/finance"><span class="ex-more-k">11 &middot; Finance</span><span class="ex-more-t">See what Finance makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
+    </ul>
+    </div>
+  </div>
+  <div class="ex-group" id="team-12">
+    <h3 class="ex-group-head"><span class="ex-group-no">12</span><span class="ex-group-name"><a href="/departments/professional-development">Professional Development</a></span><span class="ex-group-count">2 people</span></h3>
+    <div class="ex-group-body">
+    <div class="ex-side" aria-hidden="true"><span class="ex-side-run">Professional Development</span><div class="ex-side-in"><span class="ex-side-no">12</span><span class="ex-side-name">Professional Development</span></div></div>
+    <ul class="ex-grid">
+      <li class="ex-card" style="--i:0">
+        <figure class="ex-photo" data-n="31"><img src="/img/execs/31.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">31/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card" style="--i:1">
+        <figure class="ex-photo" data-n="32"><img src="/img/execs/32.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">32/32</span></p>
+        <p class="ex-name">Name</p>
+      </li>
+      <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/professional-development"><span class="ex-more-k">12 &middot; Professional Development</span><span class="ex-more-t">See what Professional Development makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dept-join"><p class="eyebrow">Join FAST</p><a class="arrow-link" href="/join#application">Apply to FAST <span aria-hidden="true">&rarr;</span></a></section>
+<nav class="fast-department-nav" aria-label="Browse departments"><a class="fast-department-nav-previous" href="/departments/finance"><span class="fast-department-nav-label">Previous</span><strong>Finance</strong><span class="fast-department-nav-arrow" aria-hidden="true">←</span></a><a class="fast-department-nav-next" href="/departments/professional-development"><span class="fast-department-nav-label">Next</span><strong>Professional Development</strong><span class="fast-department-nav-arrow" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="ft" id="contact" aria-label="Footer">
       <div class="ft-inner">
@@ -137,6 +441,8 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 
         <div class="ft-bottom" data-ft-fade style="--d:450">
           <a href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener">@ fastcal</a>
+          <a class="ft-partner" href="/work-with-fast">Partner with us</a>
+          <a class="ft-execs" href="/departments/execs">Meet the Execs</a>
           <span>&copy; 2026</span>
         </div>
       </div>
@@ -154,7 +460,7 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
   new MutationObserver(() => { if (box.dataset.state === "idle") fix(); }).observe(box, { attributes: true, attributeFilter: ["data-state"] });
 })();
 
-/* Site flair: flicker the pixel flowers, and a small pixel trail behind the cursor. */
+/* Site flair: flicker the pixel flowers, (cursor trail removed Dec 11 at John's request). */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sel = 'img[src*="rose"], img[src*="flower"], .rose canvas, canvas.rose, .rose-wrap img, .rose-wrap canvas, .rose-light';
@@ -167,21 +473,6 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     el.style.setProperty("--pf", (6 + (i % 4) * 1.3).toFixed(1) + "s");
   });
   tag(); setTimeout(tag, 1500);
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const C = ["#a60000", "#ffb6b6", "#d9d9d9", "#a60000"];
-  let last = 0, n = 0;
-  addEventListener("pointermove", (e) => {
-    const now = performance.now();
-    if (now - last < 45) return;
-    last = now;
-    const p = document.createElement("i");
-    p.className = "px-trail"; p.setAttribute("aria-hidden", "true");
-    p.style.left = (Math.round(e.clientX / 8) * 8 + ((n % 3) - 1) * 8) + "px";
-    p.style.top = (Math.round(e.clientY / 8) * 8 + 8) + "px";
-    p.style.background = C[n++ % C.length];
-    document.body.append(p);
-    setTimeout(() => p.remove(), 700);
-  }, { passive: true });
 })();
 });</script>
 </body>

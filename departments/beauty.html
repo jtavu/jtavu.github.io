@@ -203,6 +203,7 @@
 <link rel="stylesheet" href="/shared/pages/beauty.extra.css" />
 <script defer src="/shared/footer.js"></script>
 <script defer src="/shared/pages/beauty.extra.js"></script>
+<script>(function(p){p=location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")||"/";document.documentElement.dataset.fx=p==="/"?"home":/^\/runway/.test(p)?"runway":/^\/archive/.test(p)?"archive":/^\/join/.test(p)?"join":/^\/(departments|sustainability)/.test(p)?"dept":"plain"})()</script>
 <style>/* footer-v2.css */
 /* Footer v2: email field always open, tighter. */
 html .ft { padding-top:clamp(28px,3vw,40px); }
@@ -245,18 +246,29 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 @media (prefers-reduced-motion:reduce) { html .ft .ft-news > * { opacity:1 !important; transform:none !important; animation:none !important; } }
 
 /* ---- Site flair (Dec 11): pixel flowers flicker like a sign with a loose wire, flash red now and then, and glitch
-   a pixel sideways on hover. A small trail of FAST-coloured pixels follows the cursor on desktop. ---- */
+   a pixel sideways on hover. No colour shift on photos (the old sepia flash read as yellow). ---- */
 .px-flick { animation:px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
 .px-flick.px-dark { animation-name:px-flick-d; }
 @keyframes px-flick { 0%,84% { filter:none; } 85% { filter:contrast(.35) brightness(1.25); } 86% { filter:none; } 87% { filter:contrast(.5) brightness(1.15); }
-  88% { filter:sepia(1) saturate(7) hue-rotate(-45deg) brightness(.9); } 90% { filter:none; } 95% { filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(1.05); } 96%,100% { filter:none; } }
+  88% { filter:opacity(.45); } 90% { filter:none; } 95% { filter:opacity(.7) contrast(1.1); } 96%,100% { filter:none; } }
 @keyframes px-flick-d { 0%,84% { filter:none; } 85% { filter:brightness(.35); } 86% { filter:none; } 87% { filter:brightness(.5); }
   88% { filter:brightness(1.6) drop-shadow(0 0 8px rgb(255 60 60 / .7)); } 90% { filter:none; } 95% { filter:brightness(1.4) drop-shadow(0 0 6px rgb(255 182 182 / .7)); } 96%,100% { filter:none; } }
 .px-flick:hover { animation:px-glitch .36s steps(1,end) 2, px-flick var(--pf,7s) steps(1,end) var(--pd,0s) infinite; }
 @keyframes px-glitch { 0% { translate:3px 0; } 25% { translate:-2px 1px; } 50% { translate:0 -2px; } 75% { translate:2px 2px; } 100% { translate:0 0; } }
-.px-trail { position:fixed; z-index:9990; width:8px; height:8px; margin:-4px 0 0 -4px; pointer-events:none; animation:px-trail .65s steps(4,end) forwards; }
-@keyframes px-trail { 0% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(.4) translateY(10px); } }
-@media (prefers-reduced-motion:reduce) { .px-flick, .px-flick:hover { animation:none !important; } .px-trail { display:none; } }
+@media (prefers-reduced-motion:reduce) { .px-flick, .px-flick:hover { animation:none !important; } }
+
+/* The old red dot that followed the mouse on Home and Beauty is retired; the FAST logo cursor replaces it. */
+.cursor { display:none !important; }
+
+/* FAST logo cursor (Dec 11): tiny black logo, red over links. Mouse/trackpad only; touch screens keep the default. */
+@media (hover:hover) and (pointer:fine) {
+  html, body { cursor:url(/img/fast-cursor.png) 3 3, auto; cursor:-webkit-image-set(url(/img/fast-cursor.png) 1x, url(/img/fast-cursor@2x.png) 2x) 3 3, auto; cursor:image-set(url(/img/fast-cursor.png) 1x, url(/img/fast-cursor@2x.png) 2x) 3 3, auto; }
+  a, button, [role="button"], label, summary, select, [onclick] { cursor:url(/img/fast-cursor-link.png) 3 3, pointer !important; cursor:-webkit-image-set(url(/img/fast-cursor-link.png) 1x, url(/img/fast-cursor-link@2x.png) 2x) 3 3, pointer !important; cursor:image-set(url(/img/fast-cursor-link.png) 1x, url(/img/fast-cursor-link@2x.png) 2x) 3 3, pointer !important; }
+  input[type="text"], input[type="email"], input:not([type]), textarea { cursor:text !important; }
+}
+
+/* footer bottom row: four links (Partner with us added Dec 11) wrap cleanly on phones */
+@media (max-width:700px) { html .ft-bottom { flex-wrap:wrap; justify-content:flex-start; align-items:baseline; gap:14px 22px; } html .ft-bottom span { flex-basis:100%; } }
 </style>
 </head>
   <body>
@@ -306,7 +318,8 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
       </section>
 
       <!-- 03 Lookbook -->
-      <section class="lookbook" aria-labelledby="lb-title">
+      <section class="bt-lipstudy" aria-label="Lip study"><figure><img src="/img/bt-lips.jpg" alt="Close-up of a model with glossy purple lips under violet light" loading="lazy" decoding="async" /><figcaption><span>Lip study</span><span>Violet gloss</span></figcaption></figure></section>
+<section class="lookbook" aria-labelledby="lb-title">
         <div class="lb-inner">
           <div class="rose" aria-hidden="true"><canvas></canvas></div>
           <h2 class="lb-title" id="lb-title" data-chars data-in aria-label="Lookbook">Lookbook</h2>
@@ -377,6 +390,8 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 
         <div class="ft-bottom" data-ft-fade style="--d:450">
           <a href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener">@ fastcal</a>
+          <a class="ft-partner" href="/work-with-fast">Partner with us</a>
+          <a class="ft-execs" href="/departments/execs">Meet the Execs</a>
           <span>&copy; 2026</span>
         </div>
       </div>
@@ -569,7 +584,7 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
   new MutationObserver(() => { if (box.dataset.state === "idle") fix(); }).observe(box, { attributes: true, attributeFilter: ["data-state"] });
 })();
 
-/* Site flair: flicker the pixel flowers, and a small pixel trail behind the cursor. */
+/* Site flair: flicker the pixel flowers, (cursor trail removed Dec 11 at John's request). */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sel = 'img[src*="rose"], img[src*="flower"], .rose canvas, canvas.rose, .rose-wrap img, .rose-wrap canvas, .rose-light';
@@ -582,21 +597,6 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     el.style.setProperty("--pf", (6 + (i % 4) * 1.3).toFixed(1) + "s");
   });
   tag(); setTimeout(tag, 1500);
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const C = ["#a60000", "#ffb6b6", "#d9d9d9", "#a60000"];
-  let last = 0, n = 0;
-  addEventListener("pointermove", (e) => {
-    const now = performance.now();
-    if (now - last < 45) return;
-    last = now;
-    const p = document.createElement("i");
-    p.className = "px-trail"; p.setAttribute("aria-hidden", "true");
-    p.style.left = (Math.round(e.clientX / 8) * 8 + ((n % 3) - 1) * 8) + "px";
-    p.style.top = (Math.round(e.clientY / 8) * 8 + 8) + "px";
-    p.style.background = C[n++ % C.length];
-    document.body.append(p);
-    setTimeout(() => p.remove(), 700);
-  }, { passive: true });
 })();
 });</script>
 </body>
