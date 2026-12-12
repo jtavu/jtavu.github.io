@@ -50,3 +50,9 @@ shared/pages/departments__photo.css: off-brand colour #d8261b
 shared/pages/departments__photo.css: off-brand colour #e4a63b
 shared/pages/departments__photo.css: off-brand colour #e3261c
 shared/pages/departments__styling.css: off-brand colour #b02020
+shared/pages/sustainability.extra.css: off-brand colour #d2a96f
+shared/pages/sustainability.extra.css: off-brand colour #b48650
+shared/pages/sustainability.extra.css: off-brand colour #b88a52
+shared/pages/sustainability.extra.css: off-brand colour #ecd0a2
+shared/pages/sustainability.extra.css: off-brand colour #d8b179
+shared/pages/sustainability.extra.css: off-brand colour #e3c08d
