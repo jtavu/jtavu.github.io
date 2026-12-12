@@ -7,8 +7,7 @@ New here? Read `START-HERE.md` first. AI helpers read `AGENTS.md`.
 ## Live site
 
 - Vercel (main): https://fast-berkeley.vercel.app (project "fast-berkeley" in John Vu's projects, auto-deploys on every push to `main`)
-- GitHub Pages (backup): https://jtavu.github.io
-- Repo: https://github.com/jtavu/jtavu.github.io
+- Repo: https://github.com/jtavu/fast-berkeley
 
 To add a custom domain, open the Vercel project → Settings → Domains.
 

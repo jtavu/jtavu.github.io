@@ -11,7 +11,7 @@ Hi! This is the website for FAST (Fashion and Student Trends) at UC Berkeley. Yo
 
 ## Where the site lives
 
-- **GitHub** is the real site. Every page, photo and video is a file in this repo (jtavu/jtavu.github.io). Change a file here and the site changes.
+- **GitHub** is the real site. Every page, photo and video is a file in this repo (jtavu/fast-berkeley). Change a file here and the site changes.
 - **Vercel** is what visitors see: https://fast-berkeley.vercel.app. It copies GitHub on its own, about a minute after each change.
 - **Figma** is the map and a design copy. The FAST masterfile has a page called "Website handoff" with copies of the site's pages. Editing Figma does not change the site by itself.
 

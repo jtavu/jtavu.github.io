@@ -8,7 +8,7 @@ You don't need to know how to code. Pick the way that fits you:
 ## 1. Easiest: ask Claude in your browser (no install)
 
 1. Go to **https://claude.ai/code** and sign in.
-2. Connect GitHub when it asks, and pick this repo (`jtavu/jtavu.github.io`).
+2. Connect GitHub when it asks, and pick this repo (`jtavu/fast-berkeley`).
 3. Type what you want in plain words. Claude already knows the site and its rules. For example:
    - "Change the Join page headline to *Apply for Spring 2027*."
    - "Add these exec photos and names." (attach the photos)
