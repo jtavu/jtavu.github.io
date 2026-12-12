@@ -1,0 +1,52 @@
+# Accepted warnings (one per line). Delete a line once it is fixed.
+/departments/execs: 32 exec photos not uploaded yet (placeholders show)
+photo img/ar-run-2.jpg is used on 2 pages: /archive, /archive/runways
+photo img/ar-run-3.jpg is used on 2 pages: /archive, /archive/runways
+photo img/ar-shoot-2.jpg is used on 2 pages: /archive, /archive/photoshoots
+photo img/ar-run-1.jpg is used on 3 pages: /archive, /archive/photoshoots, /archive/runways
+photo img/ar-shoot-7.jpg is used on 2 pages: /archive, /archive/photoshoots
+photo img/ar-shoot-rose.jpg is used on 2 pages: /archive, /archive/photoshoots
+photo img/ar-shoot-1.jpg is used on 3 pages: /archive, /archive/photoshoots, /archive/runways
+photo sustain-cage.jpg is used on 2 pages: /, /sustainability
+img/su-stack.png is 1056 KB (aim under 600 KB)
+img/mk-big.png is 2652 KB (aim under 600 KB)
+img/bt-lips.jpg is the same photo as img/ds-2.jpg
+img/ph-extra-2.jpg is the same photo as img/ar-extra-DSC09768.jpg
+img/ph-extra-t-e2.jpg is the same photo as img/ph-extra-t-2.jpg
+img/ph-extra-3.jpg is the same photo as img/ar-extra-DSC09814.jpg
+img/gd-collage.png is 1138 KB (aim under 600 KB)
+img/mk-hello1.png is 1510 KB (aim under 600 KB)
+img/mk-hello2.png is 1389 KB (aim under 600 KB)
+shared/home-fx.css: off-brand colour #e63c3c
+shared/home-fx.css: off-brand colour #e3261c
+shared/nav.css: off-brand colour #e3261c
+shared/pages.css: off-brand colour #e63c3c
+shared/signature.css: off-brand colour #c00
+shared/signature.css: off-brand colour #ff2d55
+shared/signature.css: off-brand colour #e63c3c
+shared/signature.css: off-brand colour #e10600
+shared/signature.css: off-brand colour #ff2d2d
+shared/chrome.css: off-brand colour #e3261c
+shared/footer.css: off-brand colour #e3261c
+shared/pages/editorial-polish.css: off-brand colour #b32b23
+shared/pages/editorial-polish.css: off-brand colour #e3261c
+shared/pages/editorial-polish.css: off-brand colour #aa2a23
+shared/pages/editorial-polish.css: off-brand colour #f3a69b
+shared/pages/join.extra.css: off-brand colour #ff2a2a
+shared/pages/join.extra.css: off-brand colour #ff4d4d
+shared/pages/join.extra.css: off-brand colour #ff7b7b
+shared/pages/join.extra.css: off-brand colour #ff5a5a
+shared/pages/departments__design.css: off-brand colour #e9d77a
+shared/pages/sustainability.extra.css: off-brand colour #c00
+shared/pages/sustainability.extra.css: off-brand colour #8a6a3c
+shared/pages/sustainability.extra.css: off-brand colour #d9b57c
+shared/pages/sustainability.extra.css: off-brand colour #c9a36a
+shared/pages/departments__video.css: off-brand colour #ff2a1f
+shared/pages/departments__show-production.css: off-brand colour #e3261c
+shared/pages/departments__show-production.css: off-brand colour #e9b8ff
+shared/pages/departments__show-production.css: off-brand colour #a9c6ff
+shared/pages/departments__show-production.css: off-brand colour #ffb36b
+shared/pages/departments__photo.css: off-brand colour #d8261b
+shared/pages/departments__photo.css: off-brand colour #e4a63b
+shared/pages/departments__photo.css: off-brand colour #e3261c
+shared/pages/departments__styling.css: off-brand colour #b02020
