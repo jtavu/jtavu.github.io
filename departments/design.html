@@ -97,6 +97,9 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 
 /* footer bottom row: four links (Partner with us added Dec 11) wrap cleanly on phones */
 @media (max-width:700px) { html .ft-bottom { flex-wrap:wrap; justify-content:flex-start; align-items:baseline; gap:14px 22px; } html .ft-bottom span { flex-basis:100%; } }
+
+/* Phones: newsletter consent line a touch bigger and lighter so it reads on black. */
+@media (max-width:600px){ html .ft .ft-news-note { font-size:12px; line-height:1.45; color:#bdbdbd; } }
 </style>
 </head>
 <body class="sub page-light">
@@ -128,7 +131,7 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
       <img class="ds-photo" src="/img/ds-3.jpg" alt="Model on the runway under a Cal street sign, wearing a cropped cream top, sheer lilac puff sleeves and wide cream trousers" loading="lazy" decoding="async" />
     </div>
     <p style="--x:52;--y:101;--w:200;--rot:-3deg" class="abs ds-num" data-mo="pop">01</p>
-    <p class="abs ds-cap" style="--x:19;--y:1092;--w:300">Garment development / Look 01</p>
+    <p class="abs ds-cap" style="--x:19;--y:1092;--w:300">Garment development · Look 01</p>
   </div>
   <div class="abs copy ds-copy" style="--x:843;--y:146;--w:504">
     <h2 class="display ds-h2" data-mo="rise">From sketch<br />to silhouette.</h2>

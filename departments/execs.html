@@ -96,6 +96,9 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
 
 /* footer bottom row: four links (Partner with us added Dec 11) wrap cleanly on phones */
 @media (max-width:700px) { html .ft-bottom { flex-wrap:wrap; justify-content:flex-start; align-items:baseline; gap:14px 22px; } html .ft-bottom span { flex-basis:100%; } }
+
+/* Phones: newsletter consent line a touch bigger and lighter so it reads on black. */
+@media (max-width:600px){ html .ft .ft-news-note { font-size:12px; line-height:1.45; color:#bdbdbd; } }
 </style>
 </head>
 <body class="sub page-dark">
@@ -141,12 +144,12 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="01"><img src="/img/execs/01.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /><span class="ex-tag">President</span></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">01/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">01 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="02"><img src="/img/execs/02.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /><span class="ex-tag">President</span></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">02/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">02 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/contact"><span class="ex-more-k">01 &middot; Presidents</span><span class="ex-more-t">Want to talk to the board?</span><span class="ex-more-go">Get in touch <span aria-hidden="true">&rarr;</span></span></a></li>
@@ -160,17 +163,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="03"><img src="/img/execs/03.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">03/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">03 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="04"><img src="/img/execs/04.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">04/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">04 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="05"><img src="/img/execs/05.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">05/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">05 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -183,17 +186,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="06"><img src="/img/execs/06.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">06/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">06 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="07"><img src="/img/execs/07.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">07/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">07 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="08"><img src="/img/execs/08.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">08/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">08 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -206,17 +209,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="09"><img src="/img/execs/09.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">09/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">09 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="10"><img src="/img/execs/10.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">10/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">10 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="11"><img src="/img/execs/11.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">11/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">11 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -229,17 +232,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="12"><img src="/img/execs/12.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">12/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">12 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="13"><img src="/img/execs/13.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">13/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">13 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="14"><img src="/img/execs/14.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">14/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">14 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -252,17 +255,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="15"><img src="/img/execs/15.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">15/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">15 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="16"><img src="/img/execs/16.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">16/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">16 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="17"><img src="/img/execs/17.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">17/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">17 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -275,17 +278,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="18"><img src="/img/execs/18.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">18/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">18 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="19"><img src="/img/execs/19.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">19/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">19 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="20"><img src="/img/execs/20.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">20/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">20 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -298,17 +301,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="21"><img src="/img/execs/21.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">21/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">21 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="22"><img src="/img/execs/22.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">22/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">22 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="23"><img src="/img/execs/23.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">23/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">23 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -321,17 +324,17 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="24"><img src="/img/execs/24.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">24/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">24 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="25"><img src="/img/execs/25.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">25/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">25 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:2">
         <figure class="ex-photo" data-n="26"><img src="/img/execs/26.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">26/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">26 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
     </ul>
@@ -344,12 +347,12 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="27"><img src="/img/execs/27.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">27/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">27 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="28"><img src="/img/execs/28.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">28/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">28 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/marketing"><span class="ex-more-k">10 &middot; Marketing</span><span class="ex-more-t">See what Marketing makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
@@ -363,12 +366,12 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="29"><img src="/img/execs/29.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">29/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">29 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="30"><img src="/img/execs/30.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">30/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">30 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/finance"><span class="ex-more-k">11 &middot; Finance</span><span class="ex-more-t">See what Finance makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
@@ -382,12 +385,12 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
     <ul class="ex-grid">
       <li class="ex-card" style="--i:0">
         <figure class="ex-photo" data-n="31"><img src="/img/execs/31.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">31/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">31 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card" style="--i:1">
         <figure class="ex-photo" data-n="32"><img src="/img/execs/32.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" /></figure>
-        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">32/32</span></p>
+        <p class="ex-meta"><span class="ex-role">Position</span><span class="ex-no">32 of 32</span></p>
         <p class="ex-name">Name</p>
       </li>
       <li class="ex-card ex-more" style="--i:2"><a class="ex-more-in" href="/departments/professional-development"><span class="ex-more-k">12 &middot; Professional Development</span><span class="ex-more-t">See what Professional Development makes</span><span class="ex-more-go">Visit the department <span aria-hidden="true">&rarr;</span></span></a></li>
