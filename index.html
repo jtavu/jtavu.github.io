@@ -485,6 +485,11 @@
         .show-look-media { height:min(52svh, 420px); }
         .show-foot { padding-bottom:48px; }
       }
+      /* John (Dec 11): on phones a clear cue that the looks carry on to the right */
+      .show-swipe { display:none; }
+      .show:not(.is-pinned) .show-swipe { display:inline-flex; align-items:center; gap:8px; margin:0 0 0 14px; color:var(--pink); font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; transition:opacity .4s ease; }
+      .show-swipe svg { width:22px; height:22px; animation:show-nudge 1.6s var(--ease) infinite; }
+      .show.is-swiped .show-swipe { opacity:0; }
     
 
       /* ===== QA fixes ===== */
@@ -534,6 +539,13 @@
         .invite-bg { grid-template-columns:repeat(3,1fr); inset:-6% -20%; }
         .invite-bg .invite-col:nth-child(4) { display:none; }
         .invite-title { font-size:clamp(48px,15vw,72px); }
+        /* John (Dec 11): better lighting on phones: brighter photos, a soft stage spotlight, text kept readable */
+        .invite-bg { opacity:.52; filter:grayscale(.3); }
+        .invite::after { background:
+            radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,182,182,.16), transparent 60%),
+            radial-gradient(ellipse 110% 70% at 40% 55%, rgba(0,0,0,.72), rgba(0,0,0,.42) 75%),
+            linear-gradient(180deg, var(--black) 0%, transparent 14%, transparent 82%, var(--black) 100%); }
+        .invite-title { text-shadow:0 2px 24px rgba(0,0,0,.55); }
         .invite-actions { flex-direction:column; align-items:stretch; }
         .invite-btn { justify-content:center; }
         .invite-ig { justify-content:center; border:1px solid rgba(255,255,255,.5); padding:14px 22px; }
@@ -834,7 +846,7 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
               <p class="show-eyebrow">Fall 2025 &middot; Runway</p>
               <h2 class="show-title" id="runway-title"><span class="show-line"><span>Just Down</span></span><span class="show-line"><span>the <em>Street</em></span></span></h2>
               <p class="show-sub">Our latest show. Every look designed, styled and walked by Berkeley students.</p>
-              <p class="show-hint" aria-hidden="true">Scroll to walk the show <span>&rarr;</span></p>
+              <p class="show-hint" aria-hidden="true">Scroll to walk the show <span><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
             </div>
           </div>
 
@@ -847,8 +859,8 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
               <figure class="show-look"><div class="show-look-media"><img src="/runway-still.svg" width="1400" height="826" alt="Still from the FAST runway film" loading="lazy" /></div><figcaption><span>Look 05</span><span>Film still</span></figcaption></figure>
               <div class="show-end">
                 <p class="show-end-kicker">That&rsquo;s the walk.</p>
-                <a class="show-end-link" href="/runway" data-cursor="Runway">See every look <span aria-hidden="true">&rarr;</span></a>
-                <a class="show-end-sub" href="/archive">Past shows in the Archive <span aria-hidden="true">&rarr;</span></a>
+                <a class="show-end-link" href="/runway" data-cursor="Runway">See every look <span aria-hidden="true"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                <a class="show-end-sub" href="/archive">Past shows in the Archive <span aria-hidden="true"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </div>
@@ -856,6 +868,7 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
           <div class="show-foot" aria-hidden="true">
             <div class="show-tape"><div class="show-tape-ticks"></div><div class="show-tape-fill"><div class="show-tape-ticks"></div></div><div class="show-tape-pin"></div></div>
             <p class="show-count"><span class="show-now">01</span><span class="show-total">05</span></p>
+            <p class="show-swipe">Swipe<svg viewBox="0 0 16 16" focusable="false"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
           </div>
         </div>
       </section>
@@ -875,14 +888,14 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
           <h2 class="invite-title" id="invite-title">Be part of the <em>next show.</em></h2>
           <p class="invite-sub" data-invite-fade style="--d:300">Models, designers, photographers, producers. Every look starts with someone new.</p>
           <div class="invite-actions" data-invite-fade style="--d:450">
-            <a class="btn invite-btn" href="/join" data-cursor="Join">Join FAST <span aria-hidden="true">&rarr;</span></a>
-            <a class="invite-ig" href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener">@fastcal <span aria-hidden="true">&nearr;</span></a>
+            <a class="btn invite-btn" href="/join" data-cursor="Join">Join FAST <span aria-hidden="true"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="invite-ig" href="https://www.instagram.com/fastcal/" target="_blank" rel="noopener">@fastcal <span aria-hidden="true"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible;transform:rotate(-45deg)"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
         <div class="invite-tape" aria-hidden="true"></div>
       </section>
 
-    <section class="home-partner" aria-labelledby="home-partner-title"><p class="home-partner-eyebrow">Brands, venues and press</p><h2 class="home-partner-title" id="home-partner-title">Partner with FAST</h2><p class="home-partner-sub">Sponsor a show, shoot a lookbook with us, host a night, or come backstage.</p><a class="home-partner-btn" href="/work-with-fast">Work with FAST <span aria-hidden="true">&rarr;</span></a></section>
+    <section class="home-partner" aria-labelledby="home-partner-title"><p class="home-partner-eyebrow">Brands, venues and press</p><h2 class="home-partner-title" id="home-partner-title">Partner with FAST</h2><p class="home-partner-sub">Sponsor a show, shoot a lookbook with us, host a night, or come backstage.</p><a class="home-partner-btn" href="/work-with-fast">Work with FAST <span aria-hidden="true"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></section>
 
     <footer class="site-footer ft" id="contact" aria-label="Footer">
       <div class="ft-inner">
@@ -1493,7 +1506,10 @@ html.motion .ft.is-in .ft-news-send { animation:ftv2-glint 1.1s ease 1.1s 1 both
       })();
 
     </script>
-  <script>addEventListener('DOMContentLoaded',()=>{/* Footer v2: the email field is always there. Keeps the original submit code; just unhides and labels. */
+  <script>/* hide the phone Swipe cue once the looks have been swiped */
+(()=>{const sh=document.querySelector(".show"),w=sh&&sh.querySelector(".show-walk");if(!w)return;
+const on=()=>{if(w.scrollLeft>40){sh.classList.add("is-swiped");w.removeEventListener("scroll",on);}};w.addEventListener("scroll",on,{passive:true});})();</script>
+<script>addEventListener('DOMContentLoaded',()=>{/* Footer v2: the email field is always there. Keeps the original submit code; just unhides and labels. */
 (() => {
   const box = document.querySelector(".ft .ft-news");
   if (!box || box.dataset.v2) return;
