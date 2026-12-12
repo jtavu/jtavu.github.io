@@ -155,7 +155,7 @@ body:has(.fast-directory) .editorial-intro .editorial-button { display:none; }
   background:linear-gradient(100deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 38%, transparent 60%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 28%); }
 .sp-bts-title { z-index:3; }
 .ar-hero .art::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(60% 55% at 50% 50%, rgba(0,0,0,.5), transparent 75%); z-index:1; }
-.ar-card::after, .ar-show-lead::after { content:""; position:absolute; left:0; right:0; bottom:0; height:55%; pointer-events:none; z-index:0;
+.ar-card::after, .ar-show-lead::after { content:""; position:absolute; left:0; right:0; top:auto; bottom:0; height:55%; pointer-events:none; z-index:0;
   background:linear-gradient(0deg, rgba(0,0,0,.6), transparent); }
 /* outline-only marquee lettering read as black on black: fill it */
 .marquee span { color:#e3261c !important; -webkit-text-stroke:0 !important; }

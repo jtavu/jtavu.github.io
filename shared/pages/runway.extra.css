@@ -163,3 +163,9 @@
 @media (prefers-reduced-motion:reduce) {
   .rw-cw .rw-lu-list::before, .rw-cw .rw-lu-list::after { animation:none; transform:none; }
 }
+
+/* phone polish (Dec 11): bigger tap targets in the opening */
+@media (max-width:600px) {
+  .rw-open-link { display:inline-flex; align-items:center; min-height:44px; }
+  .rw-pp { width:44px; height:44px; right:6px; bottom:6px; }
+}

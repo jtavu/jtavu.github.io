@@ -102,3 +102,9 @@ html.motion .wwf-rise.wwf-in { opacity:1; transform:none; }
   .wwf-btn, .wwf-form .fast-submit, .wwf-show-name { transition:none; }
   .wwf-btn:is(:hover, :focus-visible), .wwf-form .fast-submit:is(:hover, :focus-visible) { transform:none; }
 }
+
+/* phone polish (Dec 11): team links tall enough to tap */
+@media (max-width:600px) {
+  .wwf-teams { gap:0; }
+  .wwf-teams a { display:inline-block; padding:11px 0; }
+}

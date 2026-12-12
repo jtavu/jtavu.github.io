@@ -252,3 +252,11 @@ html body .jn-tube { height:20px !important; width:min(380px,66vw) !important; }
 .jn-tube.is-hum .jt-glass::after { animation:jn-hum2 .7s linear !important; }
 @keyframes jn-hum2 { 0%,100% { opacity:1; } 12% { opacity:.2; } 16% { opacity:.95; } 22% { opacity:.4; } 30% { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .jn-tube .jt-cap::before { animation:none; } }
+
+/* phone polish (Dec 11): bigger neon title, department checkboxes easy to tap */
+@media (max-width:600px) {
+  html .editorial-intro h1 { font-size:clamp(52px,17vw,70px); }
+  html .editorial-rule .fast-checks { gap:0 .5rem; }
+  html .editorial-rule .fast-checks label { align-items:center; min-height:44px; gap:.6rem; }
+  html .editorial-rule .fast-checks input[type=checkbox] { width:20px; height:20px; flex:none; margin:0; }
+}
