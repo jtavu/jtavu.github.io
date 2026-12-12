@@ -134,3 +134,8 @@ body :is(.md-word-it, #fx-type) { letter-spacing:.02em !important; }
 }
 /* John: no runway centre line through Past Works */
 .md-catwalk { display:none !important; }
+
+/* ---------- phone polish (Dec 11 mobile pass): the pathway tags were 7px, now readable ---------- */
+@media (max-width:600px) {
+  .md-tag { font-size:11px; letter-spacing:.06em; transform:translateY(-6px); }
+}

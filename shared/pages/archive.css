@@ -98,3 +98,8 @@
   .ar-sc-rose { top:-34px; left:auto; right:-8px; width:104px; }
 }
 @media (prefers-reduced-motion:reduce) { .ar-show-card img, .ar-sc img, .ar-door img { transition:none; } .ar-reel-track { animation:none !important; } }
+
+/* phone polish (Dec 11): the lead show card's shade box was pinned to the top (inset:0 + height:55%), leaving a hard dark band across the photo; sit it on the bottom edge */
+@media (max-width:600px) {
+  .ar-show-lead::after { top:auto; }
+}

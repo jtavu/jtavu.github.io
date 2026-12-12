@@ -170,3 +170,9 @@
 .ph-sheet-live .ph-track { margin-left:0; min-width:100%; transition:translate .22s cubic-bezier(.2,.7,.2,1); }
 /* one wide close-up (the lip-brush frame is the Design hero, so it no longer repeats here) */
 .ph-fc-wide img { object-position:70% 34%; }
+
+/* ---- phone polish (Dec 11): close the empty band between the contact sheet and the Past Works title ---- */
+@media (max-width:600px) {
+  .ph-sheet { padding-bottom:28px; }
+  .ph-works > .ph-past { padding-top:20px; }
+}

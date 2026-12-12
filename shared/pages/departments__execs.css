@@ -172,3 +172,34 @@
   .ex-more-in { aspect-ratio:auto; min-height:180px; gap:24px; }
   .ex-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- phone polish (Dec 11 mobile pass) ---------- */
+@media (max-width:600px) {
+  /* "In this issue": readable 12px lines with full 40px tap rows */
+  .ex-index { font-size:12px; letter-spacing:.12em; }
+  .ex-index ol { gap:0 16px; }
+  .ex-index a { min-height:40px; align-items:center; padding:0; }
+  .ex-index-end { margin-top:4px; }
+  .ex-stat-k { font-size:12px; }
+  /* team headers: bigger number, steady rhythm */
+  .ex-group + .ex-group { margin-top:48px; }
+  .ex-group-head { gap:12px; }
+  .ex-group-no { font-size:12px; }
+  .ex-group-name { font-size:28px; }
+  .ex-group-name a { display:inline-block; padding-block:6px; }
+  /* card labels at 11px minimum; role and number stack so long titles never collide */
+  .ex-meta { flex-direction:column; gap:4px; font-size:11px; letter-spacing:.12em; margin-top:10px; }
+  .ex-no { color:#8c8c8c; }
+  .ex-tag { font-size:11px; }
+  .ex-name { font-size:22px; }
+  .ex-card .ex-name { margin-top:4px; }
+  .ex-board-count, .ex-more-k, .ex-more-go { font-size:12px; }
+  .ex-more-go { padding-block:10px 4px; }
+  .ex-more-in { padding:22px 20px; }
+  /* odd one out (3 person teams): the last card spans the row, photo left, caption right, so no empty half row */
+  .ex-grid > .ex-card:not(.ex-more):last-child:nth-child(odd) { grid-column:1 / -1; display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:1fr auto auto; column-gap:12px; }
+  .ex-grid > .ex-card:not(.ex-more):last-child:nth-child(odd) .ex-photo { grid-column:1; grid-row:1 / span 3; }
+  .ex-grid > .ex-card:not(.ex-more):last-child:nth-child(odd) .ex-meta { grid-column:2; grid-row:2; margin-top:0; padding-top:12px; border-top:1px solid #333; }
+  .ex-grid > .ex-card:not(.ex-more):last-child:nth-child(odd) .ex-name { grid-column:2; grid-row:3; justify-self:start; }
+}

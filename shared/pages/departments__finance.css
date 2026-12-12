@@ -390,3 +390,15 @@ button.fi-tix:focus-visible { outline:2px solid #a60000; outline-offset:8px; bor
 
 /* John: no Finance rules. The phone lede loses its black and red double underline too. */
 @media (max-width:700px) { .fi-hero > .fi-lede { border-bottom:0; box-shadow:none; padding-bottom:8px; } }
+
+/* ---------- phone polish (Dec 11 mobile pass): readable receipt text (11px+) and 40px tap rows ---------- */
+@media (max-width:600px) {
+  .fi-paper { font-size:13px; }
+  .fi-r-sub { font-size:11px; }
+  .fi-r-meta, .fi-paper .fi-r-head { font-size:11.5px; }
+  .fi-r-items a { padding:11px 0; }
+  .fi-r-join a { padding:12px .2em 8px; }
+  .fi-adm-top { font-size:11px; letter-spacing:.1em; line-height:1.45; max-width:17em; }
+  .fi-adm-top span:nth-of-type(2) { display:block; height:0; overflow:hidden; } /* break as FAST · UC Berkeley / Keep this coupon */
+  .fi-adm-link { padding:16px 0 12px; }
+}

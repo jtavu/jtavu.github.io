@@ -161,3 +161,12 @@
   .ds-rose, .ds-title .ds-l, .ds-band-track { animation:none !important; }
 }
 .ds-shade { background:linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,0)); pointer-events:none; }
+
+/* ---------- phone polish (Dec 11 mobile pass): labels at 11px+, credit link easy to tap ---------- */
+@media (max-width:600px) {
+  .ds-look .ds-cap { font-size:11px; }
+  .ds-t-n, .ds-t-s { font-size:11px; letter-spacing:.08em; }
+  .ds-tl-words span { font-size:11px; letter-spacing:.08em; }
+  .ds-coll > .ds-credit { font-size:11px; letter-spacing:.1em; }
+  .ds-credit .credit-link { display:inline-block; padding-block:12px; margin-block:-12px; }
+}

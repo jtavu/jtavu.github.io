@@ -120,3 +120,12 @@
   .mk-phone { width:min(76vw,300px); justify-self:center; }
   .mk-feed-handle { display:none; }
 }
+
+/* ---- phone polish (Dec 11): story pause gets a 44px tap area (icon unchanged); less dead space above the sticker collage ---- */
+@media (max-width:600px) {
+  .mk-story-toggle { top:16px; right:2px; width:44px; height:44px; }
+  .mk-story-toggle::before, .mk-story-toggle::after { top:17px; }
+  .mk-story-toggle::before { left:18px; } .mk-story-toggle::after { left:23px; }
+  .mk-story-toggle[aria-label="Play"]::before { left:19px; top:17px; }
+  .mk-top > .art { margin-top:-56px; }
+}
