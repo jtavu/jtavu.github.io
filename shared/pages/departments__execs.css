@@ -162,6 +162,9 @@
 .ex-more-go span { display:inline-block; transition:transform .35s cubic-bezier(.33,1,.68,1); }
 .ex-more-in:is(:hover, :focus-visible) { border-color:var(--red, #a60000); }
 .ex-more-in:is(:hover, :focus-visible) .ex-more-go span { transform:translateX(4px); }
+/* Fill the whole slot, photo plus caption, so no black gap sits under the card. */
+.ex-more { display:flex; }
+.ex-more-in { flex:1; aspect-ratio:auto; min-height:100%; }
 @media (max-width:900px) {
   .ex-group-body, .ex-group:nth-of-type(odd) .ex-group-body { grid-template-columns:1fr; }
   .ex-side { display:none; }
