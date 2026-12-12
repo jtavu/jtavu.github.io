@@ -1,13 +1,48 @@
-/* FAST page transition v3: pixel dissolve (see transition.js) */
-html.fast-arrive::after { content:""; position:fixed; inset:0; z-index:9998; background:#0b0b0b; }
-.fx-px { position:fixed; inset:0; z-index:9999; pointer-events:none; }
-.fx-px canvas { position:absolute; inset:0; image-rendering:pixelated; }
-.fx-px-name { position:absolute; left:50%; top:50%; margin:0; transform:translate(-50%,-50%); white-space:nowrap; color:#fff; opacity:0;
-  font:400 clamp(36px,6vw,96px)/1 var(--font-display,"Bootzy TM",Helvetica,Arial,sans-serif); letter-spacing:-.02em; transition:opacity .12s steps(2,end); }
-.fx-px.named .fx-px-name { opacity:1; }
-.fx-px.is-arriving .fx-px-name { transition:opacity .16s steps(3,end); }
-.fx-settle > main > :first-child { animation:fx-settle 700ms cubic-bezier(.16,1,.3,1) both; }
-@keyframes fx-settle { from { filter:brightness(.6) contrast(1.2); } to { filter:none; } }
-@media (prefers-reduced-motion: reduce) { html.fast-arrive::after { display:none; } .fx-px { display:none; } .fx-settle > main > :first-child { animation:none; } }
-html.fast-arrive::after { animation:fx-safety 0s linear 2.5s forwards; }
-@keyframes fx-safety { to { visibility:hidden; } }
+/* FAST page transition v5 (Dec 11): quiet, seamless, and curated per destination.
+   The header never moves. The page underneath hands over softly, and each destination gets its own small accent:
+   home settles in, Runway opens from a centre line like a catwalk, Archive develops from black and white into colour,
+   department pages pull into focus, Join lands on a quick beat of FAST red. Everything else is a plain soft fade.
+   Uses the browser's native page-to-page View Transitions (Chrome, Edge, Safari 18+). Other browsers just load normally.
+   The flavour is set on <html data-fx> by a tiny inline script in each page's head. */
+@view-transition { navigation: auto; }
+
+/* the header stays put */
+.site-header { view-transition-name: fx-head; }
+::view-transition-group(fx-head) { animation-duration: .3s; }
+
+/* default: soft fade */
+::view-transition-old(root) { animation: fx-out .35s cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(root) { animation: fx-in .6s cubic-bezier(.16,1,.3,1) .05s both; }
+@keyframes fx-out { to { opacity: 0; } }
+@keyframes fx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* home: settles in */
+html[data-fx="home"]::view-transition-new(root) { animation: fx-home .5s cubic-bezier(.2,.7,.2,1) .04s both; }
+@keyframes fx-home { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+
+/* runway: opens from a centre line */
+html[data-fx="runway"]::view-transition(root) { background: #000; }
+html[data-fx="runway"]::view-transition-old(root) { animation: fx-dim .3s ease both; }
+html[data-fx="runway"]::view-transition-new(root) { animation: fx-runway .62s cubic-bezier(.7,0,.2,1) .08s both; }
+@keyframes fx-dim { to { opacity: 0; filter: brightness(.4); } }
+@keyframes fx-runway { from { clip-path: inset(0 49.6% 0 49.6%); } to { clip-path: inset(0 0 0 0); } }
+
+/* archive: develops from black and white */
+html[data-fx="archive"]::view-transition-new(root) { animation: fx-archive .8s ease .04s both; }
+@keyframes fx-archive { 0% { opacity: 0; filter: grayscale(1) sepia(.3) contrast(.9); } 30% { opacity: 1; } 100% { opacity: 1; filter: none; } }
+
+/* departments: focus pull */
+/* v6: longer, overlapping crossfade so the two pages melt into each other instead of blinking */
+html[data-fx="dept"]::view-transition-old(root) { animation: fx-dept-out .55s cubic-bezier(.4,0,.2,1) both; }
+html[data-fx="dept"]::view-transition-new(root) { animation: fx-focus .8s cubic-bezier(.16,1,.3,1) .05s both; }
+@keyframes fx-dept-out { to { opacity: 0; transform: scale(.985); filter: blur(2px); } }
+@keyframes fx-focus { from { opacity: 0; transform: scale(1.015); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* join: one beat of FAST red */
+html[data-fx="join"]::view-transition(root) { background: #a60000; }
+html[data-fx="join"]::view-transition-old(root) { animation: fx-out .16s ease both; }
+html[data-fx="join"]::view-transition-new(root) { animation: fx-in .4s cubic-bezier(.2,.7,.2,1) .17s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
