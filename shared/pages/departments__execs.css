@@ -1,0 +1,171 @@
+/* Execs (Dec 11 v6). Fashion magazine cover: MEET / THE / EXECS set edge to edge in giant stacked type, each line slides in
+   from alternating sides and drifts sideways at its own speed as you scroll. EXECS is a knockout: a camera flash glints
+   through the letters (and a group photo shows through them once /img/execs/group.jpg exists).
+   Then the board: a neat contact grid of square portraits, black and white until you hover, each one taken with a
+   rectangular shutter (curtains snap open with a white flash) as it scrolls in. Hover pulls the name up in big type.
+   Brand colours only: black, #d9d9d9, white, deep red #a60000, pink #ffb6b6, paper #f7f4ee.
+   Without JS, or with reduced motion, everything is static and fully visible. */
+
+/* ---------- hero ---------- */
+.ex-hero { --pad:calc(64 * 100cqw / 1440); position:relative; container-type:inline-size; overflow:hidden; overflow:clip;
+  background:#000; color:#fff;
+  padding:calc(var(--header, 72px) + clamp(28px, 5cqw, 72px)) 0 clamp(28px, 3.4cqw, 52px); }
+.ex-hero > * { margin-inline:var(--pad); }
+.ex-eyebrow { margin-top:0; margin-bottom:clamp(10px, 1.4cqw, 20px); font-size:clamp(12px, calc(16 * 100cqw / 1440), 16px);
+  color:var(--red, #a60000); letter-spacing:.16em; text-transform:uppercase; line-height:1.3; }
+.ex-title { margin-top:0; margin-bottom:0; font-family:var(--font-display); font-weight:400; text-transform:uppercase; line-height:1; }
+.ex-line { display:block; white-space:nowrap; transform:translate3d(calc(var(--dir) * var(--p, 0) * var(--sp, 6) * 1cqw), 0, 0); will-change:transform; }
+.ex-l1 { --sp:4; }
+.ex-l2 { --sp:7; margin-top:.4cqw; }
+/* --k is the font size in cqw; the page script fits each line to the full width, these are close fallbacks */
+.ex-fit { display:block; width:max-content; font-size:calc(var(--k, 20) * 1cqw); line-height:.74; letter-spacing:0; padding-top:.02em; }
+.ex-l1 .ex-fit { --k:15.6; }
+.ex-l2 .ex-fit { --k:24.6; }
+.ex-red { color:var(--red, #a60000); }
+/* bottom of the hero: a cover line on the left, a big red count on the right (no rules) */
+.ex-foot { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:end; gap:clamp(20px, 5cqw, 80px); margin-top:clamp(6px, .8cqw, 14px); }
+.ex-stat { display:flex; align-items:flex-end; gap:clamp(10px, 1.2cqw, 18px); margin:0; }
+.ex-stat-n { display:block; font-family:var(--font-display); font-size:clamp(64px, 11cqw, 170px); line-height:1; padding:.06em .04em 0 .12em; margin:0 0 -.14em; color:var(--red, #a60000); }
+.ex-stat-k { display:flex; flex-direction:column; gap:.45em; padding-bottom:.1em;
+  font:500 clamp(11px, 1.05cqw, 15px)/1 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.16em; text-transform:uppercase; }
+
+/* knockout: the flash band (and an optional group photo) live inside the letters of EXECS */
+.ex-knock { padding-block:.14em; margin-block:-.14em; color:transparent; -webkit-text-fill-color:transparent;
+  background:
+    linear-gradient(100deg, transparent 0 42%, #fff 46% 54%, transparent 58% 100%) 110% 0 / 260% 100% no-repeat,
+    var(--knock, none) 50% 35% / cover no-repeat,
+    #d9d9d9;
+  -webkit-background-clip:text; background-clip:text; }
+.ex-flash .ex-knock { animation:ex-glint 1.5s cubic-bezier(.6,0,.2,1) 1; }
+@keyframes ex-glint { from { background-position:-30% 0, 50% 35%, 0 0; } to { background-position:110% 0, 50% 35%, 0 0; } }
+
+.ex-lede { max-width:30em; margin:0; font-size:clamp(19px, calc(30 * 100cqw / 1440), 32px); line-height:1.22; letter-spacing:-.01em; }
+
+/* entrance: lines slide in from alternating sides (html.exfx is set by the page script, never under reduced motion) */
+.exfx .ex-line > * { transform:translate3d(calc(var(--dir) * 110cqw), 0, 0); transition:transform 1.4s cubic-bezier(.16,1,.3,1); }
+.exfx .ex-l2 > * { transition-delay:.16s; }
+.exfx .ex-title.ex-in .ex-line > * { transform:none; }
+
+/* ---------- the board: an editorial masthead grouped by team ----------
+   Calm on purpose (Pentagram / Collins / 032c): one photo ratio, one B/W treatment, small type, barely-there motion. */
+.ex-board { background:#000; color:#fff; padding:clamp(24px, 3vw, 48px) clamp(20px, 4.44vw, 64px) clamp(72px, 8vw, 128px); }
+.ex-board-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding-top:clamp(18px, 2vw, 28px);
+  border-top:1px solid rgb(255 255 255 / .9); margin-bottom:clamp(36px, 5vw, 80px); }
+.ex-board-title { margin:0; font-family:var(--font-display); font-weight:400; font-size:clamp(48px, 8vw, 128px); line-height:.82; text-transform:uppercase; }
+.ex-board-count { margin:0; font:500 clamp(11px, .9vw, 13px)/1.2 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); color:#d9d9d9; letter-spacing:.16em; text-transform:uppercase; }
+
+.ex-group + .ex-group { margin-top:clamp(56px, 6vw, 104px); }
+.ex-group-head { display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:clamp(12px, 1.6vw, 24px); margin:0 0 clamp(18px, 2vw, 28px);
+  padding-bottom:clamp(10px, 1vw, 14px); border-bottom:1px solid #333; font-weight:400; }
+.ex-group-no, .ex-group-count { font:500 clamp(11px, .9vw, 13px)/1 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.16em; text-transform:uppercase; }
+.ex-group-no { color:var(--pink, #ffb6b6); }
+.ex-group-count { color:#8c8c8c; }
+.ex-group-name { font-family:var(--font-display); font-size:clamp(26px, 2.8vw, 44px); line-height:1; text-transform:uppercase; }
+.ex-group-name a { color:inherit; text-decoration:none; background:linear-gradient(var(--red, #a60000), var(--red, #a60000)) 0 100% / 0 2px no-repeat; transition:background-size .35s cubic-bezier(.33,1,.68,1); }
+.ex-group-name a:is(:hover, :focus-visible) { background-size:100% 2px; }
+
+.ex-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  column-gap:clamp(12px, 1.2vw, 18px); row-gap:clamp(32px, 3.4vw, 52px); }
+.ex-card { margin:0; }
+.ex-photo { position:relative; margin:0; aspect-ratio:4 / 5; overflow:hidden; background:#141414; container-type:inline-size; }
+/* stand-in until the portrait exists: the card number, huge and quiet */
+.ex-photo::before { content:attr(data-n); position:absolute; left:6cqw; bottom:2cqw; font-family:var(--font-display); font-size:62cqw; line-height:.8; color:#fff; opacity:.07; }
+.ex-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block;
+  filter:grayscale(1) contrast(1.05); transition:filter .45s cubic-bezier(.33,1,.68,1), transform .6s cubic-bezier(.33,1,.68,1); }
+.ex-tag { position:absolute; z-index:1; left:0; top:0; padding:.55em .8em; background:var(--red, #a60000); color:#fff;
+  font:600 clamp(9px, .7vw, 11px)/1 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.16em; text-transform:uppercase; }
+.ex-meta { display:flex; justify-content:space-between; gap:10px; margin:clamp(12px, 1.1vw, 16px) 0 0;
+  font:500 clamp(10px, .78vw, 12px)/1.2 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.16em; text-transform:uppercase; }
+.ex-role { color:var(--pink, #ffb6b6); }
+.ex-no { color:#6f6f6f; font-variant-numeric:tabular-nums; }
+.ex-name { display:inline; margin:0; font-family:var(--font-display); font-size:clamp(22px, 2vw, 32px); line-height:1.15; text-transform:uppercase;
+  background:linear-gradient(var(--red, #a60000), var(--red, #a60000)) 0 100% / 0 2px no-repeat; transition:background-size .3s cubic-bezier(.33,1,.68,1); }
+.ex-card .ex-name { display:inline-block; margin-top:6px; }
+@media (hover:hover) {
+  .ex-card:hover .ex-photo img { filter:none; transform:scale(1.02); }
+  .ex-card:hover .ex-name { background-size:100% 2px; }
+}
+
+/* scroll-in: each team fades up 12px once, cards 60ms apart */
+.exfx .ex-group .ex-card { opacity:0; transform:translateY(12px); transition:opacity .6s cubic-bezier(.33,1,.68,1), transform .6s cubic-bezier(.33,1,.68,1); transition-delay:calc(var(--i, 0) * 60ms); }
+.exfx .ex-group.is-in .ex-card { opacity:1; transform:none; }
+
+@media (prefers-reduced-motion:reduce) {
+  .ex-line, .ex-line > *, .ex-card, .ex-photo img { transform:none !important; transition:none !important; opacity:1 !important; }
+  .ex-knock { animation:none !important; }
+}
+
+@media (max-width:980px) { .ex-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width:700px) {
+  .ex-hero { padding-top:calc(var(--header, 68px) + 24px); }
+  .ex-hero > * { margin-inline:var(--gutter, 24px); }
+  .ex-foot { grid-template-columns:1fr; align-items:start; }
+}
+@media (max-width:640px) { .ex-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:12px; row-gap:28px; } .ex-group-head { grid-template-columns:auto 1fr; } .ex-group-count { display:none; } .ex-board-head { flex-direction:column; align-items:flex-start; } }
+
+/* "In this issue": magazine cover lines down the right of the title, one link per team */
+.ex-top { display:grid; grid-template-columns:minmax(0, 1fr) minmax(170px, 15cqw); gap:clamp(20px, 3cqw, 56px); align-items:stretch; }
+.ex-index { display:flex; flex-direction:column; justify-content:space-between; gap:12px; padding-left:clamp(14px, 1.4cqw, 22px); border-left:1px solid #333;
+  font:500 clamp(10px, .85cqw, 13px)/1.15 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.14em; text-transform:uppercase; }
+.ex-index-k { margin:0; color:var(--red, #a60000); }
+.ex-index-end { color:#6f6f6f; }
+.ex-index ol { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:4px; }
+.ex-index a { display:flex; gap:.9em; color:#d9d9d9; text-decoration:none; padding:2px 0; transition:color .25s ease; }
+.ex-index a span { color:var(--pink, #ffb6b6); font-variant-numeric:tabular-nums; min-width:1.6em; }
+.ex-index a:is(:hover, :focus-visible) { color:#fff; text-decoration:underline; text-decoration-color:var(--red, #a60000); text-decoration-thickness:2px; text-underline-offset:.3em; }
+.ex-group { scroll-margin-top:calc(var(--header, 72px) + 24px); }
+@media (max-width:900px) {
+  .ex-top { grid-template-columns:1fr; }
+  .ex-index { border-left:0; border-top:1px solid #333; padding:16px 0 0; margin-top:18px; }
+  .ex-index ol { display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; }
+}
+
+/* Signature: teams alternate sides. The open side holds the team number, huge and outlined in red; it fills with red
+   from the bottom up and a thin red thread draws down beside it as you scroll through that team. */
+.ex-group-body { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 1fr); column-gap:clamp(12px, 1.2vw, 18px); }
+.ex-group:nth-of-type(odd) .ex-group-body { grid-template-columns:minmax(0, 1fr) minmax(0, 3fr); }
+.ex-group:nth-of-type(even) .ex-side { order:2; }
+.ex-side { position:relative; container-type:inline-size; }
+.ex-side::before { content:""; position:absolute; top:0; bottom:0; width:2px; background:var(--red, #a60000); transform-origin:50% 0; transform:scaleY(var(--f, 1)); }
+.ex-group:nth-of-type(even) .ex-side::before { left:0; }
+.ex-group:nth-of-type(odd) .ex-side::before { right:0; }
+.ex-side-in { position:sticky; top:calc(var(--header, 72px) + 28px); display:flex; flex-direction:column; gap:14px; padding-inline:clamp(14px, 6cqw, 28px); }
+.ex-group:nth-of-type(odd) .ex-side-in { align-items:flex-end; text-align:right; }
+.ex-side-no { font-family:var(--font-display); font-size:58cqw; line-height:.8; letter-spacing:-.02em; color:transparent; -webkit-text-stroke:2px var(--red, #a60000);
+  background:linear-gradient(to top, var(--red, #a60000) calc(var(--f, 1) * 100%), transparent calc(var(--f, 1) * 100%)); -webkit-background-clip:text; background-clip:text; padding-top:.06em; }
+.ex-side-name { font:500 clamp(10px, .85vw, 12px)/1.3 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.2em; text-transform:uppercase; color:#8c8c8c; max-width:14em; }
+/* Sidebar, editorial style: a section kicker, the numeral, a ruler of ticks beside the red thread,
+   and the team name running down the outer edge in tall outlined type, like a magazine spine. */
+.ex-side { overflow:hidden; }
+.ex-side-name { color:#d9d9d9; }
+.ex-side-run { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; overflow:hidden;
+  font-family:var(--font-display); font-size:clamp(56px, 30cqw, 120px); line-height:1; text-transform:uppercase; letter-spacing:.02em;
+  color:transparent; -webkit-text-stroke:1px #2e2e2e; pointer-events:none; }
+.ex-group:nth-of-type(even) .ex-side-run { right:0; }
+.ex-group:nth-of-type(odd) .ex-side-run { left:0; }
+.ex-side-in { z-index:1; }
+
+/* Team card: fills the empty slot on two-person teams. Same size as a portrait, crop marks in the corners. */
+.ex-more-in { position:relative; display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:4 / 5; padding:clamp(18px, 2vw, 30px);
+  color:#fff; text-decoration:none; border:1px solid #262626;
+  background:
+    linear-gradient(#d9d9d9, #d9d9d9) 10px 10px / 14px 1px no-repeat, linear-gradient(#d9d9d9, #d9d9d9) 10px 10px / 1px 14px no-repeat,
+    linear-gradient(#d9d9d9, #d9d9d9) right 10px top 10px / 14px 1px no-repeat, linear-gradient(#d9d9d9, #d9d9d9) right 10px top 10px / 1px 14px no-repeat,
+    linear-gradient(#d9d9d9, #d9d9d9) 10px bottom 10px / 14px 1px no-repeat, linear-gradient(#d9d9d9, #d9d9d9) 10px bottom 10px / 1px 14px no-repeat,
+    linear-gradient(#d9d9d9, #d9d9d9) right 10px bottom 10px / 14px 1px no-repeat, linear-gradient(#d9d9d9, #d9d9d9) right 10px bottom 10px / 1px 14px no-repeat,
+    #0b0b0b;
+  transition:border-color .35s cubic-bezier(.33,1,.68,1); }
+.ex-more-k { font:500 clamp(10px, .78vw, 12px)/1.2 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.18em; text-transform:uppercase; color:var(--pink, #ffb6b6); }
+.ex-more-t { font-family:var(--font-display); font-size:clamp(28px, 2.6vw, 46px); line-height:1; text-transform:uppercase; letter-spacing:-.01em; max-width:9em; }
+.ex-more-go { align-self:flex-start; padding-bottom:4px; font:500 clamp(11px, .85vw, 13px)/1.2 var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing:.16em; text-transform:uppercase;
+  background:linear-gradient(var(--red, #a60000), var(--red, #a60000)) 0 100% / 100% 2px no-repeat; }
+.ex-more-go span { display:inline-block; transition:transform .35s cubic-bezier(.33,1,.68,1); }
+.ex-more-in:is(:hover, :focus-visible) { border-color:var(--red, #a60000); }
+.ex-more-in:is(:hover, :focus-visible) .ex-more-go span { transform:translateX(4px); }
+@media (max-width:900px) {
+  .ex-group-body, .ex-group:nth-of-type(odd) .ex-group-body { grid-template-columns:1fr; }
+  .ex-side { display:none; }
+  .ex-more { grid-column:1 / -1; }
+  .ex-more-in { aspect-ratio:auto; min-height:180px; gap:24px; }
+  .ex-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}

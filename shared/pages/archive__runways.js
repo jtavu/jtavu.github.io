@@ -87,7 +87,7 @@
     const fr = set[i], strip = fr.closest(".ar-strip, .ar-bts-grid");
     const by = strip.previousElementSibling && strip.previousElementSibling.classList.contains("ar-by")
       ? strip.previousElementSibling.firstChild.textContent.trim() : "";
-    bar.textContent = [by, `${i + 1} / ${set.length}`].filter(Boolean).join(" · ");
+    bar.textContent = [by, `${String(i + 1).padStart(2, "0")} of ${String(set.length).padStart(2, "0")}`].filter(Boolean).join(" · ");
   };
   const load = (n, anim) => {
     i = (n + set.length) % set.length;

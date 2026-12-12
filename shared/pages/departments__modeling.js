@@ -92,8 +92,9 @@
     } });
   }
 
-  /* Silhouette strobe for a cut-out: one silhouette flashes over her in place, two more sit still behind her (offset
-     left and right) and fade one after the other. Only opacity animates; nothing moves. */
+  /* Silhouette shadows for a cut-out: all of them sit BEHIND her (inserted before the photo), never over her body.
+     One is cast a little down and to the side and pulses; two more sit offset left and right and fade one after the
+     other, all at half strength. While the section is on screen they drift a touch with scroll (--sx/--sy). */
   const strobe = (cut, flash, ghosts) => {
     const mk = (c, cls) => {
       const e = document.createElement("span");
@@ -104,6 +105,7 @@
       return e;
     };
     const top = mk(flash, "md-flash");
+    top.style.setProperty("--ex", "2.5%"); top.style.setProperty("--ey", "1.5%");
     const backs = ghosts.map(([c, gx, t]) => {
       const b = mk(c, "md-ghost");
       b.style.setProperty("--ex", gx); b.style.setProperty("--ey", "-1%"); b.style.setProperty("--t", t + "ms");
@@ -111,12 +113,15 @@
     });
     let added = false, timer = 0;
     const fire = () => {
-      if (!added) { backs.forEach((b) => cut.before(b)); cut.after(top); added = true; }
+      if (!added) { backs.forEach((b) => cut.before(b)); cut.before(top); added = true; }
       [top, ...backs].forEach((e) => { e.classList.remove("is-on"); void e.offsetWidth; e.classList.add("is-on"); });
     };
     return {
-      start() { if (timer) return; fire(); timer = setInterval(fire, 4200); },
-      stop() { clearInterval(timer); timer = 0; },
+      // flashes once when she lands, then the shadows stay put (no repeat); scrolling back up resets them
+      start() { if (timer) return; fire(); timer = 1; },
+      stop() { if (!timer) return; timer = 0; [top, ...backs].forEach((e) => e.classList.remove("is-on")); },
+      // scroll drift: s is about -1..1 (section centre above/below the viewport centre)
+      drift(sec, s) { sec.style.setProperty("--sx", (s * 1.2).toFixed(2) + "%"); sec.style.setProperty("--sy", (s * -1.5).toFixed(2) + "%"); },
       get on() { return !!timer; },
     };
   };
@@ -128,7 +133,7 @@
     const letters = split(word);
     const front = word.cloneNode(true); front.classList.add("md-word-front"); front.removeAttribute("aria-label"); front.removeAttribute("role"); front.setAttribute("aria-hidden", "true");
     const fl = [...front.children];
-    const pose = strobe(cut, "#790100", [["#790100", "-4%", 60], ["#8f8f8f", "4%", 200]]); // dark section: red flash, red + grey behind
+    const pose = strobe(cut, "#a60000", [["#a60000", "-4%", 60], ["#d9d9d9", "4%", 200]]); // dark section: red shadow, red + grey behind
     let inserted = false, done = false;
     parts.push({ sec: run, tick() {
       const vh = innerHeight, r = run.getBoundingClientRect(), W = r.width;
@@ -141,6 +146,7 @@
           front.style.clipPath = "inset(0 0 100% 0)";
         }
         if (!pose.on) pose.start();
+        pose.drift(run, Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)));
         return;
       }
       done = false; pose.stop();
@@ -164,7 +170,7 @@
     const word = $(".md-word", ed), cut = $(".md-cut", ed), red = $(".md-red", ed);
     const letters = split(word), n = letters.length;
     const flood = document.createElement("span"); flood.className = "md-flood"; flood.setAttribute("aria-hidden", "true");
-    const pose = strobe(cut, "#0e0e0e", [["#0e0e0e", "-5%", 60], ["#790100", "5%", 200]]); // the black flash, black + red behind
+    const pose = strobe(cut, "#000000", [["#000000", "-5%", 60], ["#a60000", "5%", 200]]); // black shadow, black + red behind
     // the red panel, as insets of the 1440 x 1090 art board
     const R = { t: 147 / 1090 * 100, r: (1440 - 745 - 528) / 1440 * 100, b: (1090 - 147 - 760) / 1090 * 100, l: 745 / 1440 * 100 };
     let inserted = false, done = false;
@@ -179,6 +185,7 @@
           flood.remove(); inserted = false;
         }
         if (!pose.on) pose.start();
+        pose.drift(ed, Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)));
         return;
       }
       done = false; pose.stop();

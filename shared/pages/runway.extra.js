@@ -1,6 +1,6 @@
 /* Runway signature (Dec 11):
    1. Opening: the Sonder walk plays inside the letters of RUNWAY; scrolling opens the letters into the film (--p 0..1).
-   2. The Walk: each look walks down a runway toward you as you scroll (catwalk), with a big look counter.
+   2. The Walk: each look walks toward you as you scroll, over a soft, grainy black and white photo of the real show floor, with a big look counter.
    Reduced motion or no JS: the opening shows its final state and the looks stay a plain grid. Click any look to enlarge. */
 (() => {
   const sig = document.querySelector(".rw-sig");
@@ -47,7 +47,7 @@
     list = lineup.querySelector(".rw-lu-list");
     count = document.createElement("p");
     count.className = "rw-cw-count"; count.setAttribute("aria-hidden", "true");
-    count.innerHTML = '<span>Look <i>/ ' + String(looks.length).padStart(2, "0") + '</i></span><b>01</b>';
+    count.innerHTML = '<span>Look <i>of ' + String(looks.length).padStart(2, "0") + '</i></span><b>01</b>';
     list.append(count); num = count.querySelector("b");
     looks.forEach((l) => l.classList.add("is-in"));
   }
@@ -71,6 +71,7 @@
     }
     if (list) {
       const p = (vh - spacer.getBoundingClientRect().top) / STEP();   // 0 when the stage pins; +1 per look
+      list.style.setProperty("--cw", clamp(p / Math.max(1, looks.length - 1), 0, 1).toFixed(4));   // slow push-in on the stage photo
       looks.forEach((el, i) => {
         const t = p - i;                             // -1.4..0 approaching, 0..0.25 front, 0.25..1 passing by
         let s, y, o, b;

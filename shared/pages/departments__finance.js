@@ -1,3 +1,12 @@
+/* Receipt: print today's date and time on the till line (static fallback reads "Finance desk / Open"). */
+(() => {
+  const d = document.querySelector(".fi-r-date"), t = document.querySelector(".fi-r-time");
+  if (!d || !t) return;
+  const now = new Date(), p = (n) => String(n).padStart(2, "0");
+  d.textContent = `${p(now.getMonth() + 1)}/${p(now.getDate())}/${String(now.getFullYear()).slice(2)}`;
+  t.textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+})();
+
 /* Finance (demo). Signature: the receipt of projects Finance supports prints out of a slot as you scroll.
    Also: the title and the Runway / Editorial words roll up like an odometer, and the photos slide out like a drawer.
    Without JS, or with reduced motion, everything is static and fully visible. */
@@ -111,14 +120,68 @@
   addEventListener("scroll", kick, { passive: true });
 })();
 
-/* Tickets: deal in once the hero is ready; tapping them (touch) fans them out and tears the stub; hover does it on desktop. */
+/* Hero tickets: deal in once the hero is ready. Desktop: a small 3D tilt follows the pointer and hover spreads the fan a little.
+   Press (click, tap, Enter or Space; it is a button) tears the top ticket's stub off; it rejoins after a few seconds.
+   Reduced motion: no tilt, and the tear swaps state without animating. */
 (() => {
   const tix = document.querySelector(".fi-tix");
   if (!tix) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const deal = () => tix.classList.add("is-dealt");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { deal(); return; }
-  setTimeout(deal, 450);
-  tix.addEventListener("mouseenter", () => tix.classList.add("is-torn"));
-  tix.addEventListener("mouseleave", () => tix.classList.remove("is-torn"));
-  tix.addEventListener("click", () => { const on = !tix.classList.contains("is-fan"); tix.classList.toggle("is-fan", on); tix.classList.toggle("is-torn", on); });
+  if (still) deal(); else setTimeout(deal, 450);
+
+  let reset = 0;
+  const touch = matchMedia("(hover: none), (pointer: coarse)");
+  tix.addEventListener("click", () => {
+    clearTimeout(reset);
+    const on = !tix.classList.contains("is-torn");
+    tix.classList.toggle("is-torn", on);
+    if (touch.matches) tix.classList.toggle("is-fan", on);
+    if (on) reset = setTimeout(() => tix.classList.remove("is-torn", "is-fan"), 3800);
+  });
+
+  const stage = tix.querySelector(".fi-tix-stage");
+  if (still || !stage || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let raf = 0, tx = 0, ty = 0;
+  const paint = () => { raf = 0; stage.style.setProperty("--tx", tx.toFixed(3)); stage.style.setProperty("--ty", ty.toFixed(3)); };
+  tix.addEventListener("pointermove", (e) => {
+    const r = tix.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    if (!raf) raf = requestAnimationFrame(paint);
+  });
+  tix.addEventListener("pointerleave", () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(paint); });
+})();
+
+/* Cinema tickets: the ticket roll drifts sideways with scroll; the Join ticket's stub tears off once when it is in view.
+   Reduced motion: the roll stays put and the stub is shown already torn, with no animation. */
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const adm = document.querySelector(".fi-adm");
+  if (adm) {
+    const tear = () => adm.classList.add("is-torn");
+    if (still || !("IntersectionObserver" in window)) tear();
+    else {
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (e.isIntersecting || e.boundingClientRect.bottom < 0) { io.disconnect(); setTimeout(tear, e.isIntersecting ? 250 : 0); }
+        });
+      }, { threshold: 0.75 });
+      io.observe(adm);
+    }
+  }
+  const roll = document.querySelector(".fi-roll");
+  const track = roll && roll.querySelector(".fi-roll-track");
+  if (!track || still) return;
+  let raf = 0;
+  const move = () => {
+    raf = 0;
+    const r = roll.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < -50 || r.top > vh + 50) return;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    track.style.setProperty("--roll", (-80 - p * 220).toFixed(1) + "px");
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+  addEventListener("resize", move);
+  move();
 })();

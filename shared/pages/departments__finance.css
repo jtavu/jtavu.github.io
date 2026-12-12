@@ -175,3 +175,218 @@
   .fi-fx .fi-run.fi-live .fi-pin { height:auto; min-height:0; justify-content:flex-start; padding-top:clamp(20px, 3svh, 36px); }
 }
 .fi-fx ~ .dept-join, main .dept-join { padding-block:clamp(24px,3vw,36px); }
+
+/* ---------- Old cinema ticket signature (Dec 11, realism pass) ----------
+   Paper is built from layers: base stock, long fibre streaks, fine grain, soft edge wear. Print goes through the
+   #fi-ink SVG filter (rough edges, uneven density) with a faint red ghost for misregistration. Perforations and
+   notches are cut out with masks, so you see the page through them. Shadows are drop-shadows on the parent, so they
+   follow the holes. Motion is transform only; nothing changes size, so nothing below moves. */
+.fi-hero, .fi-roll, .fi-till, .fi-admit { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .55 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); --speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --wear:inset 0 0 0 1px rgb(0 0 0 / .05), inset 0 0 14px rgb(0 0 0 / .10); }
+
+/* ===== hero ticket fan: card stock, stamped serials, see-through perforation, pointer tilt, tear on press ===== */
+button.fi-tix { appearance:none; border:0; padding:0; margin:0; background:none; font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button.fi-tix:focus-visible { outline:2px solid #a60000; outline-offset:8px; border-radius:6px; }
+.fi-tix-stage { position:absolute; inset:0; display:block; transform-style:preserve-3d;
+  transform:perspective(1100px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 7deg)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+.fi-tix-t { background:none !important; overflow:visible; border-radius:0; box-shadow:none;
+  filter:drop-shadow(0 1px 1px rgb(0 0 0 / .22)) drop-shadow(0 10px 14px rgb(0 0 0 / .14)) drop-shadow(0 26px 34px rgb(0 0 0 / .10)); }
+.fi-tix-t::before, .fi-tix-t::after { display:none; }
+.fi-tix-main, .fi-tix-stub { --paper-c:#f7f4ee; --print:#a60000; --print2:#000;
+  background:var(--fibre) 0 0 / 260px, var(--grain) 0 0 / 160px, var(--paper-c); background-blend-mode:multiply, soft-light, normal; box-shadow:var(--wear); color:var(--print2); }
+.fi-tix-main { border-radius:9px 0 0 9px; }
+.fi-tix-stub { border-left:0; border-radius:0 9px 9px 0; }
+.fi-tix-main { --n:11px; --h:3.2px; --g:11px; -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 11px at 100% 0, #000 10.5px, #0000 11px), radial-gradient(circle 11px at 100% 100%, #000 10.5px, #0000 11px), radial-gradient(circle 3.2px at 100% 50%, #000 2.7px, #0000 3.2px) 100% 0 / 8px 11px repeat-y;
+  -webkit-mask-composite:source-out, source-over, source-over, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 11px at 100% 0, #000 10.5px, #0000 11px), radial-gradient(circle 11px at 100% 100%, #000 10.5px, #0000 11px), radial-gradient(circle 3.2px at 100% 50%, #000 2.7px, #0000 3.2px) 100% 0 / 8px 11px repeat-y;
+  mask-composite:subtract, add, add, add; }
+.fi-tix-stub { -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 11px at 0 0, #000 10.5px, #0000 11px), radial-gradient(circle 11px at 0 100%, #000 10.5px, #0000 11px), radial-gradient(circle 3.2px at 0 50%, #000 2.7px, #0000 3.2px) 0 0 / 8px 11px repeat-y;
+  -webkit-mask-composite:source-out, source-over, source-over, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 11px at 0 0, #000 10.5px, #0000 11px), radial-gradient(circle 11px at 0 100%, #000 10.5px, #0000 11px), radial-gradient(circle 3.2px at 0 50%, #000 2.7px, #0000 3.2px) 0 0 / 8px 11px repeat-y;
+  mask-composite:subtract, add, add, add; }
+/* card colours: cream, pink and red stock, and one black stock printed in cream */
+.fi-tix-black :is(.fi-tix-main, .fi-tix-stub) { --paper-c:#000; --print:#ffb6b6; --print2:#f7f4ee; background-blend-mode:soft-light, soft-light, normal; }
+.fi-tix-red :is(.fi-tix-main, .fi-tix-stub) { --paper-c:#a60000; --print:#f7f4ee; --print2:#f7f4ee; }
+.fi-tix-pink :is(.fi-tix-main, .fi-tix-stub) { --paper-c:#ffb6b6; --print:#a60000; --print2:#000; }
+.fi-tix-cream :is(.fi-tix-main, .fi-tix-stub) { --paper-c:#f7f4ee; --print:#a60000; --print2:#000; }
+.fi-tix-t .fi-tix-show { color:var(--print) !important; font-family:var(--font-display); letter-spacing:.04em; text-shadow:.8px .5px 0 rgb(166 0 0 / .22); filter:url(#fi-ink); }
+.fi-tix-t .fi-tix-adm, .fi-tix-t .fi-tix-adm2 { color:var(--print2); opacity:.85; }
+.fi-tix-main img { filter:brightness(0) url(#fi-ink) !important; opacity:.9; }
+.fi-tix-black .fi-tix-main img, .fi-tix-red .fi-tix-main img { filter:brightness(0) invert(.96) url(#fi-ink) !important; }
+.fi-tix-no, .fi-tix-no2 { font:700 clamp(9px, .78vw, 12px)/1 "Courier New", Courier, ui-monospace, monospace; letter-spacing:.08em; color:var(--print); filter:url(#fi-ink); opacity:.92; }
+.fi-tix-no { position:absolute; right:9%; top:12%; transform:rotate(-1.2deg); }
+.fi-tix-no2 { writing-mode:vertical-rl; transform:rotate(180deg); }
+.fi-tix-bar { color:var(--print2); filter:url(#fi-ink); opacity:.75; }
+/* hover spreads a little (overrides the wider fan); press tears the top stub off and drops it */
+.fi-tix:hover .fi-tix-t, .fi-tix.is-fan .fi-tix-t { transform:translate(calc(var(--i) * 3.8%), calc(var(--i) * -10.5%)) rotate(calc(-15.5deg + var(--i) * 7.6deg)); }
+.fi-tix-stub { transition:transform .95s cubic-bezier(.35,.1,.25,1); }
+.fi-tix.is-torn .fi-tix-cream .fi-tix-stub { transform:translate(14%, 30%) rotate(17deg); }
+.fi-tix:not(.is-torn) .fi-tix-stub { transition-duration:.7s; transition-timing-function:cubic-bezier(.2,.8,.2,1); }
+@media (hover:none), (pointer:coarse) { .fi-tix-stage { transform:none !important; } }
+@media (prefers-reduced-motion:reduce) { .fi-tix-stage { transform:none !important; transition:none !important; } .fi-tix-t, .fi-tix-stub { transition:none !important; } }
+
+/* ===== box office strip (replaces the three hero rules) ===== */
+.fi-box { margin:0; display:flex; align-items:center; gap:clamp(12px, 1.3vw, 22px); flex-wrap:nowrap; white-space:nowrap; box-sizing:border-box;
+  height:calc(56 * 100cqw / 1440); padding:0 clamp(18px, 1.8vw, 28px); color:#a60000;
+  font:600 calc(11 * 100cqw / 1440)/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.26em; text-transform:uppercase;
+  background:var(--fibre) 0 0 / 260px, var(--grain) 0 0 / 160px, #fff; background-blend-mode:multiply, soft-light, normal; box-shadow:var(--wear);
+  border-radius:3px; filter:drop-shadow(0 1px 1px rgb(0 0 0 / .14)) drop-shadow(0 8px 14px rgb(0 0 0 / .07));
+  -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 2.6px at 50% 0, #000 2.1px, #0000 2.6px) 0 0 / 11px 100% repeat-x, radial-gradient(circle 2.6px at 50% 100%, #000 2.1px, #0000 2.6px) 0 0 / 11px 100% repeat-x;
+  -webkit-mask-composite:source-out, source-over, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 2.6px at 50% 0, #000 2.1px, #0000 2.6px) 0 0 / 11px 100% repeat-x, radial-gradient(circle 2.6px at 50% 100%, #000 2.1px, #0000 2.6px) 0 0 / 11px 100% repeat-x;
+  mask-composite:subtract, add, add; }
+.fi-box-brand, .fi-box-no { filter:url(#fi-ink); }
+.fi-box-brand { color:#000; font-family:var(--font-display); font-size:1.5em; letter-spacing:.06em; margin-right:.6em; text-shadow:.7px .4px 0 rgb(166 0 0 / .3); }
+.fi-box-no { margin-left:auto; font:700 1.1em/1 "Courier New", Courier, ui-monospace, monospace; letter-spacing:.12em; color:#a60000; }
+
+/* ===== the ticket roll ===== */
+.fi-roll { position:relative; background:#000; overflow:hidden; padding:clamp(22px, 2.4vw, 34px) 0 clamp(20px, 2.2vw, 30px); }
+/* the strip curls away at both ends of the band */
+.fi-roll::before, .fi-roll::after { content:""; position:absolute; top:0; bottom:0; width:clamp(40px, 7vw, 120px); z-index:1; pointer-events:none; }
+.fi-roll::before { left:0; background:linear-gradient(90deg, #000 8%, rgb(0 0 0 / .55) 45%, #0000); }
+.fi-roll::after { right:0; background:linear-gradient(270deg, #000 8%, rgb(0 0 0 / .55) 45%, #0000); }
+.fi-roll-track { display:flex; width:max-content; transform:translate3d(var(--roll, -80px), 0, 0) rotate(-.35deg); will-change:transform;
+  filter:drop-shadow(0 1px 0 rgb(255 255 255 / .06)) drop-shadow(0 8px 10px rgb(0 0 0 / .8)); }
+.fi-roll-t { flex:none; position:relative; width:clamp(136px, 11.5vw, 172px); height:clamp(60px, 5vw, 74px); box-sizing:border-box; padding:0 16px 0 12px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; color:#a60000;
+  background:var(--fibre) 0 0 / 260px, var(--grain) 0 0 / 160px,
+    linear-gradient(180deg, rgb(255 255 255 / .35), #0000 30%, #0000 70%, rgb(0 0 0 / .06)), #f7f4ee;
+  background-blend-mode:multiply, soft-light, normal, normal; box-shadow:var(--wear);
+  -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 2.8px at 50% 50%, #000 2.3px, #0000 2.8px) calc(100% - 1px) 0 / 7px 9.6px repeat-y;
+  -webkit-mask-composite:source-out, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 2.8px at 50% 50%, #000 2.3px, #0000 2.8px) calc(100% - 1px) 0 / 7px 9.6px repeat-y;
+  mask-composite:subtract, add; }
+.fi-roll-t:nth-child(3n+1) { background-position:37px 11px, 50px 20px, 0 0, 0 0; }
+.fi-roll-t:nth-child(3n+2) { background-position:121px 63px, 12px 90px, 0 0, 0 0; }
+.fi-roll-t b { display:block; font:400 clamp(17px, 1.5vw, 22px)/1 var(--font-display); letter-spacing:.05em; text-transform:uppercase; transform:scaleX(.8);
+  text-shadow:.8px .5px 0 rgb(166 0 0 / .3); filter:url(#fi-ink); }
+.fi-roll-t i { display:block; font:700 clamp(9px, .72vw, 11px)/1 "Courier New", Courier, ui-monospace, monospace; font-style:normal; letter-spacing:.1em; color:#000; opacity:.78; filter:url(#fi-ink); }
+.fi-roll-t i:first-child { color:#a60000; opacity:.9; }
+.fi-roll-t:nth-child(4n+2) b { opacity:.86; } .fi-roll-t:nth-child(5n+3) b { opacity:.94; transform:scaleX(.8) translateX(.6px); }
+.fi-roll-f { font-family:var(--font-sans, system-ui, sans-serif) !important; letter-spacing:.32em !important; font-size:8px !important; }
+
+/* ===== the receipt: an 80mm thermal till roll coming out of a desk printer ===== */
+.fi-feed { width:min(100%, 352px); filter:drop-shadow(0 1px 1px rgb(0 0 0 / .4)) drop-shadow(0 12px 20px rgb(0 0 0 / .45)); }
+/* where the paper bends out of the slot it falls into shade */
+.fi-feed::after { content:""; position:absolute; left:14px; right:14px; bottom:0; height:56px; pointer-events:none; z-index:1;
+  background:linear-gradient(180deg, #0000, rgb(0 0 0 / .10) 55%, rgb(0 0 0 / .30)); }
+.fi-paper { --ink:#2e2f33; color:var(--ink); box-shadow:none; padding:30px 20px 24px;
+  font:500 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; letter-spacing:.03em;
+  text-shadow:0 0 .7px rgb(46 47 51 / .55), .3px 0 0 rgb(46 47 51 / .25);
+  background:
+    linear-gradient(180deg, #0000 43.2%, rgb(255 255 255 / .55) 43.35%, rgb(0 0 0 / .07) 43.55%, #0000 43.9%),
+    linear-gradient(90deg, rgb(0 0 0 / .09), #0000 5%, #0000 91%, rgb(0 0 0 / .08)),
+    linear-gradient(180deg, rgb(255 255 255 / .45), #0000 14%),
+    var(--fibre) 0 0 / 260px, var(--grain) 0 0 / 160px, linear-gradient(rgb(0 0 0 / .03) 0 0), #f7f4ee;
+  background-blend-mode:normal, normal, normal, multiply, soft-light, normal, normal;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 10 L0 8.7 L3 2.1 L6 9 L9 2.5 L12 8.9 L15 2.4 L18 7.7 L21 1.5 L24 9.3 L27 1.9 L30 9.2 L33 0.8 L36 8.4 L39 1.1 L42 8.6 L45 1.7 L48 7.6 L51 1 L54 8.1 L57 2.4 L60 9 L63 0.9 L66 9 L69 0.9 L72 8.7 L75 0.9 L78 7.6 L81 2.3 L84 8 L87 1 L90 9.4 L93 2.3 L96 8.1 L99 2.5 L102 8.6 L105 2 L108 8 L111 2.5 L114 8.8 L117 2.5 L120 8.5 L120 10 Z'/%3E%3C/svg%3E") 0 0 / 120px 10px repeat-x, linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 9px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 10 L0 8.7 L3 2.1 L6 9 L9 2.5 L12 8.9 L15 2.4 L18 7.7 L21 1.5 L24 9.3 L27 1.9 L30 9.2 L33 0.8 L36 8.4 L39 1.1 L42 8.6 L45 1.7 L48 7.6 L51 1 L54 8.1 L57 2.4 L60 9 L63 0.9 L66 9 L69 0.9 L72 8.7 L75 0.9 L78 7.6 L81 2.3 L84 8 L87 1 L90 9.4 L93 2.3 L96 8.1 L99 2.5 L102 8.6 L105 2 L108 8 L111 2.5 L114 8.8 L117 2.5 L120 8.5 L120 10 Z'/%3E%3C/svg%3E") 0 0 / 120px 10px repeat-x, linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 9px) no-repeat; }
+/* thermal print: fades toward the right edge and lower down, a faint vertical streak from a worn head, white specks */
+.fi-paper::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
+  background:
+    linear-gradient(90deg, #0000 64%, rgb(255 255 255 / .5) 64.6%, rgb(255 255 255 / .5) 65.3%, #0000 65.9%),
+    linear-gradient(90deg, #0000 50%, rgb(255 255 255 / .34)),
+    linear-gradient(180deg, #0000 30%, rgb(255 255 255 / .24)),
+    var(--speck) 0 0 / 200px,
+    repeating-linear-gradient(180deg, #0000 0 53px, rgb(255 255 255 / .2) 53px 55px, #0000 55px 131px); }
+.fi-r-brand { font-size:2.5em; }
+.fi-paper .fi-r-cut { margin:.75em 0; }
+.fi-r-dept { margin-top:.4em; letter-spacing:.42em; font-weight:700; }
+.fi-r-sub { text-align:center; text-transform:uppercase; letter-spacing:.2em; font-size:.82em; margin-top:.15em !important; }
+.fi-r-meta { display:flex; justify-content:space-between; gap:1em; text-transform:uppercase; font-size:.86em; letter-spacing:.06em; }
+.fi-paper .fi-r-head { display:flex; justify-content:space-between; color:var(--ink); opacity:1; font-weight:700; font-size:.86em; letter-spacing:.1em; }
+.fi-paper .fi-duty { display:flex; align-items:baseline; gap:.5em; padding:.16em 0; }
+.fi-r-qty { flex:none; min-width:2.4em; text-align:right; font-size:.92em; }
+.fi-r-items a { padding:.3em 0; }
+.fi-paper .fi-r-arrow { color:#a60000; opacity:.75; }
+.fi-r-total { display:flex; align-items:baseline; gap:.5em; text-transform:uppercase; font-weight:800; font-size:1.16em; letter-spacing:.12em;
+  text-shadow:0 0 .8px var(--ink), .5px 0 0 var(--ink); }
+.fi-r-thanks { text-align:center; text-transform:uppercase; letter-spacing:.2em; font-size:.88em; line-height:1.6; margin:.1em 0 .2em !important; }
+.fi-paper .fi-r-bars { opacity:.78; margin:.9em 0 .25em !important; height:3em; }
+.fi-r-code { text-align:center; font-size:.76em; letter-spacing:.34em; margin-bottom:.8em !important; }
+.fi-paper .fi-r-join a { color:var(--ink); border-bottom-color:rgb(46 47 51 / .6); font-weight:700; }
+.fi-paper .fi-r-join a:is(:hover, :focus-visible) { color:#a60000; }
+
+/* the printer: dark plastic body, highlight on the top edge, a slot lip, a small red status light */
+.fi-printer { width:min(100%, 404px); height:clamp(58px, 6.4svh, 74px); margin-top:-9px; border-radius:9px 9px 18px 18px;
+  background:linear-gradient(180deg, #3b3b3b 0, #222 9%, #161616 45%, #0d0d0d 80%, #050505);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .24), inset 0 0 0 1px rgb(255 255 255 / .05), inset 0 -3px 0 rgb(0 0 0 / .7),
+    0 2px 0 #000, 0 20px 34px rgb(0 0 0 / .65); }
+.fi-printer::before { content:""; position:absolute; left:0; right:0; top:28%; height:1px; background:rgb(255 255 255 / .05); box-shadow:0 1px 0 rgb(0 0 0 / .6); }
+.fi-slot { left:6.5%; right:6.5%; top:5px; height:9px; border-radius:2px 2px 7px 7px; background:#000;
+  box-shadow:inset 0 4px 5px rgb(0 0 0 / .95), 0 1px 0 rgb(255 255 255 / .14), 0 -1px 0 rgb(0 0 0 / .8); }
+.fi-heat { top:7px; }
+.fi-pr-mark { position:absolute; left:7%; bottom:clamp(12px, 1.6svh, 18px); font:700 9px/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.34em; color:#2a2a2a;
+  text-shadow:0 1px 0 rgb(255 255 255 / .08), 0 -1px 0 #000; }
+.fi-led { position:absolute; right:7%; bottom:clamp(13px, 1.7svh, 19px); width:6px; height:6px; border-radius:50%; background:#a60000;
+  box-shadow:0 0 0 1px rgb(0 0 0 / .7), 0 0 5px rgb(166 0 0 / .95), 0 0 14px rgb(166 0 0 / .5); }
+
+/* ===== the Join ticket: a classic printed cinema ticket on red card ===== */
+.dept-join.fi-admit { --bg:#f7f4ee; display:block; overflow-x:clip; background:var(--bg); border-top:0; padding-block:clamp(40px, 5vw, 72px); }
+.fi-adm { display:flex; width:min(100%, 760px); color:#f7f4ee;
+  filter:drop-shadow(0 1px 1px rgb(0 0 0 / .32)) drop-shadow(0 10px 14px rgb(0 0 0 / .16)) drop-shadow(0 28px 38px rgb(0 0 0 / .10)); }
+.fi-adm-main, .fi-adm-stub { position:relative; box-sizing:border-box;
+  background:
+    linear-gradient(104deg, #0000 61.6%, rgb(255 255 255 / .16) 61.9%, rgb(0 0 0 / .14) 62.3%, #0000 62.8%),
+    linear-gradient(170deg, rgb(255 255 255 / .12), #0000 38%, #0000 70%, rgb(0 0 0 / .14)),
+    var(--fibre) 0 0 / 260px, var(--grain) 0 0 / 160px, #a60000;
+  background-blend-mode:normal, normal, multiply, soft-light, normal;
+  box-shadow:inset 0 0 0 1px rgb(0 0 0 / .1), inset 0 0 3px rgb(0 0 0 / .3), inset 0 0 22px rgb(0 0 0 / .22); }
+/* printed double frame, a hair off register from the card cut */
+.fi-adm-main::before, .fi-adm-stub::before { content:""; position:absolute; pointer-events:none; border:3px double rgb(247 244 238 / .82); border-radius:6px; transform:translate(.8px, .5px); }
+.fi-adm-main::before { inset:11px 16px 11px 11px; }
+.fi-adm-stub::before { inset:11px 11px 11px 16px; }
+/* worn print: light specks lift the ink and card here and there */
+.fi-adm-main::after, .fi-adm-stub::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.13; background:var(--speck) 0 0 / 200px; border-radius:inherit; }
+.fi-adm-main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(8px, 1vw, 14px);
+  padding:clamp(30px, 3.4vw, 46px) clamp(44px, 5vw, 70px); border-radius:11px 0 0 11px;
+  -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 12px at 100% 0, #000 11.5px, #0000 12px), radial-gradient(circle 12px at 100% 100%, #000 11.5px, #0000 12px), radial-gradient(circle 3.4px at 100% 50%, #000 2.9px, #0000 3.4px) 100% 0 / 8px 11px repeat-y;
+  -webkit-mask-composite:source-out, source-over, source-over, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 12px at 100% 0, #000 11.5px, #0000 12px), radial-gradient(circle 12px at 100% 100%, #000 11.5px, #0000 12px), radial-gradient(circle 3.4px at 100% 50%, #000 2.9px, #0000 3.4px) 100% 0 / 8px 11px repeat-y;
+  mask-composite:subtract, add, add, add; }
+.fi-adm-stub { flex:0 0 clamp(84px, 10vw, 124px); display:flex; flex-direction:row; align-items:center; justify-content:center; gap:clamp(8px, 1vw, 12px); padding:22px 0 22px 6px; border-radius:0 11px 11px 0;
+  transform-origin:0 100%; transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .15s;
+  -webkit-mask:linear-gradient(#000 0 0), radial-gradient(circle 12px at 0 0, #000 11.5px, #0000 12px), radial-gradient(circle 12px at 0 100%, #000 11.5px, #0000 12px), radial-gradient(circle 3.4px at 0 50%, #000 2.9px, #0000 3.4px) 0 0 / 8px 11px repeat-y;
+  -webkit-mask-composite:source-out, source-over, source-over, source-over;
+  mask:linear-gradient(#000 0 0), radial-gradient(circle 12px at 0 0, #000 11.5px, #0000 12px), radial-gradient(circle 12px at 0 100%, #000 11.5px, #0000 12px), radial-gradient(circle 3.4px at 0 50%, #000 2.9px, #0000 3.4px) 0 0 / 8px 11px repeat-y;
+  mask-composite:subtract, add, add, add; }
+.fi-adm-top { margin:0; font:600 10px/1.4 var(--font-sans, system-ui, sans-serif); letter-spacing:.3em; text-transform:uppercase; color:#f7f4ee; opacity:.92; }
+.fi-adm-big { margin:0; font:400 clamp(46px, 6.2vw, 88px)/.92 var(--font-display); text-transform:uppercase; letter-spacing:.02em; color:#000; white-space:nowrap;
+  transform:scaleX(.8); text-shadow:1.6px 1px 0 rgb(247 244 238 / .22); }
+.fi-adm-link { display:inline-block; padding:7px 0 5px; color:#f7f4ee; text-decoration:none; border-bottom:1px solid rgb(247 244 238 / .65);
+  font:700 clamp(13px, 1.15vw, 16px)/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.32em; text-transform:uppercase; text-shadow:1px .6px 0 rgb(0 0 0 / .3); }
+.fi-adm-link span { display:inline-block; letter-spacing:0; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.fi-adm-link:is(:hover, :focus-visible) { color:#ffb6b6; border-bottom-color:currentColor; }
+.fi-adm-link:is(:hover, :focus-visible) span { transform:translateX(4px); }
+.fi-adm-link:focus-visible { outline:2px solid #f7f4ee; outline-offset:4px; }
+.fi-adm-sn { position:absolute; left:clamp(20px, 2.2vw, 28px); top:50%; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg);
+  font:700 11px/1 "Courier New", Courier, ui-monospace, monospace; letter-spacing:.16em; color:#000; opacity:.8; white-space:nowrap; filter:url(#fi-ink); }
+.fi-adm-v { white-space:nowrap; writing-mode:vertical-rl; transform:rotate(180deg); font:600 11px/1 var(--font-sans, system-ui, sans-serif); letter-spacing:.28em; text-transform:uppercase; color:#f7f4ee; }
+.fi-adm-no { font:700 12px/1 "Courier New", Courier, ui-monospace, monospace; letter-spacing:.14em; color:#000; opacity:.85; filter:url(#fi-ink); }
+.fi-adm.is-torn .fi-adm-stub { transform:translate(clamp(8px, .8vw, 12px), 4px) rotate(3deg); }
+
+@media (max-width:700px) {
+  .fi-hero > .art > .fi-box { display:none; }
+  .fi-roll { padding:16px 0 14px; }
+  .fi-roll-t { width:128px; height:58px; }
+  .fi-feed { width:min(100%, 344px); }
+  .fi-paper { font-size:12.5px; padding:26px 16px 20px; }
+  .fi-printer { width:min(100%, 380px); }
+  .dept-join.fi-admit { padding-inline:var(--gutter); }
+  .fi-adm { width:calc(100% - 12px); }
+  .fi-adm-main { padding:26px 18px 24px 38px; gap:9px; }
+  .fi-adm-main::before { inset:8px 12px 8px 8px; }
+  .fi-adm-stub::before { inset:8px 8px 8px 12px; }
+  .fi-adm-sn { left:17px; font-size:9.5px; }
+  .fi-adm-big { font-size:clamp(34px, 11vw, 44px); }
+  .fi-adm-top { font-size:9.5px; letter-spacing:.12em; }
+  .fi-adm-link { font-size:11.5px; letter-spacing:.22em; }
+  .fi-adm-stub { flex-basis:70px; gap:6px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fi-roll-track { transform:translate3d(-80px, 0, 0) rotate(-.35deg) !important; }
+  .fi-adm-stub, .fi-adm-link span { transition:none !important; }
+}
+
+/* John: no Finance rules. The phone lede loses its black and red double underline too. */
+@media (max-width:700px) { .fi-hero > .fi-lede { border-bottom:0; box-shadow:none; padding-bottom:8px; } }

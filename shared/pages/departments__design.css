@@ -160,3 +160,4 @@
   .ds-hero .ds-face { opacity:1 !important; }
   .ds-rose, .ds-title .ds-l, .ds-band-track { animation:none !important; }
 }
+.ds-shade { background:linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,0)); pointer-events:none; }

@@ -117,19 +117,30 @@
 }
 
 
-/* ---------- Signature looks: a catwalk. Each look walks down the runway toward you as you scroll ---------- */
+/* ---------- Signature looks: each look walks toward you as you scroll, over the real show floor ---------- */
 .rw-cw { background:#000; color:#fff; padding-bottom:0; }
 .rw-cw .rw-lu-head a:hover, .rw-cw .rw-lu-head a:focus-visible { color:#ffb6b6; }
 .rw-cw .rw-lu-list { position:sticky; top:0; display:block; height:100vh; height:100svh; overflow:hidden; margin:0 calc(var(--gutter) * -1); }
-.rw-cw .rw-lu-list::before { /* the runway floor, vanishing toward the back */
-  content:""; position:absolute; inset:18% 0 0; pointer-events:none;
-  clip-path:polygon(47% 0, 53% 0, 82% 100%, 18% 100%);
-  background:linear-gradient(#000, #161616 40%, #262626);
+.rw-cw .rw-lu-list::before { /* the stage: a real photo of the show floor, out of focus and in black and white, pushing in slowly as you scroll */
+  content:""; position:absolute; inset:-4%; pointer-events:none;
+  background:url("/img/rw-jtds.jpg") 50% 86% / cover no-repeat #000;
+  filter:grayscale(1) contrast(1.25) brightness(.34) blur(3px);
+  transform:scale(calc(1.06 + .12 * var(--cw, 0)));
+  animation:rw-house 7s steps(1, end) infinite;
 }
-.rw-cw .rw-lu-list::after { /* back light */
-  content:""; position:absolute; left:50%; top:16%; width:60vw; height:30vh; transform:translate(-50%,-50%); pointer-events:none;
-  background:radial-gradient(closest-side, rgb(255 182 182 / .22), transparent);
+.rw-cw .rw-lu-list::after { /* house light from above, edge falloff, film grain and a letterbox, all over the looks */
+  content:""; position:absolute; inset:0; z-index:250; pointer-events:none;
+  background:
+    linear-gradient(#000 0 0) top / 100% 7vh no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% 7vh no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px 180px,
+    radial-gradient(ellipse 34% 62% at 50% 8%, rgb(255 255 255 / .07), transparent 70%),
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, rgb(0 0 0 / .9));
+  animation:rw-grain .9s steps(3) infinite;
 }
+@keyframes rw-grain { 0% { background-position:0 0, 0 100%, 0 0, 0 0, 0 0; } 33% { background-position:0 0, 0 100%, -60px 40px, 0 0, 0 0; } 66% { background-position:0 0, 0 100%, 50px -70px, 0 0, 0 0; } 100% { background-position:0 0, 0 100%, 0 0, 0 0, 0 0; } }
+/* a quiet flicker, like the house lights catching a flash now and then */
+@keyframes rw-house { 0%, 100% { opacity:1; } 61% { opacity:.82; } 62% { opacity:1; } 63% { opacity:.9; } 64% { opacity:1; } }
 .rw-cw .rw-look {
   position:absolute; left:50%; top:54%; width:min(46vh, 72vw); margin:0; opacity:0; transition:none;
   transform:translate(-50%,-50%) translateY(var(--y,0)) scale(var(--s,.2)); will-change:transform, opacity;
@@ -139,12 +150,16 @@
 .rw-cw .rw-look-no { border-top-color:rgb(255 255 255 / .5); }
 .rw-cw .rw-look-no span:first-child { color:#ffb6b6; }
 .rw-cw .rw-look-no span:last-child { color:#d9d9d9; }
-.rw-cw-count { position:absolute; z-index:50; left:var(--gutter); bottom:clamp(24px,5vh,56px); margin:0; pointer-events:none; }
+.rw-cw-count { position:absolute; z-index:260; left:var(--gutter); bottom:clamp(24px,5vh,56px); margin:0; pointer-events:none; }
 .rw-cw-count b { display:block; font:400 clamp(72px,12vw,190px)/.8 var(--font-display); }
 .rw-cw-count span { font-size:13px; text-transform:uppercase; color:#d9d9d9; }
 .rw-cw-count span i { font-style:normal; color:#ffb6b6; }
 @media (max-width:700px) {
   .rw-cw .rw-look { width:min(40vh, 70vw); top:50%; }
   .rw-cw-count b { font-size:64px; }
-  .rw-cw .rw-lu-list::before { clip-path:polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
+  .rw-cw .rw-lu-list::before { background-position:50% 70%; filter:grayscale(1) contrast(1.25) brightness(.34) blur(2px); }
+  .rw-cw .rw-lu-list::after { background-size:100% 4vh, 100% 4vh, 180px 180px, auto, auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rw-cw .rw-lu-list::before, .rw-cw .rw-lu-list::after { animation:none; transform:none; }
 }

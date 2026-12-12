@@ -86,3 +86,32 @@
   if (reduce.addEventListener) reduce.addEventListener("change", function () { show(cur); sync(); });
   sync();
 })();
+
+/* "How Marketing works" box: each step opens a different amount of text, which made the box grow and shrink and
+   shoved the rest of the page around. Measure the tallest state once (and on resize) and lock the box to it,
+   so nothing below ever moves. Clicking the open step no longer closes everything either. */
+(function () {
+  var box = document.querySelector(".mk-console");
+  if (!box) return;
+  var steps = box.querySelectorAll(".mk-steps details");
+  if (!steps.length) return;
+  function lock() {
+    var openNow = box.querySelector(".mk-steps details[open]");
+    box.style.minHeight = "";
+    var max = 0;
+    steps.forEach(function (d) {
+      steps.forEach(function (o) { o.open = o === d; });
+      max = Math.max(max, box.offsetHeight);
+    });
+    steps.forEach(function (o) { o.open = o === (openNow || steps[0]); });
+    box.style.minHeight = max + "px";
+  }
+  steps.forEach(function (d) {
+    d.querySelector("summary").addEventListener("click", function (e) { if (d.open) e.preventDefault(); });
+  });
+  lock();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
+  addEventListener("load", lock);
+  var t = 0;
+  addEventListener("resize", function () { clearTimeout(t); t = setTimeout(lock, 150); });
+})();

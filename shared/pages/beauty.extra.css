@@ -132,3 +132,11 @@ html body .bt-vanity .hero-photo { inset:0 !important; border-radius:0 !importan
 /* caption readable: sit it on the right, above the pixel rose */
 .lookbook .lb-faces figcaption { justify-content:flex-end !important; gap:18px; position:relative; z-index:4; }
 .lookbook .lb-faces figcaption span { background:#fff; padding:2px 4px; }
+
+/* Lip study band (Dec 11): the lips close-up moved here from Design. */
+.bt-lipstudy { background:#000; padding:0 0 clamp(40px,5vw,72px); }
+.bt-lipstudy figure { margin:0 auto; width:min(100% - 2*clamp(20px,5vw,80px), 1280px); position:relative; }
+.bt-lipstudy img { display:block; width:100%; height:clamp(320px,44vw,620px); object-fit:cover; object-position:50% 78%; }
+.bt-lipstudy figcaption { display:flex; justify-content:space-between; gap:16px; margin-top:12px; color:#d9d9d9;
+  font-size:12px; letter-spacing:.22em; text-transform:uppercase; }
+.bt-lipstudy figcaption span:first-child { color:#fff; }

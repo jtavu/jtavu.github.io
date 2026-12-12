@@ -118,27 +118,29 @@ body:has(.vd-hero) { background:var(--black); }
 .vd-fx.vd-paused .vd-mini-run { animation-play-state:paused; }
 @keyframes vd-mini { to { transform:translateX(-33.3333%); } }
 
-/* the edit: a timeline under the film strips, scrubbed by the scroll */
+/* the edit: a timeline under the film strips, scrubbed by the scroll. Clips sit in page order (opening, the film, then the six
+   past works), so the playhead walks the page back as you scroll past it. Progress comes from the timeline's own position. */
 .vd-edit { background:var(--black); padding:calc(10 * 100vw / 1440) calc(126 * 100vw / 1440) calc(70 * 100vw / 1440); }
 .vd-tl { --lab:clamp(30px, 3.4vw, 50px); position:relative; overflow:hidden; padding-bottom:10px; border:1px solid #232323; border-radius:6px; background:#0b0b0b;
   font:600 clamp(9px, .85vw, 12px)/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.08em; color:#8a8a8a; }
 .vd-tl-ruler { position:relative; height:clamp(22px, 2.2vw, 32px); margin-left:var(--lab); border-bottom:1px solid #232323;
   background:repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 1px, transparent 1px 10%) 0 100% / 100% 45% no-repeat,
              repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 2%) 0 100% / 100% 22% no-repeat; }
-.vd-tl-tc { position:absolute; z-index:2; left:0; top:0; padding:5px 8px 4px; border-radius:0 0 4px 0; background:#0b0b0b; color:#d9b27a; font-variant-numeric:tabular-nums; }
+.vd-tl-tc { position:absolute; z-index:2; left:0; top:0; padding:5px 8px 4px; border-radius:0 0 4px 0; background:#0b0b0b; color:#ffb6b6; font-variant-numeric:tabular-nums; }
 .vd-tl-row { display:flex; height:clamp(30px, 4.4vw, 64px); margin-top:6px; }
 .vd-tl-row > b { flex:none; width:var(--lab); display:grid; place-items:center; font-weight:600; }
 .vd-tl-track { position:relative; flex:1; background:#121212; }
 .vd-clip, .vd-aud { position:absolute; top:0; bottom:0; left:calc(var(--l) * 1%); width:calc(var(--w) * 1% - 2px); border-radius:3px; overflow:hidden; }
 .vd-clip { border-top:4px solid var(--c); background:var(--img) 0 50% / auto 100% repeat-x; filter:brightness(.5) saturate(.55); transition:filter .35s ease, box-shadow .35s ease; }
 .vd-clip::after { content:""; position:absolute; inset:0; background:var(--c); opacity:.22; }
-.vd-clip.is-hot { filter:none; box-shadow:inset 0 0 0 1px rgba(255,236,205,.55); }
+.vd-clip.is-hot { filter:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.55); }
+.vd-clip::before { content:attr(data-n); position:absolute; z-index:1; left:6px; right:4px; top:5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--white); font-weight:600; letter-spacing:.04em; text-shadow:0 1px 2px rgba(0,0,0,.8); }
 .vd-aud { background:#140606; border-top:4px solid #a60000; }
 .vd-aud svg { position:absolute; inset:8% 0; width:100%; height:84%; }
 .vd-aud path { fill:none; stroke:#ffb6b6; stroke-width:2; vector-effect:non-scaling-stroke; opacity:.75; }
 .vd-ph { position:absolute; top:0; bottom:0; left:var(--lab); right:0; pointer-events:none; transform:translateX(calc(var(--t, .02) * 100%)); }
-.vd-ph::before { content:""; position:absolute; left:-1px; top:0; bottom:0; width:2px; background:#e3ac63; box-shadow:0 0 8px rgba(227,172,99,.45); }
-.vd-ph::after { content:""; position:absolute; left:-7px; top:0; border:7px solid transparent; border-top:9px solid #e3ac63; border-bottom:0; }
+.vd-ph::before { content:""; position:absolute; left:-1px; top:0; bottom:0; width:2px; background:#ffb6b6; box-shadow:0 0 8px rgba(255,182,182,.45); }
+.vd-ph::after { content:""; position:absolute; left:-7px; top:0; border:7px solid transparent; border-top:9px solid #ffb6b6; border-bottom:0; }
 
 /* the slate: a clapper stick over the title that claps shut once each time the hero comes into view */
 .vd-clap { position:absolute; left:.1em; bottom:calc(100% + .04em); width:2.7em; height:.14em; opacity:.78; pointer-events:none;
@@ -155,6 +157,7 @@ body:has(.vd-hero) { background:var(--black); }
   .vd-edit { padding:8px 16px 48px; }
   .vd-tl-row { height:34px; margin-top:5px; }
   .vd-clip, .vd-aud { border-top-width:3px; }
+  .vd-clip::before { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   .vd-mini-run { animation:none !important; }

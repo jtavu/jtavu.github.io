@@ -15,3 +15,25 @@
   .gd-hero .art::after { display:none; }
   .gd-print, .gd-marks { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Signature: the FAST lettering pieces are pulled like a two plate screen print.
+   Red plate first, slightly off register, then the black key plate under a squeegee,
+   then the red snaps into register and sinks under the black. Built by the .extra.js;
+   without JS or with reduced motion the pieces just sit there as photos. */
+.gd-pull { position:relative; isolation:isolate; }
+.gd-plate { position:absolute; inset:0; mix-blend-mode:multiply; pointer-events:none; filter:url(#gd-red-ink); }
+.gd-squeegee { position:absolute; top:-4%; bottom:-4%; left:0; width:clamp(10px,1.6vw,22px); pointer-events:none;
+  background:linear-gradient(90deg,transparent,#0000000f 55%,#000 88%,#0000 100%); opacity:0; transform:translateX(-100%); }
+.gd-armed img { clip-path:inset(0 100% 0 0); }
+.gd-armed .gd-plate { transform:translate(var(--mx,7px),var(--my,-5px)) rotate(var(--mr,-.6deg)); }
+.gd-pulled img:not(.gd-plate) { animation:gd-wipe .8s cubic-bezier(.55,.05,.35,1) calc(var(--d,0ms) + .62s) both; }
+.gd-pulled .gd-plate { animation:gd-wipe .7s cubic-bezier(.55,.05,.35,1) var(--d,0ms) both, gd-register .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0ms) + 1.7s) both, gd-sink .9s ease calc(var(--d,0ms) + 2.35s) both; }
+.gd-pulled .gd-squeegee { animation:gd-blade .8s cubic-bezier(.55,.05,.35,1) calc(var(--d,0ms) + .62s) both; }
+@keyframes gd-wipe { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes gd-register { from { transform:translate(var(--mx,7px),var(--my,-5px)) rotate(var(--mr,-.6deg)); } to { transform:none; } }
+@keyframes gd-sink { from { opacity:1; } to { opacity:0; } }
+@keyframes gd-blade { 0% { opacity:0; transform:translateX(-100%); } 12% { opacity:.55; } 85% { opacity:.55; } 100% { opacity:0; transform:translateX(calc(var(--fw,300px))); } }
+@media (prefers-reduced-motion: reduce) {
+  .gd-plate, .gd-squeegee { display:none; }
+  .gd-armed img { clip-path:none; }
+}
