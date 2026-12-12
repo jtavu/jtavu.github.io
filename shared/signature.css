@@ -86,3 +86,13 @@
 @keyframes gd-marker { 0% { transform:scaleX(0); transform-origin:left } 45% { transform:scaleX(1); transform-origin:left } 55% { transform:scaleX(1); transform-origin:right } 100% { transform:scaleX(0); transform-origin:right } }
 .gd-sweater .credit { z-index:2; }
 @media (max-width:700px) { .sig .gd-stair .sig-line { display:inline; overflow:visible; } .sig .gd-stair .sig-line > span { transform:none; opacity:0; transition:opacity .6s ease; } .sig .gd-stair .sig-line.is-in > span { opacity:1; } .sig .gd-stair .sig-line::after { display:none; } }
+
+/* John (Dec 11): the Sustainability thread reads as real sewing: short hand stitches in brand red with a
+   darker core, a lifted shadow where the fabric allows it, and a steel needle */
+.su-thread .stitch, .su-seam .stitch { stroke:#a60000; stroke-width:3; stroke-dasharray:11 7; stroke-linecap:round; }
+.su-seam .stitch { stroke:#a60000; }
+.su-thread .needle, .su-seam .needle { fill:#d4d7db; stroke:#5d6166; stroke-width:1; }
+@media (pointer:fine) {
+  .su-thread .stitch { filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.35)); }
+  .su-seam .stitch { filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+}

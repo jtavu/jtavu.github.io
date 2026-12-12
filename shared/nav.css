@@ -46,3 +46,10 @@
   .nav-dept-menu { width:min(680px,94vw); }
   .site-header .site-nav .nav-dept-menu a { white-space:nowrap; }
 }
+
+/* John (Dec 11): smoother on phones. Live background blur is the most expensive effect on iPhones, and the
+   panels using it are already near solid, so it is switched off for touch screens. */
+@media (pointer:coarse) {
+  *, *::before, *::after, ::backdrop { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html { -webkit-tap-highlight-color:transparent; }
+}
