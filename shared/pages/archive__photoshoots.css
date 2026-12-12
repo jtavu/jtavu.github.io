@@ -57,3 +57,6 @@
   .ar-pg { min-height:150px; } .ar-pg-next { min-height:220px; }
 }
 @media (prefers-reduced-motion:reduce) { .ar-pg img, .ar-back span { transition:none !important; } .ar-pg:hover img { transform:none; } }
+
+/* John (Dec 11): no coloured scroll line under the header on the archive pages */
+.site-header .progress { display:none; }

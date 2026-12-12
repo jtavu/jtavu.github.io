@@ -260,3 +260,16 @@ html body .jn-tube { height:20px !important; width:min(380px,66vw) !important; }
   html .editorial-rule .fast-checks label { align-items:center; min-height:44px; gap:.6rem; }
   html .editorial-rule .fast-checks input[type=checkbox] { width:20px; height:20px; flex:none; margin:0; }
 }
+
+/* John (Dec 11): the phone menu on Join opened white with the page's pale text, so it looked faded.
+   On this dark page the menu is dark too, with full white links and the current page in pink. */
+@media (max-width:900px) {
+  html body .site-nav { background:#050505 !important; border-top-color:#ffffff1a !important; }
+  html body .site-header .site-nav a, html body .site-header .site-nav .nav-dept-toggle { color:#fff !important; }
+  html body .site-header .site-nav a[aria-current="page"] { color:#ffb6b6 !important; }
+  html body .site-header .site-nav .nav-dept-menu, html body .site-header .site-nav .nav-dept-menu a { background:transparent; color:#d9d9d9 !important; }
+  html body .site-header.menu-open { color:#fff !important; }
+  html body .site-header.menu-open::after { background:#050505 !important; }
+  html body .site-header.menu-open .logo-white { opacity:1 !important; }
+  html body .site-header.menu-open .logo-ink { opacity:0 !important; }
+}

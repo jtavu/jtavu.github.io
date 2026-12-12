@@ -12,7 +12,7 @@
   /* ---------- shared: play only in view, pause/play button ---------- */
   function control(video, button, holder) {
     if (!video || !button) return;
-    let userPaused = reduce, inView = false;
+    let userPaused = false, inView = false;   // muted clips play on phones and with Reduce Motion too
     const label = () => {
       const paused = userPaused;
       button.classList.toggle("is-paused", paused);

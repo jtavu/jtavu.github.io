@@ -37,3 +37,9 @@
   .gd-plate, .gd-squeegee { display:none; }
   .gd-armed img { clip-path:none; }
 }
+
+/* John (Dec 11): on phones the team blurb sits between the logo/shirt collage and the sweater photo */
+@media (max-width:700px) {
+  .stage.gd-sweater { display:flex; flex-direction:column; }
+  .stage.gd-sweater > .gd-stair { order:-1; margin:0; padding:8px var(--gutter, 20px) 24px; }
+}

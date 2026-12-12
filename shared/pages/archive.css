@@ -103,3 +103,6 @@
 @media (max-width:600px) {
   .ar-show-lead::after { top:auto; }
 }
+
+/* John (Dec 11): no coloured scroll line under the header on the archive pages */
+.site-header .progress { display:none; }

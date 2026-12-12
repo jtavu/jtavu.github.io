@@ -28,7 +28,7 @@
 
   // Video plays only while the opening is on screen; minimal pause icon.
   const video = sig && sig.querySelector(".rw-walk"), btn = sig && sig.querySelector(".rw-pp");
-  let userPaused = still, filmOn = null;
+  let userPaused = false, filmOn = null;   // muted clip: plays even with Reduce Motion on (John, Dec 11)
   const syncVideo = (on) => {
     if (!video || on === filmOn) return;
     filmOn = on;
@@ -38,7 +38,7 @@
     userPaused = !userPaused; filmOn = null; syncVideo(true);
     btn.classList.toggle("is-paused", userPaused); btn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video");
   });
-  if (btn && still) { btn.classList.add("is-paused"); btn.setAttribute("aria-label", "Play video"); }
+  
 
   const looks = lineup ? [...lineup.querySelectorAll(".rw-look")] : [];
   let list = null, count = null, num = null;

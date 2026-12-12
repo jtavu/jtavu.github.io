@@ -166,3 +166,13 @@ body:has(.fast-directory) .editorial-intro .editorial-button { display:none; }
 .read .w { opacity:max(.62, var(--o,.14)) !important; }
 /* red button: white on #a60000 passes AA (white on the brighter red did not) */
 .rw-btn { background:#a60000 !important; }
+
+/* Homepage "The people behind the show": brand black, white type, pink accent, numbered rows (no arrows). */
+.fast-related-home { background:#000; color:#fff; }
+.fast-related-home h2 em { font-family:var(--font-accent, inherit); font-style:normal; color:#ffb6b6; }
+.fast-related-home div { border-bottom:1px solid rgba(255,255,255,.2); }
+.fast-related-home a { justify-content:flex-start; gap:clamp(14px,2vw,28px); min-height:56px; border-top:1px solid rgba(255,255,255,.2); transition:color .25s ease, padding-left .3s ease; }
+.fast-related-home a b { font-weight:600; font-size:12px; letter-spacing:.16em; color:#ffb6b6; opacity:.8; min-width:2.2em; }
+.fast-related-home a:is(:hover,:focus-visible) { color:#ffb6b6; text-decoration:none; padding-left:8px; box-shadow:inset 3px 0 0 #a60000; }
+@media (max-width:600px) { .fast-related-home a { font-size:18px; } .fast-related-home a b { font-size:12px; } }
+@media (prefers-reduced-motion:reduce) { .fast-related-home a { transition:none; } }

@@ -1,11 +1,19 @@
 /* Videography signature: the projector, with real footage.
    Past Works: the two strips run sideways with the scroll (opposite directions); the frame nearest the centre gate strikes on
-   and plays, the others wait dim and paused. Dragging (touch) or moving the mouse across any clip scrubs it.
+   and is highlighted; every clip plays while its strip is on screen. Dragging (touch) or moving the mouse across any clip scrubs it.
    Semesterly Film: closed letterbox bars + blinking REC until the screen comes up, then the bars open, REC flips to PLAY and
    the film runs with a live timecode; the playhead can be dragged. Videos only play while in view; one fixed button pauses
    everything. Under reduced motion nothing here runs: the posters stay. */
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // No effects, but the muted clips still play while on screen (John wants video running on phones).
+    const vids = [...document.querySelectorAll(".vd-reel > video, .vd-frame > video, .vd-screen > video")];
+    const io = "IntersectionObserver" in window && new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target; if (e.isIntersecting) { v.preload = "auto"; const p = v.play(); p && p.catch(() => {}); } else v.pause();
+    }), { threshold: .25 });
+    vids.forEach((v) => io && io.observe(v));
+    return;
+  }
   const root = document.documentElement;
   const strips = [...document.querySelectorAll(".vd-strip")];
   const screen = document.querySelector(".vd-screen");
@@ -46,9 +54,9 @@
     let best = null, d = 1e9;
     s.frames.forEach((fr) => { const e = Math.abs(fr.c + s.dx - 720); if (e < d) { d = e; best = fr; } });
     if (best !== s.on) {
-      if (s.on) { s.on.f.classList.remove("is-on"); want.set(s.on.v, false); sync(s.on.v); }
+      if (s.on) s.on.f.classList.remove("is-on");   // John: every clip keeps running, the gate only highlights
       s.on = best;
-      best.f.classList.add("is-on"); want.set(best.v, s.inView); sync(best.v);
+      best.f.classList.add("is-on");
     }
   };
   const paint = (s) => { s.el.style.setProperty("--dx", s.dx.toFixed(1)); gate(s); };
@@ -141,7 +149,7 @@
       if (s) {
         s.inView = on;
         if (on) s.frames.forEach((fr) => { if (fr.v.preload === "none") fr.v.preload = "metadata"; });
-        if (s.on) { want.set(s.on.v, on); sync(s.on.v); }
+        s.frames.forEach((fr) => { want.set(fr.v, on); sync(fr.v); });
       } else if (el === screen) {
         if (on && filmV.preload === "none") filmV.preload = "metadata";
         if (screen.classList.contains("is-play")) { want.set(filmV, on); sync(filmV); }

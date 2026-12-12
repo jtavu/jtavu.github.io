@@ -182,3 +182,9 @@ body:has(.vd-hero) { background:var(--black); }
   .vd-pp { width:44px; height:44px; right:max(8px, env(safe-area-inset-right)); bottom:max(8px, env(safe-area-inset-bottom)); }
   .vd-hero .vd-hero-still::after { content:""; position:absolute; inset:0 0 auto; height:96px; z-index:1; pointer-events:none; background:linear-gradient(rgba(0,0,0,.55), transparent); }
 }
+
+/* John (Dec 11): every clip runs; the side clips are only slightly dimmed, and with no filter on phones (smoother) */
+.vd-fx .vd-frame:not(.is-on):not(.is-scrub) > video { filter:brightness(.6) saturate(.7); }
+@media (max-width:700px), (pointer:coarse) {
+  .vd-fx .vd-frame:not(.is-on):not(.is-scrub) > video { filter:none; opacity:.75; }
+}

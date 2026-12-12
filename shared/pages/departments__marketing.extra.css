@@ -127,5 +127,5 @@
   .mk-story-toggle::before, .mk-story-toggle::after { top:17px; }
   .mk-story-toggle::before { left:18px; } .mk-story-toggle::after { left:23px; }
   .mk-story-toggle[aria-label="Play"]::before { left:19px; top:17px; }
-  .mk-top > .art { margin-top:-56px; }
+  .mk-top > .art { margin-top:-92px; }   /* John (Dec 11): graphics pulled up under the links */
 }

@@ -15,7 +15,7 @@
     // arrow buttons
     const nav = document.createElement("span");
     nav.className = "ar-arrows";
-    nav.innerHTML = '<button type="button" aria-label="Scroll photos left">&larr;</button><button type="button" aria-label="Scroll photos right">&rarr;</button>';
+    nav.innerHTML = '<button type="button" aria-label="Scroll photos left"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible;transform:rotate(180deg)"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="Scroll photos right"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     by.append(nav);
     const [l, r] = nav.querySelectorAll("button");
     const step = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: RM ? "auto" : "smooth" });
@@ -68,8 +68,8 @@
   lb.className = "ar-lb"; lb.setAttribute("aria-label", "Photo viewer");
   lb.innerHTML = '<div class="ar-lb-stage"><img class="ar-lb-img" alt="" /></div>' +
     '<button type="button" class="ar-lb-x" aria-label="Close">&times;</button>' +
-    '<button type="button" class="ar-lb-prev" aria-label="Previous photo">&larr;</button>' +
-    '<button type="button" class="ar-lb-next" aria-label="Next photo">&rarr;</button>' +
+    '<button type="button" class="ar-lb-prev" aria-label="Previous photo"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible;transform:rotate(180deg)"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+    '<button type="button" class="ar-lb-next" aria-label="Next photo"><svg class="fa-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;vertical-align:-.08em;overflow:visible"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
     '<p class="ar-lb-bar" aria-live="polite"></p>';
   document.body.append(lb);
   const big = lb.querySelector(".ar-lb-img"), bar = lb.querySelector(".ar-lb-bar");
@@ -134,5 +134,33 @@
     if (sx == null) return;
     const dx = e.changedTouches[0].clientX - sx; sx = null;
     if (Math.abs(dx) > 50) dx < 0 ? load(i + 1, 1) : load(i - 1, -1);
+  });
+})();
+
+/* John (Dec 11): on phones each film strip gets dots and a Swipe cue under it, so people know to go through the photos.
+   The dots follow the swipe; the cue fades after the first swipe. */
+(function () {
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  var ns = "http://www.w3.org/2000/svg";
+  document.querySelectorAll(".ar-strip").forEach(function (strip) {
+    var frames = strip.querySelectorAll(".ar-fr");
+    if (frames.length < 2) return;
+    var bar = document.createElement("div");
+    bar.className = "ar-dots"; bar.setAttribute("aria-hidden", "true");
+    var dots = document.createElement("span"); dots.className = "ar-dots-row";
+    for (var i = 0; i < frames.length; i++) { var b = document.createElement("i"); if (!i) b.className = "on"; dots.appendChild(b); }
+    var cue = document.createElement("span"); cue.className = "ar-swipe";
+    cue.innerHTML = 'Swipe<svg viewBox="0 0 16 16" focusable="false"><path d="M2 8h11.5M8.8 3.3 13.5 8l-4.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    bar.appendChild(dots); bar.appendChild(cue);
+    strip.parentNode.insertBefore(bar, strip.nextSibling);
+    var cur = 0, raf = 0;
+    var paint = function () {
+      raf = 0;
+      var max = strip.scrollWidth - strip.clientWidth;
+      var n = max > 0 ? Math.round(strip.scrollLeft / max * (frames.length - 1)) : 0;
+      if (n !== cur) { dots.children[cur].className = ""; dots.children[n].className = "on"; cur = n; }
+      if (strip.scrollLeft > 30) bar.classList.add("is-swiped");
+    };
+    strip.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   });
 })();

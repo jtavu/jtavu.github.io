@@ -139,3 +139,10 @@ body :is(.md-word-it, #fx-type) { letter-spacing:.02em !important; }
 @media (max-width:600px) {
   .md-tag { font-size:11px; letter-spacing:.06em; transform:translateY(-6px); }
 }
+
+/* John (Dec 11): no dead space under the Runway and Editorial photos on phones; pull the copy up under each picture */
+@media (max-width:700px) {
+  .md-runway > .md-path { margin-top:-12px; padding-top:0; position:relative; z-index:2; }
+  .md-editorial > .md-ed-path { margin-top:-26px; padding-top:0; position:relative; z-index:2; }
+  .md-works > .art { margin-top:calc(-193 / 1440 * 100vw - 24px); }
+}

@@ -129,3 +129,17 @@
   .ar-fr:hover img, .ar-fr:focus-visible img, .ar-pg:hover img { transform:none; }
 }
 @media (min-width:701px) { .ar-rw-top > .ar-sub { display:none; } }
+
+/* John (Dec 11): phone dots + Swipe cue under each film strip */
+.ar-dots { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px 4px; }
+.ar-dots-row { display:flex; flex-wrap:wrap; gap:6px; }
+.ar-dots-row i { width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.25; transition:opacity .25s ease, transform .25s ease; }
+.ar-dots-row i.on { opacity:1; transform:scale(1.35); background:#a60000; }
+.ar-swipe { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#a60000; transition:opacity .4s ease; }
+.ar-swipe svg { width:18px; height:18px; animation:ar-nudge 1.6s cubic-bezier(.16,1,.3,1) infinite; }
+@keyframes ar-nudge { 50% { transform:translateX(5px); } }
+.ar-dots.is-swiped .ar-swipe { opacity:0; }
+@media (prefers-reduced-motion:reduce) { .ar-swipe svg { animation:none; } }
+
+/* John (Dec 11): no coloured scroll line under the header on the archive pages */
+.site-header .progress { display:none; }
